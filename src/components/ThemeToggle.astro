@@ -40,6 +40,8 @@ import IconButton from './ui/IconButton.astro'
 
     function applyTheme(theme: Theme) {
         root.dataset.theme = theme
+        // The news pages' Markdown styles follow html.dark.
+        root.classList.toggle('dark', theme === 'dark')
 
         // The browser chrome follows the page, not only the system preference.
         const baseColor = getComputedStyle(document.body).backgroundColor

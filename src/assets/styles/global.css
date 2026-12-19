@@ -73,3 +73,43 @@
         @apply outline-gold rounded-sm outline-2 outline-offset-3;
     }
 }
+
+/*
+ * The news posts' Markdown (JAAMD, inside .jaamd-content) in the site's colours and type.
+ * Unlayered, so it wins over JAAMD's defaults and its Rosé Pine preset. Gold stays for actions:
+ * links look like the site's, text colour with a quiet underline.
+ */
+:root,
+:root.dark {
+    --jaamd-font-sans: 'Outfit', system-ui, sans-serif;
+    --jaamd-font-size: 17px;
+    --jaamd-bg: var(--color-base);
+    --jaamd-color-fg: var(--color-text);
+    --jaamd-color-fg-bright: var(--color-text);
+    --jaamd-color-primary: var(--color-text);
+    --jaamd-color-primary-light: var(--color-muted);
+    --jaamd-em-fg: inherit;
+    --jaamd-heading-border-color: transparent;
+    --jaamd-hr-color: var(--color-line);
+    --jaamd-border: var(--color-line);
+    --jaamd-border-strong: var(--color-line);
+    --jaamd-surface-1: var(--color-surface);
+    --jaamd-table-border: var(--color-line);
+    --jaamd-table-header-bg: var(--color-surface);
+    --jaamd-pre-bg: var(--color-surface);
+    --jaamd-pre-border: var(--color-line);
+    --jaamd-blockquote-bg: transparent;
+    --jaamd-blockquote-border: var(--color-line);
+}
+
+.news-post a:not(.jaamd-heading-link) {
+    @apply text-text decoration-line font-normal underline underline-offset-3 hover:decoration-current;
+}
+
+.news-post .jaamd-heading-link {
+    @apply text-muted hover:text-text;
+}
+
+.news-post blockquote {
+    @apply text-muted;
+}

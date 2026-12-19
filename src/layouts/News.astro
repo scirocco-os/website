@@ -1,0 +1,146 @@
+---
+import type { BlogLayoutProps } from '@jaamd/jaab/layout'
+import BlogMeta from '@jaamd/jaab/components/BlogMeta.astro'
+import ArrowLeft from '@lucide/astro/icons/arrow-left'
+import Rss from '@lucide/astro/icons/rss'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import Button from '../components/ui/Button.astro'
+import Base from './Base.astro'
+
+// JAAB renders every news page in this layout: the index, its later pages and each post.
+const props = Astro.props as BlogLayoutProps
+
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
+
+// `day` is the date as written in the post (2026-11-22): shown as that day, wherever the reader is.
+function formatDay(day: string) {
+    const date = new Date(`${day}T00:00:00Z`)
+
+    return dateFormat.format(date)
+}
+
+const linkClasses = 'text-text underline decoration-line underline-offset-3 hover:decoration-current'
+---
+
+<Base>
+    <Fragment slot="head">
+        <title>{props.meta.head.title}</title>
+        <BlogMeta {...props.meta} />
+    </Fragment>
+
+    <Header />
+
+    <main class="pt-[clamp(2rem,6vw,4rem)] pb-16">
+        {props.kind === 'index' ? (
+            <section class="flex flex-col gap-10" aria-labelledby="news-title">
+                <div class="flex flex-col gap-4">
+                    <h1
+                        id="news-title"
+                        class="text-[clamp(32px,4vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em]"
+                    >
+                        {props.heading}
+                    </h1>
+                    {props.page === 1 && (
+                        <div class="news-intro text-muted max-w-[32em] text-[clamp(17px,1.6vw,20px)] leading-[1.55]">
+                            <slot />
+                        </div>
+                    )}
+                </div>
+
+                {props.posts.length === 0 ? (
+                    <p class="border-line text-muted border-t py-6">No news yet. Check back soon.</p>
+                ) : (
+                    <ol>
+                        {props.posts.map((post) => {
+                            return (
+                                <li class="border-line flex flex-col gap-2 border-b py-6 first:border-t">
+                                    <time class="text-muted text-sm" datetime={post.day}>
+                                        {formatDay(post.day)}
+                                    </time>
+                                    <h2 class="text-xl font-medium">
+                                        <a class={linkClasses} href={post.href}>
+                                            {post.title}
+                                        </a>
+                                    </h2>
+                                    {post.description && (
+                                        <p class="text-muted max-w-[46em] leading-[1.6]">{post.description}</p>
+                                    )}
+                                </li>
+                            )
+                        })}
+                    </ol>
+                )}
+
+                <nav class="flex flex-wrap items-center justify-between gap-4" aria-label="News pages">
+                    <div class="flex flex-wrap gap-2">
+                        {props.newerHref && (
+                            <Button href={props.newerHref} variant="outline">
+                                Newer
+                            </Button>
+                        )}
+                        {props.olderHref && (
+                            <Button href={props.olderHref} variant="outline">
+                                Older
+                            </Button>
+                        )}
+                    </div>
+                    {props.feedHref && (
+                        <a class="text-muted hover:text-text inline-flex items-center gap-2" href={props.feedHref}>
+                            <Rss size={18} aria-hidden="true" />
+                            RSS feed
+                        </a>
+                    )}
+                </nav>
+            </section>
+        ) : (
+            <article class="mx-auto flex max-w-[46em] flex-col gap-6">
+                <a class="text-muted hover:text-text inline-flex items-center gap-2 self-start" href={props.indexHref}>
+                    <ArrowLeft size={18} aria-hidden="true" />
+                    All news
+                </a>
+
+                <header class="flex flex-col gap-3">
+                    <p class="text-muted text-sm">
+                        <time datetime={props.post.day}>{formatDay(props.post.day)}</time>
+                        {props.post.readingTime > 0 && <> · {props.post.readingTime} min read</>}
+                    </p>
+                    {!props.ownHeading && (
+                        <h1 class="text-[clamp(32px,4vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em] text-balance">
+                            {props.post.title}
+                        </h1>
+                    )}
+                </header>
+
+                <div class="jaamd-content news-post">
+                    <slot />
+                </div>
+
+                {props.post.updatedDay && (
+                    <p class="text-muted text-sm">
+                        Updated <time datetime={props.post.updatedDay}>{formatDay(props.post.updatedDay)}</time>
+                    </p>
+                )}
+
+                {(props.post.newer || props.post.older) && (
+                    <nav class="border-line mt-6 grid gap-4 border-t pt-6 sm:grid-cols-2" aria-label="More news">
+                        {props.post.older && (
+                            <a class="flex flex-col gap-1" href={props.post.older.href}>
+                                <span class="text-muted text-sm">Older</span>
+                                <span class={linkClasses}>{props.post.older.title}</span>
+                            </a>
+                        )}
+                        {props.post.newer && (
+                            <a class="flex flex-col gap-1 sm:col-start-2 sm:text-right" href={props.post.newer.href}>
+                                <span class="text-muted text-sm">Newer</span>
+                                <span class={linkClasses}>{props.post.newer.title}</span>
+                            </a>
+                        )}
+                    </nav>
+                )}
+            </article>
+        )}
+    </main>
+
+    <Footer />
+</Base>

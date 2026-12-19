@@ -1,4 +1,5 @@
 ---
+import Newspaper from '@lucide/astro/icons/newspaper'
 import { release } from '../release'
 import BrandIcon from './BrandIcon.astro'
 import Logo from './Logo.astro'
@@ -15,11 +16,23 @@ import IconButton from './ui/IconButton.astro'
 
     <!-- The icon buttons' 44px hit areas already pad their 20px icons. -->
     <nav class="flex items-center gap-1" aria-label="Main">
+        <!-- Text from sm up; on phones an icon, so the header stays on one line. -->
+        <a
+            class="text-muted hover:text-text hidden min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition focus-visible:rounded-full sm:inline-flex"
+            href="/news/"
+        >
+            News
+        </a>
+        <IconButton href="/news/" aria-label="News" class="sm:hidden">
+            <Newspaper size={20} aria-hidden="true" />
+        </IconButton>
         <IconButton href="https://github.com/scirocco-os/scirocco" aria-label="GitHub">
             <BrandIcon name="github" size={20} />
         </IconButton>
         <ThemeToggle />
+        <!-- Below 480px the header has no room for it; the hero's own button is right below. -->
         <Button
+            class="max-[479px]:hidden"
             href={release.downloadUrl}
             disabled={!release.available}
             title={release.available ? undefined : 'Coming soon'}

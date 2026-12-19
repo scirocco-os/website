@@ -4,6 +4,8 @@
     Render from the repository root:
     chromium --headless=new --hide-scrollbars --window-size=1200,630 \
         --screenshot=public/og-image.png design/og/og-image.html
+    Then reduce it to 256 colours without dithering, which would speckle the sea (about 70 KB instead of 220):
+    pngquant --nofs --force --output public/og-image.png public/og-image.png
 -->
 <html lang="en">
     <head>

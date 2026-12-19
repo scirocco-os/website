@@ -9,7 +9,6 @@ import { release } from '#release'
 
 const newsHref = '/news/'
 const inNews = Astro.url.pathname.startsWith(newsHref)
-// Marks the News link as the current section on every news page.
 const newsCurrent = inNews ? 'page' : undefined
 ---
 
@@ -19,9 +18,7 @@ const newsCurrent = inNews ? 'page' : undefined
         <span class="text-2xl font-medium tracking-[-0.02em]">scirocco</span>
     </a>
 
-    <!-- The icon buttons' 44px hit areas already pad their 20px icons. -->
     <nav class="flex items-center gap-1" aria-label="Main">
-        <!-- Text from sm up; on phones an icon button, so the header stays on one line. The text stays as its name. -->
         <a
             class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-[15px] font-medium text-muted transition hover:text-text focus-visible:rounded-full aria-[current=page]:text-text max-sm:hover:bg-overlay sm:px-3"
             href={newsHref}
@@ -34,7 +31,6 @@ const newsCurrent = inNews ? 'page' : undefined
             <BrandIcon name="github" size={20} />
         </IconButton>
         <ThemeToggle />
-        <!-- Below 480px the header has no room for it; the hero's own button is right below. -->
         <Button
             class="max-[479px]:hidden"
             href={release.downloadUrl}

@@ -1,11 +1,9 @@
 ---
 import { release } from '#release'
 
-// The codename names the whole series, so it sits with the series and never with a single version.
 const seriesName = `Scirocco ${release.series} “${release.codename}”`
 ---
 
-<!-- Only before the final release: a thin strip above the header, on every page. -->
 {release.stage && (
     <div class="border-b border-line bg-surface text-sm leading-[1.6] text-muted">
         <p class="mx-auto w-full max-w-[1120px] px-6 py-2.5 text-center">

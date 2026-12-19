@@ -4,7 +4,6 @@ import Sun from '@lucide/astro/icons/sun'
 import IconButton from '#components/ui/IconButton.astro'
 ---
 
-<!-- Hidden without the theme script. The icon shows the theme a click switches to. -->
 <IconButton class="theme-toggle unscripted:hidden" aria-label="Dark theme" aria-pressed="true">
     <Sun class="light:hidden" size={20} aria-hidden="true" />
     <Moon class="hidden light:block" size={20} aria-hidden="true" />
@@ -13,7 +12,7 @@ import IconButton from '#components/ui/IconButton.astro'
 <script>
     type Theme = 'light' | 'dark'
 
-    // The theme script in Base.astro has already set the theme class, and data-theme-choice if the user picked one.
+    // Base.astro's theme script sets the class and, for a stored choice, data-theme-choice.
     const root = document.documentElement
     const systemLight = window.matchMedia('(prefers-color-scheme: light)')
     const toggles = document.querySelectorAll<HTMLButtonElement>('.theme-toggle')
@@ -23,7 +22,7 @@ import IconButton from '#components/ui/IconButton.astro'
         try {
             localStorage.setItem('theme', theme)
         } catch {
-            // Storage can be blocked; the choice then lasts for this page only.
+            // Storage can be blocked.
         }
     }
 
@@ -35,7 +34,6 @@ import IconButton from '#components/ui/IconButton.astro'
         root.classList.toggle('dark', theme === 'dark')
         root.classList.toggle('light', theme === 'light')
 
-        // The browser chrome follows the page, not only the system preference.
         const baseColor = getComputedStyle(document.body).backgroundColor
 
         for (const tag of themeColorTags) {
@@ -59,7 +57,6 @@ import IconButton from '#components/ui/IconButton.astro'
         })
     }
 
-    // Without a choice of the user's, keep following the system.
     systemLight.addEventListener('change', (event) => {
         if (root.dataset.themeChoice !== undefined) {
             return

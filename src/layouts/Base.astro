@@ -14,7 +14,7 @@ const {
 } = Astro.props
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
-// Social previews need an absolute URL. Source: design/og/og-image.html.
+// Source: design/og/og-image.html.
 const ogImageUrl = new URL('/og-image.png', Astro.site)
 const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern desktop on solid ground.'"
 ---
@@ -31,7 +31,6 @@ const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern des
         <link rel="manifest" href="/site.webmanifest" />
         <Font cssVariable="--font-outfit" preload />
 
-        <!-- The news pages fill this slot with their own title and metadata. -->
         <slot name="head">
             <title>{title}</title>
             <meta name="description" content={description} />
@@ -52,8 +51,7 @@ const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern des
         </slot>
 
         <script is:inline>
-            // Runs before the first paint so a stored choice never flashes the other theme.
-            // The only reader of the stored choice: the theme toggle goes by what this sets on <html>.
+            // Before the first paint, so a stored theme never flashes.
             ;(function () {
                 const root = document.documentElement
                 let storedTheme = null
@@ -61,10 +59,10 @@ const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern des
                 try {
                     storedTheme = localStorage.getItem('theme')
                 } catch {
-                    // Storage can be blocked; fall back to the system preference.
+                    // Storage can be blocked.
                 }
 
-                // data-theme-choice marks a choice of the user's: the page then stops following the system.
+                // Read by the theme toggle: a stored choice stops following the system.
                 if (storedTheme === 'light' || storedTheme === 'dark') {
                     root.classList.add(storedTheme)
                     root.dataset.themeChoice = storedTheme

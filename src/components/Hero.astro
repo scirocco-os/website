@@ -5,12 +5,10 @@ import { release } from '#release'
 
 const versionName = `Scirocco ${release.version}`
 
-// Before the first release the size is unknown, so the line says the ISO is on its way instead.
 const releaseLine = release.available
     ? `${versionName} · 64-bit PC · ${release.isoSize}`
     : `Coming soon · ${versionName} · 64-bit PC`
 
-// The checksum makes sense only next to a file that can be downloaded.
 const checksum = release.available ? release.sha256 : undefined
 ---
 
@@ -18,7 +16,6 @@ const checksum = release.available ? release.sha256 : undefined
     class="flex flex-col items-center gap-6 pt-[clamp(3rem,8vw,6rem)] pb-[clamp(2.5rem,5vw,4rem)] text-center"
     aria-labelledby="hero-title"
 >
-    <!-- max-width keeps the title within two lines at every width. -->
     <h1
         id="hero-title"
         class="max-w-[13em] text-[clamp(36px,5vw,60px)] leading-[1.08] font-semibold tracking-[-0.02em] text-balance"

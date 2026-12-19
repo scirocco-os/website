@@ -8,12 +8,11 @@ import Header from '#components/Header.astro'
 import Button from '#components/ui/Button.astro'
 import Base from '#layouts/Base.astro'
 
-// JAAB renders every news page in this layout: the index, its later pages and each post.
 const props = Astro.props as BlogLayoutProps
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
 
-// `day` is the date as written in the post (2026-11-22): shown as that day, wherever the reader is.
+// The post's date as written, in UTC so it never shifts by a day.
 function formatDay(day: string) {
     const date = new Date(`${day}T00:00:00Z`)
 

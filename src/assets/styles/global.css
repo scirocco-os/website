@@ -1,9 +1,6 @@
 @import 'tailwindcss';
 
-/*
- * The theme is a class on <html>: dark or light, set by the theme script before the first paint.
- * Without JavaScript there is neither, and the system preference decides.
- */
+/* Theme class on <html> from the theme script; without JavaScript the system decides. */
 @custom-variant light {
     &:where(:root.light, :root.light *) {
         @slot;
@@ -16,18 +13,14 @@
     }
 }
 
-/* Only when the theme script did not run: hides the controls that need it. */
+/* The theme script did not run. */
 @custom-variant unscripted (&:where(:root:not(.dark, .light) *));
 
 @theme {
     --font-*: initial;
-    /* --font-outfit comes from the fonts in astro.config.ts, with its fallbacks. */
     --font-sans: var(--font-outfit);
 
-    /*
-     * Each colour is light-dark(Rosé Pine Dawn, Rosé Pine): the active colour-scheme picks one.
-     * Roles and values are documented in design/DESIGN.md.
-     */
+    /* light-dark(Rosé Pine Dawn, Rosé Pine). Roles in design/DESIGN.md. */
     --color-*: initial;
     --color-base: light-dark(#faf4ed, #191724);
     --color-surface: light-dark(#fffaf3, #1f1d2e);
@@ -38,22 +31,18 @@
     --color-gold: light-dark(#ea9d34, #f6c177);
     --color-rose: light-dark(#d7827e, #ebbcba);
     --color-love: light-dark(#b4637a, #eb6f92);
-    /* Text on gold stays dark in both themes. */
     --color-on-gold: #191724;
 }
 
-/* A link inside text: the text's own colour, with a quiet underline that firms up on hover. */
 @utility text-link {
     @apply text-text underline decoration-line underline-offset-3 hover:decoration-current;
 }
 
-/* The title of a page other than the home: the news index and each post. */
 @utility page-title {
     @apply text-[clamp(32px,4vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em] text-balance;
 }
 
 @layer base {
-    /* Without a theme class the system decides; the class set by the theme script wins. */
     :root {
         color-scheme: light dark;
     }
@@ -79,11 +68,7 @@
     }
 }
 
-/*
- * The news posts' Markdown (JAAMD, inside .jaamd-content) in the site's colours and type.
- * Unlayered, so it wins over JAAMD's defaults and its Rosé Pine preset, which follows html.dark.
- * Gold stays for actions: links look like the site's.
- */
+/* News posts in the site's style. Unlayered, to win over JAAMD's defaults and its Rosé Pine preset. */
 :root,
 :root.dark {
     --jaamd-font-sans: var(--font-sans);

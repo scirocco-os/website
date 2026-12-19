@@ -8,7 +8,6 @@ interface Props {
 const { question } = Astro.props
 ---
 
-<!-- Same name on every item: the browser keeps one answer open at a time. -->
 <details class="group border-b border-line first:border-t" name="faq">
     <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-4 text-lg font-medium hover:[&_svg]:text-text [&::-webkit-details-marker]:hidden">
         <span>{question}</span>

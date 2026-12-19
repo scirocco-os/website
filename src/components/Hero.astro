@@ -1,4 +1,5 @@
 ---
+import ChevronDown from '@lucide/astro/icons/chevron-down'
 import Button from '#components/ui/Button.astro'
 import { release } from '#release'
 
@@ -32,9 +33,20 @@ const checksum = release.available ? release.sha256 : undefined
         <Button href={release.downloadUrl} size="lg" disabled={!release.available}>Download the ISO</Button>
         <p class="text-sm text-muted">{releaseLine}</p>
         {checksum && (
-            <p class="font-mono max-w-[36em] text-xs break-all text-muted">
-                SHA-256 <span class="select-all">{checksum}</span>
-            </p>
+            <details class="group w-full max-w-[36em] text-sm text-muted">
+                <summary class="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 rounded-sm hover:text-text [&::-webkit-details-marker]:hidden">
+                    Verify the download
+                    <ChevronDown
+                        class="transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                        size={16}
+                        aria-hidden="true"
+                    />
+                </summary>
+                <div class="flex flex-col gap-1 rounded-2xl px-4 py-3 text-left ring-1 ring-line">
+                    <span class="text-xs">SHA-256</span>
+                    <span class="font-mono text-xs break-all text-text select-all">{checksum}</span>
+                </div>
+            </details>
         )}
     </div>
 </section>

@@ -1,17 +1,51 @@
-<footer class="footer">
-	<span>Unofficial project based on Debian</span>
-	<span>MIT License</span>
-</footer>
+---
+import BrandIcon from './BrandIcon.astro'
+import Button from './ui/Button.astro'
 
-<style>
-	.footer {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 0.5rem 1rem;
-		padding: 1.75rem 0;
-		border-top: 1px solid var(--line);
-		color: var(--muted);
-		font-size: 14px;
-	}
-</style>
+const repositoryUrl = 'https://github.com/scirocco-os/scirocco'
+
+// Invite link still to come: the button stays disabled until it is set.
+const discordUrl: string | undefined = undefined
+
+const linkClasses = 'text-text underline decoration-line underline-offset-3 hover:decoration-current'
+---
+
+<footer class="border-line text-muted flex flex-col gap-8 border-t pt-8 pb-10">
+    <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 leading-[1.6]">
+        <p>
+            Found a bug?{' '}
+            <a class={linkClasses} href={`${repositoryUrl}/issues`}>
+                Open an issue
+            </a>
+            . Questions and ideas go to{' '}
+            <a class={linkClasses} href={`${repositoryUrl}/discussions`}>
+                Discussions
+            </a>
+            .
+        </p>
+        <Button
+            href={discordUrl}
+            variant="outline"
+            class="px-4.5"
+            disabled={discordUrl === undefined}
+            title={discordUrl === undefined ? 'Coming soon' : undefined}
+        >
+            <BrandIcon name="discord" size={20} />
+            Join us on Discord
+        </Button>
+    </div>
+
+    <div class="flex flex-wrap justify-between gap-x-8 gap-y-2 text-sm leading-[1.6]">
+        <p>
+            © 2026 Scirocco contributors. Released under the{' '}
+            <a class={linkClasses} href={`${repositoryUrl}/blob/main/LICENSE`}>
+                MIT License
+            </a>
+            .
+        </p>
+        <p>
+            Not affiliated with the Debian Project. Debian is a registered trademark of Software in the Public Interest,
+            Inc.
+        </p>
+    </div>
+</footer>

@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+/*
+ * light: matches the light theme. The theme script sets data-theme before the first paint;
+ * without JavaScript there is no data-theme and the system preference decides.
+ */
+@custom-variant light {
+    &:where([data-theme='light'], [data-theme='light'] *) {
+        @slot;
+    }
+
+    @media (prefers-color-scheme: light) {
+        &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+            @slot;
+        }
+    }
+}
+
+/* Only when the theme script ran: controls that need it stay hidden otherwise. */
+@custom-variant scripted (&:where([data-theme], [data-theme] *));
+
+@theme {
+    --font-*: initial;
+    --font-sans: 'Outfit', system-ui, sans-serif;
+
+    /*
+     * Each colour is light-dark(Rosé Pine Dawn, Rosé Pine): the active colour-scheme picks one.
+     * Roles and values are documented in design/DESIGN.md.
+     */
+    --color-*: initial;
+    --color-base: light-dark(#faf4ed, #191724);
+    --color-surface: light-dark(#fffaf3, #1f1d2e);
+    --color-overlay: light-dark(#f2e9e1, #26233a);
+    --color-line: light-dark(#dfdad9, #393552);
+    --color-text: light-dark(#575279, #e0def4);
+    --color-muted: light-dark(#797593, #908caa);
+    --color-gold: light-dark(#ea9d34, #f6c177);
+    --color-rose: light-dark(#d7827e, #ebbcba);
+    --color-love: light-dark(#b4637a, #eb6f92);
+    /* Text on gold stays dark in both themes. */
+    --color-on-gold: #191724;
+    --color-transparent: transparent;
+}
+
+@layer base {
+    :root {
+        color-scheme: dark;
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root {
+            color-scheme: light;
+        }
+    }
+
+    :root[data-theme='dark'] {
+        color-scheme: dark;
+    }
+
+    :root[data-theme='light'] {
+        color-scheme: light;
+    }
+
+    html {
+        text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-base text-text min-h-screen font-sans antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-gold rounded-sm outline-2 outline-offset-3;
+    }
+}

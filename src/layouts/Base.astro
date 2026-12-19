@@ -1,165 +1,53 @@
 ---
-import '@fontsource/outfit/400.css';
-import '@fontsource/outfit/500.css';
-import '@fontsource/outfit/600.css';
-
-import { site } from '../site';
+import '@fontsource/outfit/400.css'
+import '@fontsource/outfit/500.css'
+import '@fontsource/outfit/600.css'
+import '../assets/styles/global.css'
 
 interface Props {
-	title?: string;
-	description?: string;
+    title?: string
+    description?: string
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const {
+    title = 'Scirocco',
+    description = 'Debian stable underneath, a fast tiling desktop on top. Ready from the first boot.',
+} = Astro.props
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content={description} />
-		<meta name="color-scheme" content="dark light" />
-		<meta name="theme-color" content="#191724" media="(prefers-color-scheme: dark)" />
-		<meta name="theme-color" content="#faf4ed" media="(prefers-color-scheme: light)" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-		<script is:inline>
-			// Runs before the first paint so a stored choice never flashes the other theme.
-			(function () {
-				let storedTheme = null;
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={description} />
+        <meta name="color-scheme" content="dark light" />
+        <meta name="theme-color" content="#191724" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#faf4ed" media="(prefers-color-scheme: light)" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+        <script is:inline>
+            // Runs before the first paint so a stored choice never flashes the other theme.
+            ;(function () {
+                let storedTheme = null
 
-				try {
-					storedTheme = localStorage.getItem('theme');
-				} catch {
-					// Storage can be blocked; fall back to the system preference.
-				}
+                try {
+                    storedTheme = localStorage.getItem('theme')
+                } catch {
+                    // Storage can be blocked; fall back to the system preference.
+                }
 
-				const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-				const systemTheme = prefersLight ? 'light' : 'dark';
+                const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
+                const systemTheme = prefersLight ? 'light' : 'dark'
 
-				document.documentElement.dataset.theme = storedTheme || systemTheme;
-			})();
-		</script>
-	</head>
-	<body>
-		<div class="container">
-			<slot />
-		</div>
-	</body>
+                document.documentElement.dataset.theme = storedTheme || systemTheme
+            })()
+        </script>
+    </head>
+    <body>
+        <div class="mx-auto w-full max-w-[1120px] px-6">
+            <slot />
+        </div>
+    </body>
 </html>
-
-<style is:global>
-	/*
-	 * Each token is light-dark(Rosé Pine Dawn, Rosé Pine). The active colour-scheme
-	 * picks one: dark by default, the system preference when it asks for light,
-	 * and the data-theme attribute set by the theme script once present.
-	 */
-	:root {
-		--base: light-dark(#faf4ed, #191724);
-		--surface: light-dark(#fffaf3, #1f1d2e);
-		--overlay: light-dark(#f2e9e1, #26233a);
-		--line: light-dark(#dfdad9, #393552);
-		--text: light-dark(#575279, #e0def4);
-		--muted: light-dark(#797593, #908caa);
-		--gold: light-dark(#ea9d34, #f6c177);
-		--rose: light-dark(#d7827e, #ebbcba);
-		--love: light-dark(#b4637a, #eb6f92);
-
-		/* Stays dark in both themes, as text on gold. */
-		--on-gold: #191724;
-
-		color-scheme: dark;
-	}
-
-	@media (prefers-color-scheme: light) {
-		:root {
-			color-scheme: light;
-		}
-	}
-
-	:root[data-theme='dark'] {
-		color-scheme: dark;
-	}
-
-	:root[data-theme='light'] {
-		color-scheme: light;
-	}
-
-	*,
-	*::before,
-	*::after {
-		box-sizing: border-box;
-	}
-
-	html {
-		-webkit-text-size-adjust: 100%;
-		text-size-adjust: 100%;
-	}
-
-	body {
-		margin: 0;
-		min-height: 100vh;
-		background: var(--base);
-		color: var(--text);
-		font-family: 'Outfit', system-ui, sans-serif;
-		-webkit-font-smoothing: antialiased;
-	}
-
-	h1,
-	h2,
-	h3,
-	p {
-		margin: 0;
-	}
-
-	img,
-	svg {
-		display: block;
-		max-width: 100%;
-	}
-
-	a:focus-visible {
-		outline: 2px solid var(--gold);
-		outline-offset: 3px;
-		border-radius: 4px;
-	}
-
-	.container {
-		width: 100%;
-		max-width: 1120px;
-		margin: 0 auto;
-		padding: 0 1.5rem;
-	}
-
-	/* Gold pill shared by the header and hero downloads; size set per use. */
-	.button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 44px;
-		padding: 0 1rem;
-		border-radius: 999px;
-		background: var(--gold);
-		color: var(--on-gold);
-		font-size: 15px;
-		font-weight: 500;
-		text-decoration: none;
-		transition: filter 0.15s ease;
-	}
-
-	.button:hover {
-		filter: brightness(1.08);
-	}
-
-	.button:focus-visible {
-		border-radius: 999px;
-	}
-
-	.section-title {
-		font-size: 28px;
-		font-weight: 600;
-		letter-spacing: -0.01em;
-	}
-</style>

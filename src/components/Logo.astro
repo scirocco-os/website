@@ -1,17 +1,17 @@
 ---
-// Same drawing as public/logo/scirocco-icon-{dark,dawn}.svg, filled from the
-// colour tokens so it follows the active theme without swapping files.
+// Same drawing as design/logo/scirocco-icon-{dark,dawn}.svg, filled from the
+// theme colours so it follows the active theme without swapping files.
 interface Props {
-	size?: number;
+    size?: number
 }
 
-const { size = 36 } = Astro.props;
+const { size = 36 } = Astro.props
 ---
 
-<svg class="logo" viewBox="0 0 120 120" width={size} height={size} aria-hidden="true">
-	<rect width="120" height="120" rx="34" fill="var(--base)"></rect>
-	<rect x="60" y="34" width="5" height="60" rx="2.5" fill="var(--rose)"></rect>
-	<path d="M38 44 L98 19 Q102 62 66 88 Q52 66 38 44 Z" fill="var(--gold)"></path>
-	<path d="M33 46 L101 17" fill="none" stroke="var(--rose)" stroke-width="4" stroke-linecap="round"></path>
-	<path d="M26 92 H98 Q94 104 82 104 H40 Q30 104 26 92 Z" fill="var(--love)"></path>
+<svg viewBox="0 0 120 120" width={size} height={size} aria-hidden="true">
+    <rect width="120" height="120" rx="34" class="fill-base"></rect>
+    <rect x="60" y="34" width="5" height="60" rx="2.5" class="fill-rose"></rect>
+    <path d="M38 44 L98 19 Q102 62 66 88 Q52 66 38 44 Z" class="fill-gold"></path>
+    <path d="M33 46 L101 17" fill="none" stroke-width="4" stroke-linecap="round" class="stroke-rose"></path>
+    <path d="M26 92 H98 Q94 104 82 104 H40 Q30 104 26 92 Z" class="fill-love"></path>
 </svg>

@@ -1,64 +1,30 @@
 ---
-import { site } from '../site';
-import Logo from './Logo.astro';
-import ThemeToggle from './ThemeToggle.astro';
+import { release } from '../release'
+import BrandIcon from './BrandIcon.astro'
+import Logo from './Logo.astro'
+import ThemeToggle from './ThemeToggle.astro'
+import Button from './ui/Button.astro'
+import IconButton from './ui/IconButton.astro'
 ---
 
-<header class="header">
-	<a class="brand" href="/">
-		<Logo size={36} />
-		<span class="wordmark">scirocco</span>
-	</a>
+<header class="flex flex-wrap items-center justify-between gap-3 py-5">
+    <a class="text-text flex min-h-11 items-center gap-2.5 no-underline" href="/">
+        <Logo size={36} />
+        <span class="text-2xl font-medium tracking-[-0.02em]">scirocco</span>
+    </a>
 
-	<nav class="nav" aria-label="Main">
-		<a class="nav-link" href={site.githubUrl}>GitHub</a>
-		<ThemeToggle />
-		<a class="button" href={site.downloadUrl}>Download</a>
-	</nav>
+    <!-- The icon buttons' 44px hit areas already pad their 20px icons. -->
+    <nav class="flex items-center gap-1" aria-label="Main">
+        <IconButton href="https://github.com/scirocco-os/scirocco" aria-label="GitHub">
+            <BrandIcon name="github" size={20} />
+        </IconButton>
+        <ThemeToggle />
+        <Button
+            href={release.downloadUrl}
+            disabled={!release.available}
+            title={release.available ? undefined : 'Coming soon'}
+        >
+            Download
+        </Button>
+    </nav>
 </header>
-
-<style>
-	.header {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-		padding: 1.25rem 0;
-	}
-
-	.brand {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		min-height: 44px;
-		color: var(--text);
-		text-decoration: none;
-	}
-
-	.wordmark {
-		font-size: 24px;
-		font-weight: 500;
-		letter-spacing: -0.02em;
-	}
-
-	.nav {
-		display: flex;
-		align-items: center;
-		/* The theme toggle's 44px hit area already pads its 20px icon. */
-		gap: 0.25rem;
-	}
-
-	.nav-link {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		color: var(--muted);
-		font-size: 15px;
-		text-decoration: none;
-	}
-
-	.nav-link:hover {
-		color: var(--text);
-	}
-</style>

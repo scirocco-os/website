@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { cn } from '../../libs/merge'
+
+interface Props extends HTMLAttributes<'a'> {
+    // Gold is reserved for the primary action; everything else is outlined.
+    variant?: 'primary' | 'outline'
+    size?: 'md' | 'lg'
+    // Shown but not usable: renders without a link, so it cannot be followed or focused.
+    disabled?: boolean
+}
+
+const { variant = 'primary', size = 'md', disabled = false, class: className, href, ...attributes } = Astro.props
+
+const variants = {
+    primary: 'bg-gold text-on-gold hover:brightness-110',
+    outline: 'border border-line text-text hover:bg-overlay',
+}
+
+const baseClasses =
+    'inline-flex items-center justify-center gap-2 rounded-full font-medium no-underline transition focus-visible:rounded-full'
+
+const sizes = {
+    md: 'min-h-11 px-4 text-[15px]',
+    lg: 'min-h-13 px-7 text-lg',
+}
+---
+
+{disabled ? (
+    <span
+        class={cn(
+            baseClasses,
+            variants[variant],
+            sizes[size],
+            'cursor-not-allowed opacity-50 hover:bg-transparent hover:brightness-100',
+            variant === 'primary' && 'hover:bg-gold',
+            className,
+        )}
+        aria-disabled="true"
+        {...attributes}
+    >
+        <slot />
+    </span>
+) : (
+    <a class={cn(baseClasses, variants[variant], sizes[size], className)} href={href} {...attributes}>
+        <slot />
+    </a>
+)}

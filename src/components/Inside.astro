@@ -1,101 +1,68 @@
 ---
-import AppWindow from '@lucide/astro/icons/app-window';
-import GalleryHorizontal from '@lucide/astro/icons/gallery-horizontal';
-import Layers from '@lucide/astro/icons/layers';
+import AppWindow from '@lucide/astro/icons/app-window'
+import GalleryHorizontal from '@lucide/astro/icons/gallery-horizontal'
+import Layers from '@lucide/astro/icons/layers'
+import SectionTitle from './ui/SectionTitle.astro'
 
 interface InsideItem {
-	name: string;
-	description: string;
-	icon: typeof Layers;
-	// Name of a colour token from the Base layout.
-	accent: 'gold' | 'rose' | 'love';
+    name: string
+    href: string
+    description: string
+    icon: typeof Layers
+    // Full class names, so Tailwind finds them.
+    accent: 'text-gold' | 'text-rose' | 'text-love'
 }
 
 const items: InsideItem[] = [
-	{
-		name: 'Debian 13 stable',
-		description: 'The base. Security updates and years of support, no surprises.',
-		icon: Layers,
-		accent: 'gold',
-	},
-	{
-		name: 'Niri',
-		description: 'The compositor. Windows line up in columns you scroll through, on Wayland.',
-		icon: GalleryHorizontal,
-		accent: 'rose',
-	},
-	{
-		name: 'Dux Modular Shell',
-		description:
-			'The desktop. Panel, launcher, notifications, login screen and files, themed from your wallpaper.',
-		icon: AppWindow,
-		accent: 'love',
-	},
-];
+    {
+        name: 'Debian 13 stable',
+        href: 'https://www.debian.org',
+        description: 'The base. Security updates and years of support, no surprises.',
+        icon: Layers,
+        accent: 'text-gold',
+    },
+    {
+        name: 'Niri',
+        href: 'https://github.com/niri-wm/niri',
+        description: 'The compositor. Windows line up in columns you scroll through, on Wayland.',
+        icon: GalleryHorizontal,
+        accent: 'text-rose',
+    },
+    {
+        name: 'Dux Shell',
+        href: 'https://github.com/duxlabs-dev/dux-shell',
+        description: 'The desktop. Panel, launcher, notifications, login screen and files, themed from your wallpaper.',
+        icon: AppWindow,
+        accent: 'text-love',
+    },
+]
 ---
 
-<section class="inside" aria-labelledby="inside-title">
-	<h2 id="inside-title" class="section-title">What's inside</h2>
+<section class="flex flex-col gap-7 py-12" aria-labelledby="inside-title">
+    <SectionTitle id="inside-title">What's inside</SectionTitle>
 
-	<div class="grid">
-		{
-			items.map((item) => {
-				const Icon = item.icon;
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-12 gap-y-8">
+        {items.map((item) => {
+            const Icon = item.icon
 
-				return (
-					<div class="item">
-						<span class="tile" style={`--accent: var(--${item.accent})`}>
-							<Icon size={26} aria-hidden="true" />
-						</span>
-						<h3>{item.name}</h3>
-						<p>{item.description}</p>
-					</div>
-				);
-			})
-		}
-	</div>
+            return (
+                <div class="flex flex-col gap-3">
+                    <span
+                        class={`bg-overlay inline-flex size-13 items-center justify-center rounded-2xl ${item.accent}`}
+                    >
+                        <Icon size={26} aria-hidden="true" />
+                    </span>
+                    <h3 class="mt-1 text-xl font-medium">
+                        <a
+                            class="decoration-line underline underline-offset-4 hover:decoration-current"
+                            href={item.href}
+                        >
+                            {item.name}
+                        </a>
+                    </h3>
+                    <p class="text-muted leading-[1.6]">{item.description}</p>
+                </div>
+            )
+        })}
+    </div>
 </section>
-
-<style>
-	.inside {
-		display: flex;
-		flex-direction: column;
-		gap: 1.75rem;
-		padding: 3rem 0;
-	}
-
-	.grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-		gap: 2rem 3rem;
-	}
-
-	.item {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-
-	.tile {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 52px;
-		height: 52px;
-		border-radius: 16px;
-		background: var(--overlay);
-		color: var(--accent);
-	}
-
-	h3 {
-		margin-top: 0.25rem;
-		font-size: 20px;
-		font-weight: 500;
-	}
-
-	p {
-		color: var(--muted);
-		font-size: 16px;
-		line-height: 1.6;
-	}
-</style>

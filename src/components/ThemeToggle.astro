@@ -1,0 +1,117 @@
+---
+import Moon from '@lucide/astro/icons/moon';
+import Sun from '@lucide/astro/icons/sun';
+---
+
+<button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="true">
+	<Sun class="icon-sun" size={20} aria-hidden="true" />
+	<Moon class="icon-moon" size={20} aria-hidden="true" />
+</button>
+
+<script>
+	type Theme = 'light' | 'dark';
+
+	const root = document.documentElement;
+	const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+
+	function readStoredTheme(): Theme | null {
+		try {
+			const storedTheme = localStorage.getItem('theme');
+
+			if (storedTheme === 'light' || storedTheme === 'dark') {
+				return storedTheme;
+			}
+		} catch {
+			// Storage can be blocked; the choice then lasts for this page only.
+		}
+
+		return null;
+	}
+
+	function storeTheme(theme: Theme) {
+		try {
+			localStorage.setItem('theme', theme);
+		} catch {
+			// See readStoredTheme.
+		}
+	}
+
+	function applyTheme(theme: Theme) {
+		root.dataset.theme = theme;
+
+		// The browser chrome follows the page, not only the system preference.
+		const baseColor = getComputedStyle(document.body).backgroundColor;
+		const themeColorTags = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
+
+		for (const tag of themeColorTags) {
+			tag.content = baseColor;
+		}
+
+		const toggles = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
+
+		for (const toggle of toggles) {
+			toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+		}
+	}
+
+	function currentTheme(): Theme {
+		return root.dataset.theme === 'light' ? 'light' : 'dark';
+	}
+
+	applyTheme(currentTheme());
+
+	for (const toggle of document.querySelectorAll<HTMLButtonElement>('.theme-toggle')) {
+		toggle.addEventListener('click', () => {
+			const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+
+			storeTheme(nextTheme);
+			applyTheme(nextTheme);
+		});
+	}
+
+	// Without an explicit choice, keep following the system.
+	systemLight.addEventListener('change', (event) => {
+		if (readStoredTheme() !== null) {
+			return;
+		}
+
+		applyTheme(event.matches ? 'light' : 'dark');
+	});
+</script>
+
+<style>
+	.theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		border-radius: 999px;
+		background: transparent;
+		color: var(--muted);
+		cursor: pointer;
+	}
+
+	.theme-toggle:hover {
+		background: var(--overlay);
+		color: var(--text);
+	}
+
+	.theme-toggle:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: 2px;
+	}
+
+	/* The icon shows the theme a click switches to. */
+	:global([data-theme='dark']) .icon-moon,
+	:global([data-theme='light']) .icon-sun {
+		display: none;
+	}
+
+	/* Needs the theme scripts: hidden when JavaScript does not run. */
+	:global(html:not([data-theme])) .theme-toggle {
+		display: none;
+	}
+</style>

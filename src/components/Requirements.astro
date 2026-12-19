@@ -1,0 +1,45 @@
+---
+// To be verified against the real ISO.
+const requirements = [
+	'64-bit (x86-64) processor',
+	'4 GB of RAM, 8 GB recommended',
+	'20 GB of free disk space',
+	'Graphics card with Wayland support',
+	'UEFI or legacy BIOS',
+	'USB stick of 4 GB or more',
+];
+---
+
+<section class="requirements" aria-labelledby="requirements-title">
+	<h2 id="requirements-title" class="section-title">System requirements</h2>
+
+	<ul>
+		{
+			requirements.map((requirement) => {
+				return <li>{requirement}</li>;
+			})
+		}
+	</ul>
+</section>
+
+<style>
+	.requirements {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		padding: 3rem 0 4rem;
+	}
+
+	ul {
+		margin: 0;
+		padding-left: 1.25rem;
+		columns: 2 280px;
+		column-gap: 3rem;
+		font-size: 17px;
+		line-height: 2;
+	}
+
+	li {
+		break-inside: avoid;
+	}
+</style>

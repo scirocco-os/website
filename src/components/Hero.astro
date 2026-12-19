@@ -1,0 +1,63 @@
+---
+import { site } from '../site';
+
+const { version, platform, isoSize } = site.release;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+	<h1 id="hero-title">A modern desktop on solid ground.</h1>
+	<p class="sub">
+		Debian stable underneath, a fast tiling desktop on top. Ready from the first boot.
+	</p>
+
+	<div class="download">
+		<a class="button hero-button" href={site.downloadUrl}>Download the ISO</a>
+		<p class="meta">Scirocco {version} · {platform} · {isoSize}</p>
+	</div>
+</section>
+
+<style>
+	.hero {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.5rem;
+		padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+		text-align: center;
+	}
+
+	h1 {
+		/* Keeps the title within two lines at every width. */
+		max-width: 13em;
+		font-size: clamp(36px, 5vw, 60px);
+		font-weight: 600;
+		line-height: 1.08;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+
+	.sub {
+		max-width: 32em;
+		color: var(--muted);
+		font-size: clamp(17px, 1.6vw, 20px);
+		line-height: 1.55;
+	}
+
+	.download {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.hero-button {
+		min-height: 52px;
+		padding: 0 1.75rem;
+		font-size: 18px;
+	}
+
+	.meta {
+		color: var(--muted);
+		font-size: 14px;
+	}
+</style>

@@ -1,7 +1,7 @@
 # Scirocco website
 
-One-page site for [Scirocco](https://github.com/scirocco-os/scirocco), built with Astro as a static site and deployed
-to GitHub Pages at [sciroccoos.org](https://sciroccoos.org).
+Website of [Scirocco](https://github.com/scirocco-os/scirocco): the landing page and the news, built with Astro as a
+static site and deployed to GitHub Pages at [sciroccoos.org](https://sciroccoos.org).
 
 ## Development
 

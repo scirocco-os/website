@@ -1,0 +1,27 @@
+---
+import wallpaperDark from '../../design/wallpapers/scirocco-torre-pali-dark.svg?url'
+// The default wallpapers stand in for a desktop screenshot for now, one per theme.
+import wallpaperDawn from '../../design/wallpapers/scirocco-torre-pali-dawn.svg?url'
+
+// The ring frames the picture where its sky meets the page background.
+const imageClasses = 'aspect-video w-full rounded-[20px] bg-overlay object-cover ring-1 ring-line'
+---
+
+<section class="pb-16" aria-label="Desktop">
+    <img
+        class={`${imageClasses} light:hidden`}
+        src={wallpaperDark}
+        alt="Scirocco wallpaper: Torre Pali at sunset, the logo's boat on the horizon"
+        width="3840"
+        height="2160"
+        decoding="async"
+    />
+    <img
+        class={`${imageClasses} light:block hidden`}
+        src={wallpaperDawn}
+        alt="Scirocco wallpaper: Torre Pali at sunrise, the logo's boat on the horizon"
+        width="3840"
+        height="2160"
+        decoding="async"
+    />
+</section>

@@ -1,27 +1,35 @@
 ---
+import { Image } from 'astro:assets'
 // The first-login desktop, one screenshot per theme (2560x1440 at scale 1.5).
-import desktopDark from '../assets/screenshots/scirocco-desktop-dark.png?url'
-import desktopDawn from '../assets/screenshots/scirocco-desktop-dawn.png?url'
+import desktopDark from '#assets/screenshots/scirocco-desktop-dark.png'
+import desktopDawn from '#assets/screenshots/scirocco-desktop-dawn.png'
 
 // The ring frames the picture where its sky meets the page background.
 const imageClasses = 'aspect-video w-full rounded-[20px] bg-overlay object-cover ring-1 ring-line'
+
+// Flat colours compress well in AVIF. Up to twice the content width, for high-density screens.
+const widths = [640, 1120, 1680, 2240]
+const sizes = '(min-width: 1120px) 1072px, calc(100vw - 3rem)'
 ---
 
+<!-- Lazy, so the browser skips the screenshot of the theme that is hidden. -->
 <section class="pb-16" aria-label="Desktop">
-    <img
+    <Image
         class:list={[imageClasses, 'light:hidden']}
         src={desktopDark}
         alt="The Scirocco desktop in the dark theme: the Dux Shell bar, the Torre Pali wallpaper at sunset and the dock"
-        width="2560"
-        height="1440"
-        decoding="async"
+        format="avif"
+        widths={widths}
+        sizes={sizes}
+        loading="lazy"
     />
-    <img
+    <Image
         class:list={[imageClasses, 'hidden light:block']}
         src={desktopDawn}
         alt="The Scirocco desktop in the light theme: the Dux Shell bar, the Torre Pali wallpaper at sunrise and the dock"
-        width="2560"
-        height="1440"
-        decoding="async"
+        format="avif"
+        widths={widths}
+        sizes={sizes}
+        loading="lazy"
     />
 </section>

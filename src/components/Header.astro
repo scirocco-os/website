@@ -21,22 +21,15 @@ const newsCurrent = inNews ? 'page' : undefined
 
     <!-- The icon buttons' 44px hit areas already pad their 20px icons. -->
     <nav class="flex items-center gap-1" aria-label="Main">
-        <!-- Text from sm up; on phones an icon, so the header stays on one line. -->
+        <!-- Text from sm up; on phones an icon button, so the header stays on one line. The text stays as its name. -->
         <a
-            class="hidden min-h-11 items-center rounded-full px-3 text-[15px] font-medium text-muted transition hover:text-text focus-visible:rounded-full aria-[current=page]:text-text sm:inline-flex"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-[15px] font-medium text-muted transition hover:text-text focus-visible:rounded-full aria-[current=page]:text-text max-sm:hover:bg-overlay sm:px-3"
             href={newsHref}
             aria-current={newsCurrent}
         >
-            News
+            <Newspaper class="sm:hidden" size={20} aria-hidden="true" />
+            <span class="max-sm:sr-only">News</span>
         </a>
-        <IconButton
-            href={newsHref}
-            aria-label="News"
-            aria-current={newsCurrent}
-            class="aria-[current=page]:text-text sm:hidden"
-        >
-            <Newspaper size={20} aria-hidden="true" />
-        </IconButton>
         <IconButton href="https://github.com/scirocco-os/scirocco" aria-label="GitHub">
             <BrandIcon name="github" size={20} />
         </IconButton>

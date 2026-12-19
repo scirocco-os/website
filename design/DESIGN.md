@@ -131,6 +131,8 @@ Font: **Outfit** (weights 400, 500, 600), self-hosted, `system-ui, sans-serif` a
   accessible label.
 - **Icon tile**: 52px, radius 16px, `overlay` background, icon in the item's accent colour.
 - **Text link**: `text` colour, underline in `line` with 3px offset; the underline takes the text colour on hover.
+- **Badge**: small outlined pill, 1px `line` ring, 14px `muted` text, at least 32px tall; a leading word in `text` /
+  500 for the part that matters (the release stage). Shows a status, never an action.
 - **Disclosure (FAQ)**: rows separated by `line`, question 18px / 500 with a chevron that turns on open, answer in
   `muted`. Native `<details>`, no script needed.
 - **Theme toggle**: icon button showing the theme it switches to (sun in dark, moon in light). Follows the system until
@@ -181,8 +183,12 @@ The OS repository renders every SVG in `packages/scirocco/branding/wallpapers/` 
 - Scirocco is unofficial. Wherever Debian is named prominently, say so:
   "Not affiliated with the Debian Project. Debian is a registered trademark of Software in the Public Interest, Inc."
 - Placeholders in square brackets and capitals (`[ISO SIZE]`, `[ANSWER]`) until the real value exists.
-- Releases are named with version and codename: Scirocco 13.0 “Torre Pali”. The codename covers every 13.x release
-  and appears only in public material (website, announcements), never in the system itself.
+- The codename belongs to the major release, not to a version: Scirocco 13 “Torre Pali” covers every 13.x, alphas
+  and betas included. Write it next to the series or a final version (Scirocco 13.0 “Torre Pali”), never next to a
+  pre-release: Scirocco 13.0 Alpha 2, without codename. It appears only in public material (website, announcements),
+  never in the system itself.
+- While the series is in alpha or beta, say so where people download it: the stage in the hero badge and a short
+  note under the download button.
 
 ## Social preview
 

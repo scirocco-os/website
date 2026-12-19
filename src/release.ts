@@ -1,7 +1,11 @@
 interface Release {
-    version: string
+    // The major release the codename belongs to: every 13.x, alphas and betas included.
+    series: string
     // Shown on the site only: the OS itself does not carry it.
     codename: string
+    version: string
+    // Set while the series is not final: the hero says so and warns against everyday use.
+    stage?: 'Alpha' | 'Beta'
     // False until the first ISO is out: the download buttons show as coming soon.
     available: boolean
     downloadUrl: string
@@ -13,8 +17,10 @@ interface Release {
 // Current release: the header and hero download buttons read it, so a new
 // release only changes this file.
 export const release: Release = {
-    version: '13.0 Alpha 2',
+    series: '13',
     codename: 'Torre Pali',
+    version: '13.0 Alpha 2',
+    stage: 'Alpha',
     available: true,
     // The ISO itself, so the button starts the download.
     downloadUrl:

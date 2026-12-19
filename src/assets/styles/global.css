@@ -53,14 +53,9 @@
 }
 
 @layer base {
+    /* Without a theme class the system decides; the class set by the theme script wins. */
     :root {
-        color-scheme: dark;
-    }
-
-    @media (prefers-color-scheme: light) {
-        :root {
-            color-scheme: light;
-        }
+        color-scheme: light dark;
     }
 
     :root.dark {

@@ -13,28 +13,17 @@ import IconButton from '#components/ui/IconButton.astro'
 <script>
     type Theme = 'light' | 'dark'
 
+    // The theme script in Base.astro has already set the theme class, and data-theme-choice if the user picked one.
     const root = document.documentElement
     const systemLight = window.matchMedia('(prefers-color-scheme: light)')
-
-    function readStoredTheme(): Theme | null {
-        try {
-            const storedTheme = localStorage.getItem('theme')
-
-            if (storedTheme === 'light' || storedTheme === 'dark') {
-                return storedTheme
-            }
-        } catch {
-            // Storage can be blocked; the choice then lasts for this page only.
-        }
-
-        return null
-    }
+    const toggles = document.querySelectorAll<HTMLButtonElement>('.theme-toggle')
+    const themeColorTags = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
 
     function storeTheme(theme: Theme) {
         try {
             localStorage.setItem('theme', theme)
         } catch {
-            // See readStoredTheme.
+            // Storage can be blocked; the choice then lasts for this page only.
         }
     }
 
@@ -48,13 +37,10 @@ import IconButton from '#components/ui/IconButton.astro'
 
         // The browser chrome follows the page, not only the system preference.
         const baseColor = getComputedStyle(document.body).backgroundColor
-        const themeColorTags = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
 
         for (const tag of themeColorTags) {
             tag.content = baseColor
         }
-
-        const toggles = document.querySelectorAll<HTMLButtonElement>('.theme-toggle')
 
         for (const toggle of toggles) {
             toggle.setAttribute('aria-pressed', String(theme === 'dark'))
@@ -63,18 +49,19 @@ import IconButton from '#components/ui/IconButton.astro'
 
     applyTheme(currentTheme())
 
-    for (const toggle of document.querySelectorAll<HTMLButtonElement>('.theme-toggle')) {
+    for (const toggle of toggles) {
         toggle.addEventListener('click', () => {
             const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark'
 
+            root.dataset.themeChoice = nextTheme
             storeTheme(nextTheme)
             applyTheme(nextTheme)
         })
     }
 
-    // Without an explicit choice, keep following the system.
+    // Without a choice of the user's, keep following the system.
     systemLight.addEventListener('change', (event) => {
-        if (readStoredTheme() !== null) {
+        if (root.dataset.themeChoice !== undefined) {
             return
         }
 

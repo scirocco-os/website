@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+    Source of public/og-image.png (1200 × 630, the size social networks preview).
+    Render from the repository root:
+    chromium --headless=new --hide-scrollbars --window-size=1200,630 \
+        --screenshot=public/og-image.png design/og/og-image.html
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            @font-face {
+                font-family: Outfit;
+                font-weight: 500;
+                src: url('../../node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2');
+            }
+
+            @font-face {
+                font-family: Outfit;
+                font-weight: 600;
+                src: url('../../node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2');
+            }
+
+            html,
+            body {
+                margin: 0;
+                width: 1200px;
+                height: 630px;
+                overflow: hidden;
+            }
+
+            body {
+                position: relative;
+                background: #191724 url('../wallpapers/scirocco-torre-pali-dark.svg') center 70% / cover;
+                font-family: Outfit, sans-serif;
+                color: #e0def4;
+            }
+
+            /* Darkens the sky behind the text; the tower and the sun stay untouched. */
+            body::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(180deg, rgb(25 23 36 / 0.85) 0%, rgb(25 23 36 / 0) 45%);
+            }
+
+            .content {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 18px;
+                padding: 56px 64px;
+                text-align: right;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                font-size: 40px;
+                font-weight: 500;
+                letter-spacing: -0.02em;
+            }
+
+            h1 {
+                margin: 0;
+                max-width: 11em;
+                font-size: 60px;
+                font-weight: 600;
+                line-height: 1.08;
+                letter-spacing: -0.02em;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="content">
+            <div class="brand">
+                <img src="../logo/scirocco-icon-dark.svg" width="56" height="56" alt="" />
+                scirocco
+            </div>
+            <h1>A modern desktop on solid ground.</h1>
+        </div>
+    </body>
+</html>

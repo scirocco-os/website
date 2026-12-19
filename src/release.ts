@@ -13,10 +13,10 @@ interface Release {
 // Current release: the header and hero download buttons read it, so a new
 // release only changes this file.
 export const release: Release = {
-    version: '13.0',
+    version: '13.0 Alpha 1',
     codename: 'Torre Pali',
     available: false,
-    // Assumed location of the ISO until a real download URL exists.
-    downloadUrl: 'https://github.com/scirocco-os/scirocco/releases/latest',
+    // The release page, not releases/latest: GitHub leaves pre-releases out of latest.
+    downloadUrl: 'https://github.com/scirocco-os/scirocco/releases/tag/v13.0-alpha1',
     isoSize: '[ISO SIZE]',
 }

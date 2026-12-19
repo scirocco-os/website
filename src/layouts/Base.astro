@@ -10,9 +10,14 @@ interface Props {
 }
 
 const {
-    title = 'Scirocco',
-    description = 'Debian stable underneath, a fast tiling desktop on top. Ready from the first boot.',
+    title = 'Scirocco: a modern desktop on solid ground',
+    description = 'Scirocco is Debian 13 stable with the Niri compositor and Dux Shell, ready from the first boot.',
 } = Astro.props
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
+// Social previews need an absolute URL. Source: design/og/og-image.html.
+const ogImageUrl = new URL('/og-image.png', Astro.site)
+const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern desktop on solid ground.'"
 ---
 
 <html lang="en">
@@ -23,10 +28,27 @@ const {
         <meta name="color-scheme" content="dark light" />
         <meta name="theme-color" content="#191724" media="(prefers-color-scheme: dark)" />
         <meta name="theme-color" content="#faf4ed" media="(prefers-color-scheme: light)" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-        <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <meta name="generator" content={Astro.generator} />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Scirocco" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={ogImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image:alt" content={ogImageAlt} />
         <script is:inline>
             // Runs before the first paint so a stored choice never flashes the other theme.
             ;(function () {

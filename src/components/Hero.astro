@@ -2,10 +2,15 @@
 import Button from '#components/ui/Button.astro'
 import { release } from '#release'
 
+const releaseName = `Scirocco ${release.version} “${release.codename}”`
+
 // Before the first release the size is unknown, so the line says the ISO is on its way instead.
 const releaseLine = release.available
-    ? `Scirocco ${release.version} · 64-bit PC · ${release.isoSize}`
-    : `Coming soon · Scirocco ${release.version} · 64-bit PC`
+    ? `${releaseName} · 64-bit PC · ${release.isoSize}`
+    : `Coming soon · ${releaseName} · 64-bit PC`
+
+// The checksum makes sense only next to a file that can be downloaded.
+const checksum = release.available ? release.sha256 : undefined
 ---
 
 <section
@@ -26,5 +31,10 @@ const releaseLine = release.available
     <div class="flex flex-col items-center gap-3">
         <Button href={release.downloadUrl} size="lg" disabled={!release.available}>Download the ISO</Button>
         <p class="text-sm text-muted">{releaseLine}</p>
+        {checksum && (
+            <p class="font-mono max-w-[36em] text-xs break-all text-muted">
+                SHA-256 <span class="select-all">{checksum}</span>
+            </p>
+        )}
     </div>
 </section>

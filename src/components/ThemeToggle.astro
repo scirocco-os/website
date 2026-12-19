@@ -1,13 +1,13 @@
 ---
 import Moon from '@lucide/astro/icons/moon'
 import Sun from '@lucide/astro/icons/sun'
-import IconButton from './ui/IconButton.astro'
+import IconButton from '#components/ui/IconButton.astro'
 ---
 
-<!-- Hidden until the theme script runs. The icon shows the theme a click switches to. -->
-<IconButton class="theme-toggle scripted:inline-flex hidden" aria-label="Dark theme" aria-pressed="true">
+<!-- Hidden without the theme script. The icon shows the theme a click switches to. -->
+<IconButton class="theme-toggle unscripted:hidden" aria-label="Dark theme" aria-pressed="true">
     <Sun class="light:hidden" size={20} aria-hidden="true" />
-    <Moon class="light:block hidden" size={20} aria-hidden="true" />
+    <Moon class="hidden light:block" size={20} aria-hidden="true" />
 </IconButton>
 
 <script>
@@ -38,10 +38,13 @@ import IconButton from './ui/IconButton.astro'
         }
     }
 
+    function currentTheme(): Theme {
+        return root.classList.contains('light') ? 'light' : 'dark'
+    }
+
     function applyTheme(theme: Theme) {
-        root.dataset.theme = theme
-        // The news pages' Markdown styles follow html.dark.
         root.classList.toggle('dark', theme === 'dark')
+        root.classList.toggle('light', theme === 'light')
 
         // The browser chrome follows the page, not only the system preference.
         const baseColor = getComputedStyle(document.body).backgroundColor
@@ -56,10 +59,6 @@ import IconButton from './ui/IconButton.astro'
         for (const toggle of toggles) {
             toggle.setAttribute('aria-pressed', String(theme === 'dark'))
         }
-    }
-
-    function currentTheme(): Theme {
-        return root.dataset.theme === 'light' ? 'light' : 'dark'
     }
 
     applyTheme(currentTheme())

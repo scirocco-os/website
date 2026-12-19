@@ -1,8 +1,6 @@
 ---
-import '@fontsource/outfit/400.css'
-import '@fontsource/outfit/500.css'
-import '@fontsource/outfit/600.css'
-import '../assets/styles/global.css'
+import { Font } from 'astro:assets'
+import '#assets/styles/global.css'
 
 interface Props {
     title?: string
@@ -30,8 +28,7 @@ const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern des
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <link rel="sitemap" href="/sitemap-index.xml" />
-        <meta name="generator" content={Astro.generator} />
+        <Font cssVariable="--font-outfit" preload />
 
         <!-- The news pages fill this slot with their own title and metadata. -->
         <slot name="head">
@@ -52,6 +49,7 @@ const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern des
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:image:alt" content={ogImageAlt} />
         </slot>
+
         <script is:inline>
             // Runs before the first paint so a stored choice never flashes the other theme.
             ;(function () {
@@ -65,12 +63,9 @@ const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern des
 
                 const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
                 const systemTheme = prefersLight ? 'light' : 'dark'
+                const isStored = storedTheme === 'light' || storedTheme === 'dark'
 
-                const theme = storedTheme || systemTheme
-
-                document.documentElement.dataset.theme = theme
-                // The news pages' Markdown styles follow html.dark.
-                document.documentElement.classList.toggle('dark', theme === 'dark')
+                document.documentElement.classList.add(isStored ? storedTheme : systemTheme)
             })()
         </script>
     </head>

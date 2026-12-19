@@ -1,27 +1,28 @@
 @import 'tailwindcss';
 
 /*
- * light: matches the light theme. The theme script sets data-theme before the first paint;
- * without JavaScript there is no data-theme and the system preference decides.
+ * The theme is a class on <html>: dark or light, set by the theme script before the first paint.
+ * Without JavaScript there is neither, and the system preference decides.
  */
 @custom-variant light {
-    &:where([data-theme='light'], [data-theme='light'] *) {
+    &:where(:root.light, :root.light *) {
         @slot;
     }
 
     @media (prefers-color-scheme: light) {
-        &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+        &:where(:root:not(.dark, .light), :root:not(.dark, .light) *) {
             @slot;
         }
     }
 }
 
-/* Only when the theme script ran: controls that need it stay hidden otherwise. */
-@custom-variant scripted (&:where([data-theme], [data-theme] *));
+/* Only when the theme script did not run: hides the controls that need it. */
+@custom-variant unscripted (&:where(:root:not(.dark, .light) *));
 
 @theme {
     --font-*: initial;
-    --font-sans: 'Outfit', system-ui, sans-serif;
+    /* --font-outfit comes from the fonts in astro.config.ts, with its fallbacks. */
+    --font-sans: var(--font-outfit);
 
     /*
      * Each colour is light-dark(Rosé Pine Dawn, Rosé Pine): the active colour-scheme picks one.
@@ -39,7 +40,16 @@
     --color-love: light-dark(#b4637a, #eb6f92);
     /* Text on gold stays dark in both themes. */
     --color-on-gold: #191724;
-    --color-transparent: transparent;
+}
+
+/* A link inside text: the text's own colour, with a quiet underline that firms up on hover. */
+@utility text-link {
+    @apply text-text underline decoration-line underline-offset-3 hover:decoration-current;
+}
+
+/* The title of a page other than the home: the news index and each post. */
+@utility page-title {
+    @apply text-[clamp(32px,4vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em] text-balance;
 }
 
 @layer base {
@@ -53,11 +63,11 @@
         }
     }
 
-    :root[data-theme='dark'] {
+    :root.dark {
         color-scheme: dark;
     }
 
-    :root[data-theme='light'] {
+    :root.light {
         color-scheme: light;
     }
 
@@ -66,22 +76,22 @@
     }
 
     body {
-        @apply bg-base text-text min-h-screen font-sans antialiased;
+        @apply min-h-screen bg-base font-sans text-text antialiased;
     }
 
     :focus-visible {
-        @apply outline-gold rounded-sm outline-2 outline-offset-3;
+        @apply rounded-sm outline-2 outline-offset-3 outline-gold;
     }
 }
 
 /*
  * The news posts' Markdown (JAAMD, inside .jaamd-content) in the site's colours and type.
- * Unlayered, so it wins over JAAMD's defaults and its Rosé Pine preset. Gold stays for actions:
- * links look like the site's, text colour with a quiet underline.
+ * Unlayered, so it wins over JAAMD's defaults and its Rosé Pine preset, which follows html.dark.
+ * Gold stays for actions: links look like the site's.
  */
 :root,
 :root.dark {
-    --jaamd-font-sans: 'Outfit', system-ui, sans-serif;
+    --jaamd-font-sans: var(--font-sans);
     --jaamd-font-size: 17px;
     --jaamd-bg: var(--color-base);
     --jaamd-color-fg: var(--color-text);
@@ -103,7 +113,7 @@
 }
 
 .news-post a:not(.jaamd-heading-link) {
-    @apply text-text decoration-line font-normal underline underline-offset-3 hover:decoration-current;
+    @apply font-normal text-link;
 }
 
 .news-post .jaamd-heading-link {

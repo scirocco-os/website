@@ -1,16 +1,21 @@
 ---
 import Newspaper from '@lucide/astro/icons/newspaper'
-import { release } from '../release'
-import BrandIcon from './BrandIcon.astro'
-import Logo from './Logo.astro'
-import ThemeToggle from './ThemeToggle.astro'
-import Button from './ui/Button.astro'
-import IconButton from './ui/IconButton.astro'
+import BrandIcon from '#components/BrandIcon.astro'
+import Logo from '#components/Logo.astro'
+import ThemeToggle from '#components/ThemeToggle.astro'
+import Button from '#components/ui/Button.astro'
+import IconButton from '#components/ui/IconButton.astro'
+import { release } from '#release'
+
+const newsHref = '/news/'
+const inNews = Astro.url.pathname.startsWith(newsHref)
+// Marks the News link as the current section on every news page.
+const newsCurrent = inNews ? 'page' : undefined
 ---
 
 <header class="flex flex-wrap items-center justify-between gap-3 py-5">
-    <a class="text-text flex min-h-11 items-center gap-2.5 no-underline" href="/">
-        <Logo size={36} />
+    <a class="flex min-h-11 items-center gap-2.5 text-text no-underline" href="/">
+        <Logo />
         <span class="text-2xl font-medium tracking-[-0.02em]">scirocco</span>
     </a>
 
@@ -18,12 +23,18 @@ import IconButton from './ui/IconButton.astro'
     <nav class="flex items-center gap-1" aria-label="Main">
         <!-- Text from sm up; on phones an icon, so the header stays on one line. -->
         <a
-            class="text-muted hover:text-text hidden min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition focus-visible:rounded-full sm:inline-flex"
-            href="/news/"
+            class="hidden min-h-11 items-center rounded-full px-3 text-[15px] font-medium text-muted transition hover:text-text focus-visible:rounded-full aria-[current=page]:text-text sm:inline-flex"
+            href={newsHref}
+            aria-current={newsCurrent}
         >
             News
         </a>
-        <IconButton href="/news/" aria-label="News" class="sm:hidden">
+        <IconButton
+            href={newsHref}
+            aria-label="News"
+            aria-current={newsCurrent}
+            class="aria-[current=page]:text-text sm:hidden"
+        >
             <Newspaper size={20} aria-hidden="true" />
         </IconButton>
         <IconButton href="https://github.com/scirocco-os/scirocco" aria-label="GitHub">

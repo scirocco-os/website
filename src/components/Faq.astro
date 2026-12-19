@@ -1,62 +1,77 @@
 ---
-import ChevronDown from '@lucide/astro/icons/chevron-down'
-import SectionTitle from './ui/SectionTitle.astro'
-
-interface FaqItem {
-    question: string
-    // Trusted HTML written here: plain text with <a> links to the projects we use.
-    answer: string
-}
-
-const items: FaqItem[] = [
-    {
-        question: 'Is Scirocco free?',
-        answer: 'Yes. Scirocco costs nothing, and its own files are released under the MIT License. Everything else on the ISO comes from <a href="https://www.debian.org">Debian</a> and <a href="https://duxlabs.dev">Dux Labs</a> and keeps its own license, including the non-free firmware that makes common Wi-Fi, graphics and sound hardware work.',
-    },
-    {
-        question: 'How is it different from Debian?',
-        answer: 'It is <a href="https://www.debian.org">Debian</a> 13 stable with <a href="https://github.com/YaLTeR/niri">Niri</a> and <a href="https://github.com/duxlabs-dev/dux-shell">Dux Shell</a> already installed, each with its own defaults. Scirocco adds its theme and a few touches, nothing more, and the system still identifies itself as Debian.',
-    },
-    {
-        question: 'Can I try it before installing?',
-        answer: 'Yes. The ISO starts a live session straight into the desktop, without touching your disk. To install, open Install Scirocco from the live session.',
-    },
-    {
-        question: 'How do I get updates?',
-        answer: 'Through apt, like on Debian: security and stable updates come from <a href="https://www.debian.org/security/">Debian</a>, and Dux Shell from the <a href="https://duxlabs.dev">Dux Labs</a> repositories, which stay configured after installation.',
-    },
-    {
-        question: 'Does it work with NVIDIA graphics cards?',
-        answer: 'Scirocco adds nothing specific for NVIDIA: it works as Debian and Niri do. Install the driver as described in <a href="https://wiki.debian.org/NvidiaGraphicsDrivers">Debian\'s guide</a>, then check <a href="https://github.com/niri-wm/niri/wiki/Nvidia">Niri\'s notes on NVIDIA</a> for known quirks.',
-    },
-    {
-        question: 'What does the name mean?',
-        answer: 'The <a href="https://en.wikipedia.org/wiki/Sirocco">scirocco</a> is the warm wind that blows from the south-east across the Mediterranean, from the Sahara to southern Italy.',
-    },
-]
+import FaqItem from '#components/ui/FaqItem.astro'
+import SectionTitle from '#components/ui/SectionTitle.astro'
 ---
 
 <section class="flex flex-col gap-5 pt-12 pb-16" aria-labelledby="faq-title">
     <SectionTitle id="faq-title">FAQ</SectionTitle>
 
     <div>
-        {items.map((item) => {
-            return (
-                <details class="group border-line border-b first:border-t">
-                    <summary class="hover:[&_svg]:text-text flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-4 text-lg font-medium [&::-webkit-details-marker]:hidden">
-                        <span>{item.question}</span>
-                        <ChevronDown
-                            class="text-muted shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
-                            size={20}
-                            aria-hidden="true"
-                        />
-                    </summary>
-                    <p
-                        class="text-muted [&_a]:text-text [&_a]:decoration-line max-w-[46em] pb-5 leading-[1.6] [&_a]:underline [&_a]:underline-offset-3 [&_a:hover]:decoration-current"
-                        set:html={item.answer}
-                    />
-                </details>
-            )
-        })}
+        <FaqItem question="Is Scirocco free?">
+            Yes. Scirocco costs nothing, and its own files are released under the MIT License. Everything else on the
+            ISO comes from{' '}
+            <a class="text-link" href="https://www.debian.org">
+                Debian
+            </a>{' '}
+            and
+            <a class="text-link" href="https://duxlabs.dev">
+                Dux Labs
+            </a>{' '}
+            and keeps its own license, including the non-free firmware that makes common Wi-Fi, graphics and sound
+            hardware work.
+        </FaqItem>
+
+        <FaqItem question="How is it different from Debian?">
+            It is{' '}
+            <a class="text-link" href="https://www.debian.org">
+                Debian
+            </a>{' '}
+            13 stable with
+            <a class="text-link" href="https://github.com/niri-wm/niri">
+                Niri
+            </a>{' '}
+            and
+            <a class="text-link" href="https://github.com/duxlabs-dev/dux-shell">
+                Dux Shell
+            </a>{' '}
+            already installed, each with its own defaults. Scirocco adds its theme and a few touches, nothing more, and
+            the system still identifies itself as Debian.
+        </FaqItem>
+
+        <FaqItem question="Can I try it before installing?">
+            Yes. The ISO starts a live session straight into the desktop, without touching your disk. To install, open
+            Install Scirocco from the live session.
+        </FaqItem>
+
+        <FaqItem question="How do I get updates?">
+            Through apt, like on Debian: security and stable updates come from
+            <a class="text-link" href="https://www.debian.org/security/">
+                Debian
+            </a>, and Dux Shell from the
+            <a class="text-link" href="https://duxlabs.dev">
+                Dux Labs
+            </a>{' '}
+            repositories, which stay configured after installation.
+        </FaqItem>
+
+        <FaqItem question="Does it work with NVIDIA graphics cards?">
+            Scirocco adds nothing specific for NVIDIA: it works as Debian and Niri do. Install the driver as described
+            in{' '}
+            <a class="text-link" href="https://wiki.debian.org/NvidiaGraphicsDrivers">
+                Debian's guide
+            </a>, then check
+            <a class="text-link" href="https://github.com/niri-wm/niri/wiki/Nvidia">
+                Niri's notes on NVIDIA
+            </a>{' '}
+            for known quirks.
+        </FaqItem>
+
+        <FaqItem question="What does the name mean?">
+            The{' '}
+            <a class="text-link" href="https://en.wikipedia.org/wiki/Sirocco">
+                scirocco
+            </a>{' '}
+            is the warm wind that blows from the south-east across the Mediterranean, from the Sahara to southern Italy.
+        </FaqItem>
     </div>
 </section>

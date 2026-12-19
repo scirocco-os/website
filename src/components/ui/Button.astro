@@ -1,6 +1,5 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
-import { cn } from '../../libs/merge'
 
 interface Props extends HTMLAttributes<'a'> {
     // Gold is reserved for the primary action; everything else is outlined.
@@ -13,36 +12,36 @@ interface Props extends HTMLAttributes<'a'> {
 const { variant = 'primary', size = 'md', disabled = false, class: className, href, ...attributes } = Astro.props
 
 const variants = {
-    primary: 'bg-gold text-on-gold hover:brightness-110',
-    outline: 'border border-line text-text hover:bg-overlay',
+    primary: 'bg-gold text-on-gold',
+    outline: 'border border-line text-text',
 }
 
-const baseClasses =
-    'inline-flex items-center justify-center gap-2 rounded-full font-medium no-underline transition focus-visible:rounded-full'
+// Hover feedback only on a button that can be used.
+const hovers = {
+    primary: 'hover:brightness-110',
+    outline: 'hover:bg-overlay',
+}
 
 const sizes = {
     md: 'min-h-11 px-4 text-[15px]',
     lg: 'min-h-13 px-7 text-lg',
 }
+
+const classes = [
+    'inline-flex items-center justify-center gap-2 rounded-full font-medium no-underline transition focus-visible:rounded-full',
+    variants[variant],
+    sizes[size],
+    disabled ? 'cursor-not-allowed opacity-50' : hovers[variant],
+    className,
+]
 ---
 
 {disabled ? (
-    <span
-        class={cn(
-            baseClasses,
-            variants[variant],
-            sizes[size],
-            'cursor-not-allowed opacity-50 hover:bg-transparent hover:brightness-100',
-            variant === 'primary' && 'hover:bg-gold',
-            className,
-        )}
-        aria-disabled="true"
-        {...attributes}
-    >
+    <span class:list={classes} aria-disabled="true" {...attributes}>
         <slot />
     </span>
 ) : (
-    <a class={cn(baseClasses, variants[variant], sizes[size], className)} href={href} {...attributes}>
+    <a class:list={classes} href={href} {...attributes}>
         <slot />
     </a>
 )}

@@ -5,8 +5,9 @@ export default defineConfig({
     tabWidth: 4,
     singleQuote: true,
     semi: false,
+    // The stylesheet tells the sorter which classes are ours (colours, variants).
     sortTailwindcss: {
-        functions: ['cn', 'cva'],
+        stylesheet: './src/assets/styles/global.css',
     },
     sortImports: {
         groups: ['type', 'builtin', 'external', 'internal', ['parent', 'sibling', 'index'], 'side_effect', 'unknown'],

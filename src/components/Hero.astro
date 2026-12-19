@@ -1,6 +1,11 @@
 ---
-import { release } from '../release'
-import Button from './ui/Button.astro'
+import Button from '#components/ui/Button.astro'
+import { release } from '#release'
+
+// Before the first release the size is unknown, so the line says the ISO is on its way instead.
+const releaseLine = release.available
+    ? `Scirocco ${release.version} · 64-bit PC · ${release.isoSize}`
+    : `Coming soon · Scirocco ${release.version} · 64-bit PC`
 ---
 
 <section
@@ -14,18 +19,12 @@ import Button from './ui/Button.astro'
     >
         A modern desktop on solid ground.
     </h1>
-    <p class="text-muted max-w-[32em] text-[clamp(17px,1.6vw,20px)] leading-[1.55]">
+    <p class="max-w-[32em] text-[clamp(17px,1.6vw,20px)] leading-[1.55] text-muted">
         Debian stable underneath, a fast tiling desktop on top. Ready from the first boot.
     </p>
 
     <div class="flex flex-col items-center gap-3">
         <Button href={release.downloadUrl} size="lg" disabled={!release.available}>Download the ISO</Button>
-        {release.available ? (
-            <p class="text-muted text-sm">
-                Scirocco {release.version} · 64-bit PC · {release.isoSize}
-            </p>
-        ) : (
-            <p class="text-muted text-sm">Coming soon · Scirocco {release.version} · 64-bit PC</p>
-        )}
+        <p class="text-sm text-muted">{releaseLine}</p>
     </div>
 </section>

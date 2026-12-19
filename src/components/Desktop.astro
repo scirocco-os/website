@@ -1,7 +1,7 @@
 ---
-// The default wallpapers stand in for a desktop screenshot for now, one per theme.
-import wallpaperDark from '../../design/wallpapers/scirocco-torre-pali-dark.svg?url'
-import wallpaperDawn from '../../design/wallpapers/scirocco-torre-pali-dawn.svg?url'
+// The first-login desktop, one screenshot per theme (2560x1440 at scale 1.5).
+import desktopDark from '../assets/screenshots/scirocco-desktop-dark.png?url'
+import desktopDawn from '../assets/screenshots/scirocco-desktop-dawn.png?url'
 
 // The ring frames the picture where its sky meets the page background.
 const imageClasses = 'aspect-video w-full rounded-[20px] bg-overlay object-cover ring-1 ring-line'
@@ -10,18 +10,18 @@ const imageClasses = 'aspect-video w-full rounded-[20px] bg-overlay object-cover
 <section class="pb-16" aria-label="Desktop">
     <img
         class:list={[imageClasses, 'light:hidden']}
-        src={wallpaperDark}
-        alt="Scirocco wallpaper: Torre Pali at sunset, the logo's boat on the horizon"
-        width="3840"
-        height="2160"
+        src={desktopDark}
+        alt="The Scirocco desktop in the dark theme: the Dux Shell bar, the Torre Pali wallpaper at sunset and the dock"
+        width="2560"
+        height="1440"
         decoding="async"
     />
     <img
         class:list={[imageClasses, 'hidden light:block']}
-        src={wallpaperDawn}
-        alt="Scirocco wallpaper: Torre Pali at sunrise, the logo's boat on the horizon"
-        width="3840"
-        height="2160"
+        src={desktopDawn}
+        alt="The Scirocco desktop in the light theme: the Dux Shell bar, the Torre Pali wallpaper at sunrise and the dock"
+        width="2560"
+        height="1440"
         decoding="async"
     />
 </section>

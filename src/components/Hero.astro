@@ -3,8 +3,6 @@ import ChevronDown from '@lucide/astro/icons/chevron-down'
 import Button from '#components/ui/Button.astro'
 import { release } from '#release'
 
-// The codename names the whole series, so it sits with the series and never with a single version.
-const seriesName = `Scirocco ${release.series} “${release.codename}”`
 const versionName = `Scirocco ${release.version}`
 
 // Before the first release the size is unknown, so the line says the ISO is on its way instead.
@@ -20,10 +18,6 @@ const checksum = release.available ? release.sha256 : undefined
     class="flex flex-col items-center gap-6 pt-[clamp(3rem,8vw,6rem)] pb-[clamp(2.5rem,5vw,4rem)] text-center"
     aria-labelledby="hero-title"
 >
-    <p class="inline-flex min-h-8 items-center gap-2 rounded-full px-3.5 text-sm text-muted ring-1 ring-line">
-        {release.stage && <span class="font-medium text-text">{release.stage}</span>}
-        <span>{seriesName}</span>
-    </p>
     <!-- max-width keeps the title within two lines at every width. -->
     <h1
         id="hero-title"
@@ -37,10 +31,7 @@ const checksum = release.available ? release.sha256 : undefined
 
     <div class="flex flex-col items-center gap-3">
         <Button href={release.downloadUrl} size="lg" disabled={!release.available}>Download the ISO</Button>
-        <p class="flex flex-col text-sm text-muted">
-            <span>{releaseLine}</span>
-            {release.stage && <span class="text-text">For testing: not yet for everyday use.</span>}
-        </p>
+        <p class="text-sm text-muted">{releaseLine}</p>
         {checksum && (
             <details class="group w-full max-w-[36em] text-sm text-muted">
                 <summary class="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 rounded-sm hover:text-text [&::-webkit-details-marker]:hidden">

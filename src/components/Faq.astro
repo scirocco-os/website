@@ -38,20 +38,44 @@ import SectionTitle from '#components/ui/SectionTitle.astro'
             the system still identifies itself as Debian.
         </FaqItem>
 
+        <FaqItem question="Which apps come with it?">
+            Firefox ESR for the web, Files for your documents, Alacritty as the terminal, Papers for PDFs, and Dux Edit
+            and Dux Calendar from Dux Labs. Anything else is an apt install away, from the whole Debian archive.
+        </FaqItem>
+
+        <FaqItem question="How do I start it?">
+            Download the ISO and write it to a USB stick with a tool like{' '}
+            <a class="text-link" href="https://etcher.balena.io">
+                balenaEtcher
+            </a>, which runs on Windows, macOS and Linux. Then restart the computer and pick the USB stick from its boot
+            menu, usually opened with F12, F2 or Esc right after power-on: the key depends on the computer.
+        </FaqItem>
+
         <FaqItem question="Can I try it before installing?">
-            Yes. The ISO starts a live session straight into the desktop, without touching your disk. To install, open
-            Install Scirocco from the live session.
+            Yes. The ISO starts a live session straight into the desktop, without touching your disk; if it asks for a
+            password, use <code>live</code>. To install, open Install Scirocco from the live session: the installer is{' '}
+            <a class="text-link" href="https://calamares.io">
+                Calamares
+            </a>.
+        </FaqItem>
+
+        <FaqItem question="Can I run it in a virtual machine?">
+            Yes, as long as the virtual machine offers 3D acceleration, which Niri needs to start. QEMU with
+            virt-manager works with 3D acceleration turned on; VirtualBox may show a black screen.
         </FaqItem>
 
         <FaqItem question="How do I get updates?">
             Through apt, like on Debian: security and stable updates come from
             <a class="text-link" href="https://www.debian.org/security/">
                 Debian
-            </a>, and Dux Shell from the
+            </a>, Dux Shell from{' '}
             <a class="text-link" href="https://duxlabs.dev">
                 Dux Labs
             </a>{' '}
-            repositories, which stay configured after installation.
+            and Scirocco's own packages from its repository on the{' '}
+            <a class="text-link" href="https://build.opensuse.org/project/show/home:kasui92:scirocco">
+                openSUSE Build Service
+            </a>. All of them stay configured after installation.
         </FaqItem>
 
         <FaqItem question="Does it work with NVIDIA graphics cards?">

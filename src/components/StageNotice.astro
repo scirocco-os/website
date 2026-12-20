@@ -2,6 +2,7 @@
 import { release } from '#release'
 
 const seriesName = `Scirocco ${release.series} “${release.codename}”`
+// On phones the second half is a block on its own line, so first-letter capitalises it; inline, it stays lowercase.
 ---
 
 {release.stage && (
@@ -10,7 +11,8 @@ const seriesName = `Scirocco ${release.series} “${release.codename}”`
             <span class="font-medium text-text">
                 {seriesName} is in {release.stage.toLowerCase()}
             </span>
-            : for testing, not yet for everyday use.
+            <span class="max-sm:hidden">: </span>
+            <span class="block first-letter:uppercase sm:inline">for testing, not yet for everyday use.</span>
         </p>
     </div>
 )}

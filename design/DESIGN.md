@@ -133,7 +133,8 @@ Font: **Outfit** (weights 400, 500, 600), self-hosted, `system-ui, sans-serif` a
 - **Text link**: `text` colour, underline in `line` with 3px offset; the underline takes the text colour on hover.
 - **Stage notice**: only while the series is in alpha or beta. A full-width strip above the header, `surface`
   background and a 1px `line` border below, one centred 14px line: the series, its codename and the stage in `text` /
-  500, then what the stage means in `muted`. Text only, no icon, no close button.
+  500, then what the stage means in `muted`. Text only, no icon, no close button. On phones it breaks in two lines
+  at the same point: the stage first, then what it means.
 - **Footer**: the logo with the wordmark, the line "A modern desktop on solid ground." and the Discord button, then
   the site's links in groups (Scirocco, Community, Built on) with a 14px `text` / 500 title each; the legal lines
   below. Links in `muted`, `text` on hover.

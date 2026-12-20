@@ -190,6 +190,14 @@ The OS repository renders every SVG in `packages/scirocco/branding/wallpapers/` 
   never in the system itself.
 - While the series is in alpha or beta, say so on every page with the stage notice (see Components).
 
+## Design page
+
+`/design/` offers the logos and the wallpapers to download, with the colours, the type and a pointer to this file.
+It is built from the files here: `src/design.ts` lists them, and the build renders every logo as PNG in eight sizes
+(16 to 1024 px, longer side) and every wallpaper as PNG at 3840 × 2160, 2560 × 1440 and 1920 × 1080, next to the
+SVGs. A new logo variant or wallpaper set goes in that list; wallpapers are grouped by codename. The page says that
+the logo and the wallpapers were generated with AI, and that the design is open to contributions.
+
 ## Social preview
 
 1200 × 630: the dark Torre Pali wallpaper with the logo, the wordmark and a short line on the sky, right-aligned.

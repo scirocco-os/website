@@ -5,6 +5,7 @@
     "imports": {
         "#assets/*": "./src/assets/*",
         "#components/*": "./src/components/*",
+        "#design": "./src/design.ts",
         "#layouts/*": "./src/layouts/*",
         "#release": "./src/release.ts"
     },
@@ -25,6 +26,7 @@
         "@lucide/astro": "^1.94.0",
         "@tailwindcss/vite": "^4.3.5",
         "astro": "^7.5.2",
+        "sharp": "0.35.6",
         "tailwindcss": "^4.3.5"
     },
     "devDependencies": {

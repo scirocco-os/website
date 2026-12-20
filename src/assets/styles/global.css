@@ -68,7 +68,7 @@
     }
 }
 
-/* News posts in the site's style. Unlayered, to win over JAAMD's defaults and its Rosé Pine preset. */
+/* Markdown pages in the site's style. Unlayered, to win over JAAMD's defaults and its Rosé Pine preset. */
 :root,
 :root.dark {
     --jaamd-font-sans: var(--font-sans);
@@ -90,16 +90,22 @@
     --jaamd-pre-border: var(--color-line);
     --jaamd-blockquote-bg: transparent;
     --jaamd-blockquote-border: var(--color-line);
+    /* Alerts in the palette, not GitHub's colours. */
+    --jaamd-alert-note-color: var(--color-muted);
+    --jaamd-alert-tip-color: var(--color-rose);
+    --jaamd-alert-important-color: var(--color-rose);
+    --jaamd-alert-warning-color: var(--color-gold);
+    --jaamd-alert-caution-color: var(--color-love);
 }
 
-.news-post a:not(.jaamd-heading-link) {
+.prose a:not(.jaamd-heading-link) {
     @apply font-normal text-link;
 }
 
-.news-post .jaamd-heading-link {
+.prose .jaamd-heading-link {
     @apply text-muted hover:text-text;
 }
 
-.news-post blockquote {
+.prose blockquote {
     @apply text-muted;
 }

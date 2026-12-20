@@ -194,6 +194,12 @@ The OS repository renders every SVG in `packages/scirocco/branding/wallpapers/` 
   never in the system itself.
 - While the series is in alpha or beta, say so on every page with the stage notice (see Components).
 
+## Markdown pages
+
+News posts and the manifesto (`src/pages/manifesto.md`) are Markdown, rendered by JAAMD inside `.jaamd-content
+.prose`, in the site's type and colours. Alerts use the palette too: note `muted`, tip and important `rose`, warning
+`gold`, caution `love`.
+
 ## Design page
 
 `/design/` offers the logos and the wallpapers to download, with the colours, the type and a pointer to this file.

@@ -22,3 +22,8 @@ pnpm dev
 ## Release details
 
 Version, download link and ISO size live in `src/release.ts`: update that file for a new release.
+
+## Licence
+
+The code is released under the [MIT License](LICENSE). The logo and the wallpapers in `src/assets/design/`, and the
+images made from them, are released under [CC BY-SA 4.0](src/assets/design/LICENSE).

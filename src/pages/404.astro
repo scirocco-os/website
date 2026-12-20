@@ -1,0 +1,29 @@
+---
+import Footer from '#components/Footer.astro'
+import Header from '#components/Header.astro'
+import Button from '#components/ui/Button.astro'
+import Base from '#layouts/Base.astro'
+---
+
+<Base title="Page not found · Scirocco" description="This page is not on the Scirocco website." noindex>
+    <Header />
+
+    <main
+        class="flex flex-col items-center gap-6 pt-[clamp(3rem,8vw,6rem)] pb-[clamp(3rem,8vw,6rem)] text-center"
+        aria-labelledby="not-found-title"
+    >
+        <p class="text-sm font-medium text-muted">404</p>
+        <h1 id="not-found-title" class="page-title">
+            Page not found
+        </h1>
+        <p class="max-w-[32em] text-[clamp(17px,1.6vw,20px)] leading-[1.55] text-muted">
+            The page is not here, or it has moved. Its address may also be mistyped.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+            <Button href="/">Go to the home page</Button>
+            <Button href="/news/" variant="outline">Read the news</Button>
+        </div>
+    </main>
+
+    <Footer />
+</Base>

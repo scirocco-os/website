@@ -6,11 +6,14 @@ import '#assets/styles/global.css'
 interface Props {
     title?: string
     description?: string
+    // Kept out of search results, as the 404 page.
+    noindex?: boolean
 }
 
 const {
     title = 'Scirocco: a modern desktop on solid ground',
     description = 'Scirocco is Debian 13 stable with the Niri compositor and Dux Shell, ready from the first boot.',
+    noindex = false,
 } = Astro.props
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
@@ -34,6 +37,7 @@ const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern des
         <slot name="head">
             <title>{title}</title>
             <meta name="description" content={description} />
+            {noindex && <meta name="robots" content="noindex" />}
             <link rel="canonical" href={canonicalUrl} />
             <meta property="og:type" content="website" />
             <meta property="og:site_name" content="Scirocco" />

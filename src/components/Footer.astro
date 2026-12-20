@@ -1,35 +1,90 @@
 ---
 import BrandIcon from '#components/BrandIcon.astro'
+import Logo from '#components/Logo.astro'
 import Button from '#components/ui/Button.astro'
+import { release } from '#release'
 
 const repositoryUrl = 'https://github.com/scirocco-os/scirocco'
 
 // Not set yet: the button stays disabled.
 const discordUrl: string | undefined = undefined
+
+interface FooterLink {
+    label: string
+    href: string
+}
+
+const linkGroups: { title: string; links: FooterLink[] }[] = [
+    {
+        title: 'Scirocco',
+        links: [
+            ...(release.available ? [{ label: 'Download', href: release.downloadUrl }] : []),
+            { label: 'Releases', href: `${repositoryUrl}/releases` },
+            { label: 'News', href: '/news/' },
+            { label: 'Design', href: '/design/' },
+        ],
+    },
+    {
+        title: 'Community',
+        links: [
+            { label: 'GitHub', href: repositoryUrl },
+            { label: 'Report a bug', href: `${repositoryUrl}/issues` },
+            { label: 'Discussions', href: `${repositoryUrl}/discussions` },
+        ],
+    },
+    {
+        title: 'Built on',
+        links: [
+            { label: 'Debian', href: 'https://www.debian.org' },
+            { label: 'Niri', href: 'https://github.com/niri-wm/niri' },
+            { label: 'Dux Shell', href: 'https://github.com/duxlabs-dev/dux-shell' },
+        ],
+    },
+]
 ---
 
 <footer class="flex flex-col gap-8 border-t border-line pt-8 pb-10 text-muted">
-    <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 leading-[1.6]">
-        <p>
-            Found a bug?{' '}
-            <a class="text-link" href={`${repositoryUrl}/issues`}>
-                Open an issue
+    <div class="flex flex-wrap justify-between gap-x-16 gap-y-10">
+        <div class="flex flex-col items-start gap-4">
+            <a class="flex min-h-11 items-center gap-2.5 text-text no-underline" href="/">
+                <Logo />
+                <span class="text-2xl font-medium tracking-[-0.02em]">scirocco</span>
             </a>
-            . Questions and ideas go to{' '}
-            <a class="text-link" href={`${repositoryUrl}/discussions`}>
-                Discussions
-            </a>
-            .
-        </p>
-        <Button
-            href={discordUrl}
-            variant="outline"
-            disabled={discordUrl === undefined}
-            title={discordUrl === undefined ? 'Coming soon' : undefined}
-        >
-            <BrandIcon name="discord" size={20} />
-            Join us on Discord
-        </Button>
+            <p class="leading-[1.6]">A modern desktop on solid ground.</p>
+            <Button
+                href={discordUrl}
+                variant="outline"
+                disabled={discordUrl === undefined}
+                title={discordUrl === undefined ? 'Coming soon' : undefined}
+            >
+                <BrandIcon name="discord" size={20} />
+                Join us on Discord
+            </Button>
+        </div>
+
+        <nav class="grid grid-cols-2 gap-x-16 gap-y-8 sm:grid-cols-3" aria-label="Site">
+            {linkGroups.map((group) => {
+                return (
+                    <div class="flex flex-col gap-2">
+                        <h2 class="text-sm font-medium text-text">{group.title}</h2>
+                        <ul>
+                            {group.links.map((link) => {
+                                return (
+                                    <li>
+                                        <a
+                                            class="inline-flex min-h-11 items-center transition hover:text-text sm:min-h-9"
+                                            href={link.href}
+                                        >
+                                            {link.label}
+                                        </a>
+                                    </li>
+                                )
+                            })}
+                        </ul>
+                    </div>
+                )
+            })}
+        </nav>
     </div>
 
     <div class="flex flex-wrap justify-between gap-x-8 gap-y-2 text-sm leading-[1.6]">

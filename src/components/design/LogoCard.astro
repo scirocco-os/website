@@ -1,0 +1,29 @@
+---
+import { logoSizes } from '../../pages/design/[...file].ts'
+import Downloads from './Downloads.astro'
+
+interface Props {
+    name: string
+    // The file in src/assets/design/logo, without extension.
+    file: string
+    // The preview's background, whatever the site's theme: each file is made for one.
+    background: string
+}
+
+const { name, file, background } = Astro.props
+const path = `/design/logo/${file}`
+---
+
+<li class="flex flex-col gap-3">
+    <div
+        class="flex aspect-[3/2] items-center justify-center rounded-[20px] ring-1 ring-line"
+        style={{ backgroundColor: background }}
+    >
+        <img src={`${path}.svg`} alt="" width="96" height="96" loading="lazy" />
+    </div>
+    <h3 class="mt-1 text-xl font-medium">{name}</h3>
+    <p class="leading-[1.6] text-muted">
+        <slot />
+    </p>
+    <Downloads name={name} path={path} sizes={logoSizes} />
+</li>

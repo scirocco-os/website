@@ -1,188 +1,79 @@
 ---
+import LogoCard from '#components/design/LogoCard.astro'
+import WallpaperCard from '#components/design/WallpaperCard.astro'
 import Footer from '#components/Footer.astro'
 import Header from '#components/Header.astro'
+import Button from '#components/ui/Button.astro'
 import SectionTitle from '#components/ui/SectionTitle.astro'
-import { logoPath, logoSizes, logoVariants, wallpaperPath, wallpaperSets, wallpaperSizes } from '#design'
 import Base from '#layouts/Base.astro'
-
-const guidelinesUrl = 'https://github.com/scirocco-os/website/blob/main/design/DESIGN.md'
-const websiteRepositoryUrl = 'https://github.com/scirocco-os/website'
-const discussionsUrl = 'https://github.com/scirocco-os/scirocco/discussions'
-
-const smallestLogo = logoSizes[0]
-const largestLogo = logoSizes.at(-1)
-const logoIntro = `A sail boat seen from the side, in a rounded tile. Every file comes as SVG and as PNG in ${logoSizes.length} sizes, from ${smallestLogo} to ${largestLogo} pixels.`
-const wallpapersIntro = `One set for each codename, in a dark and a light version. Every wallpaper comes as SVG and as PNG in ${wallpaperSizes.length} sizes.`
-
-const logoRules = [
-    'Pick the variant by background: dark files on dark, light files on light.',
-    'Keep the colours, proportions and orientation. No outlines, shadows or effects.',
-    'At least 16px for the icon, 20px for the boat.',
-]
-
-const colours = [
-    { role: 'Base', dark: '#191724', light: '#faf4ed', use: 'Background, logo tile' },
-    { role: 'Surface', dark: '#1f1d2e', light: '#fffaf3', use: 'Raised areas' },
-    { role: 'Overlay', dark: '#26233a', light: '#f2e9e1', use: 'Placeholders, hover' },
-    { role: 'Line', dark: '#393552', light: '#dfdad9', use: 'Dividers, outlines' },
-    { role: 'Text', dark: '#e0def4', light: '#575279', use: 'Body and headings' },
-    { role: 'Muted', dark: '#908caa', light: '#797593', use: 'Secondary text' },
-    { role: 'Gold', dark: '#f6c177', light: '#ea9d34', use: 'Main action, Debian, sail' },
-    { role: 'Rose', dark: '#ebbcba', light: '#d7827e', use: 'Niri, mast' },
-    { role: 'Love', dark: '#eb6f92', light: '#b4637a', use: 'Dux Shell, hull' },
-]
 ---
 
-<Base title="Design · Scirocco" description="The Scirocco logo, wallpapers, colours and type, to download and use.">
+<Base title="Design · Scirocco" description="The Scirocco logo and wallpapers, to download and use.">
     <Header />
 
     <main class="pt-[clamp(2rem,6vw,4rem)]">
-        <div class="flex flex-col gap-4 pb-4">
+        <div class="flex flex-col items-start gap-5 pb-4">
             <h1 class="page-title">Design</h1>
             <p class="max-w-[32em] text-[clamp(17px,1.6vw,20px)] leading-[1.55] text-muted">
-                The logo, the wallpapers and the guidelines behind the look of Scirocco, ready to download.
+                The logo and the wallpapers of Scirocco, ready to download. The guidelines explain how to use them, with
+                the colours and the type.
             </p>
+            <Button variant="outline" href="/design/guidelines/">Read the guidelines</Button>
         </div>
 
         <section class="flex flex-col gap-7 py-12" aria-labelledby="logo-title">
             <div class="flex flex-col gap-3">
                 <SectionTitle id="logo-title">Logo</SectionTitle>
-                <p class="max-w-[46em] leading-[1.6] text-muted">{logoIntro}</p>
+                <p class="max-w-[46em] leading-[1.6] text-muted">
+                    A sail boat seen from the side, in a rounded tile. Every file comes as SVG and as PNG from 16 to
+                    1024 pixels.
+                </p>
             </div>
 
             <ul class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-12 gap-y-10">
-                {logoVariants.map((variant) => {
-                    return (
-                        <li class="flex flex-col gap-3">
-                            <div
-                                class="flex aspect-[3/2] items-center justify-center rounded-[20px] ring-1 ring-line"
-                                style={{ backgroundColor: variant.background }}
-                            >
-                                <img src={logoPath(variant.file)} alt="" width="96" height="96" loading="lazy" />
-                            </div>
-                            <h3 class="mt-1 text-xl font-medium">{variant.name}</h3>
-                            <p class="leading-[1.6] text-muted">{variant.use}</p>
-                            <p class="flex flex-wrap gap-x-3 gap-y-1 text-sm leading-[1.6] text-muted">
-                                <a class="text-link" href={logoPath(variant.file)} download>
-                                    SVG
-                                </a>
-                                <span>PNG</span>
-                                {logoSizes.map((size) => {
-                                    return (
-                                        <a class="text-link" href={logoPath(variant.file, size)} download>
-                                            {size}
-                                        </a>
-                                    )
-                                })}
-                            </p>
-                        </li>
-                    )
-                })}
-            </ul>
-
-            <ul class="list-disc pl-5 text-[17px] leading-loose">
-                {logoRules.map((rule) => {
-                    return <li>{rule}</li>
-                })}
+                <LogoCard name="Icon, dark" file="scirocco-icon-dark" background="#26233a">
+                    The default: favicons, avatars, app icons, dark backgrounds.
+                </LogoCard>
+                <LogoCard name="Icon, light" file="scirocco-icon-dawn" background="#f2e9e1">
+                    On light backgrounds.
+                </LogoCard>
+                <LogoCard name="Icon, one colour" file="scirocco-icon-mono" background="#26233a">
+                    Where only one colour is possible.
+                </LogoCard>
+                <LogoCard name="Boat, on dark" file="scirocco-mark-on-dark" background="#191724">
+                    Without the tile, on photos and dark backgrounds.
+                </LogoCard>
+                <LogoCard name="Boat, on light" file="scirocco-mark-on-light" background="#faf4ed">
+                    Without the tile, on photos and light backgrounds.
+                </LogoCard>
             </ul>
         </section>
 
         <section class="flex flex-col gap-7 py-12" aria-labelledby="wallpapers-title">
             <div class="flex flex-col gap-3">
                 <SectionTitle id="wallpapers-title">Wallpapers</SectionTitle>
-                <p class="max-w-[46em] leading-[1.6] text-muted">{wallpapersIntro}</p>
-            </div>
-
-            {wallpaperSets.map((set) => {
-                return (
-                    <div class="flex flex-col gap-5">
-                        <div class="flex flex-col gap-2">
-                            <h3 class="text-xl font-medium">
-                                {set.codename} <span class="text-muted">· {set.series}</span>
-                            </h3>
-                            <p class="max-w-[46em] leading-[1.6] text-muted">{set.description}</p>
-                        </div>
-
-                        <ul class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-12 gap-y-8">
-                            {set.wallpapers.map((wallpaper) => {
-                                return (
-                                    <li class="flex flex-col gap-3">
-                                        <img
-                                            class="aspect-video w-full rounded-[20px] bg-overlay object-cover ring-1 ring-line"
-                                            src={wallpaperPath(wallpaper.file)}
-                                            alt={`${set.codename}, ${wallpaper.name.toLowerCase()}`}
-                                            width="3840"
-                                            height="2160"
-                                            loading="lazy"
-                                        />
-                                        <p class="font-medium">{wallpaper.name}</p>
-                                        <p class="flex flex-wrap gap-x-3 gap-y-1 text-sm leading-[1.6] text-muted">
-                                            <a class="text-link" href={wallpaperPath(wallpaper.file)} download>
-                                                SVG
-                                            </a>
-                                            <span>PNG</span>
-                                            {wallpaperSizes.map((size) => {
-                                                return (
-                                                    <a
-                                                        class="text-link"
-                                                        href={wallpaperPath(wallpaper.file, size)}
-                                                        download
-                                                    >
-                                                        {size.width}×{size.height}
-                                                    </a>
-                                                )
-                                            })}
-                                        </p>
-                                    </li>
-                                )
-                            })}
-                        </ul>
-                    </div>
-                )
-            })}
-        </section>
-
-        <section class="flex flex-col gap-7 py-12" aria-labelledby="colours-title">
-            <div class="flex flex-col gap-3">
-                <SectionTitle id="colours-title">Colours and type</SectionTitle>
                 <p class="max-w-[46em] leading-[1.6] text-muted">
-                    The colours are{' '}
-                    <a class="text-link" href="https://rosepinetheme.com">
-                        Rosé Pine
-                    </a>{' '}
-                    for the dark theme and Rosé Pine Dawn for the light one. The type is{' '}
-                    <a class="text-link" href="https://fonts.google.com/specimen/Outfit">
-                        Outfit
-                    </a>
-                    , in weights 400, 500 and 600.
+                    One set for each codename, in a dark and a light version. Every wallpaper comes as SVG and as PNG in
+                    three sizes.
                 </p>
             </div>
 
-            <ul class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-12 gap-y-5">
-                {colours.map((colour) => {
-                    return (
-                        <li class="flex items-center gap-4">
-                            <span class="flex shrink-0">
-                                <span
-                                    class="size-8 rounded-full ring-1 ring-line"
-                                    style={{ backgroundColor: colour.dark }}
-                                />
-                                <span
-                                    class="-ml-2 size-8 rounded-full ring-1 ring-line"
-                                    style={{ backgroundColor: colour.light }}
-                                />
-                            </span>
-                            <span class="flex flex-col">
-                                <span class="font-medium">{colour.role}</span>
-                                <span class="font-mono text-sm text-muted">
-                                    {colour.dark} · {colour.light}
-                                </span>
-                                <span class="text-sm text-muted">{colour.use}</span>
-                            </span>
-                        </li>
-                    )
-                })}
-            </ul>
+            <div class="flex flex-col gap-5">
+                <div class="flex flex-col gap-2">
+                    <h3 class="text-xl font-medium">
+                        Torre Pali <span class="text-muted">· Scirocco 13</span>
+                    </h3>
+                    <p class="max-w-[46em] leading-[1.6] text-muted">
+                        The coastal watchtower that stands in the sea on the Ionian coast of Salento, with the boat of
+                        the logo far out: at sunset for the dark theme, at sunrise for the light one.
+                    </p>
+                </div>
+
+                <ul class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-12 gap-y-8">
+                    <WallpaperCard name="Torre Pali, sunset" file="scirocco-torre-pali-dark" />
+                    <WallpaperCard name="Torre Pali, sunrise" file="scirocco-torre-pali-dawn" />
+                </ul>
+            </div>
         </section>
 
         <section class="flex flex-col gap-3 pt-12 pb-16" aria-labelledby="contribute-title">
@@ -190,18 +81,21 @@ const colours = [
             <p class="max-w-[46em] leading-[1.6] text-muted">
                 The logo and the wallpapers were generated with AI (Claude, by Anthropic). Like the rest of Scirocco,
                 the design is open to contributions: ideas and feedback go to{' '}
-                <a class="text-link" href={discussionsUrl}>
+                <a class="text-link" href="https://github.com/scirocco-os/scirocco/discussions">
                     Discussions
                 </a>
                 , changes to the files to a pull request on the{' '}
-                <a class="text-link" href={websiteRepositoryUrl}>
+                <a class="text-link" href="https://github.com/scirocco-os/website">
                     website repository
                 </a>
-                . The{' '}
-                <a class="text-link" href={guidelinesUrl}>
-                    full guidelines
-                </a>{' '}
-                cover the logo geometry, the wallpaper rules and every component of the site.
+                .
+            </p>
+            <p class="max-w-[46em] leading-[1.6] text-muted">
+                They are released under{' '}
+                <a class="text-link" href="https://creativecommons.org/licenses/by-sa/4.0/">
+                    CC BY-SA 4.0
+                </a>
+                : use and adapt them, credit Scirocco, and share what you make from them under the same licence.
             </p>
         </section>
     </main>

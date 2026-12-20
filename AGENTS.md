@@ -24,5 +24,16 @@ The news pages are built by JAAB: its documentation ships in `node_modules/@jaam
 
 ## Design
 
-Design references (palette, type, logo, components) and the logo files are in `design/`: read `design/DESIGN.md`
-before changing how the site looks, and update it when a design decision changes.
+The design section of the site is in `src/pages/design/`: the page with the downloads, the guidelines
+(`guidelines.md`, the logo, colours, type and wallpapers) and the endpoint that serves the files as SVG and PNG. The
+files themselves are in `src/assets/design/`. Read the guidelines before changing how the site looks, and update them
+when a design decision changes.
+
+## Writing
+
+- English, plain and short. Say what something is, not how great it is.
+- Product names as their projects write them: Debian 13 stable, Niri, Dux Shell.
+- Wherever Debian is named prominently: "Not affiliated with the Debian Project. Debian is a registered trademark of
+  Software in the Public Interest, Inc."
+- The codename belongs to the series: Scirocco 13 “Torre Pali”, or a final version (Scirocco 13.0 “Torre Pali”), never
+  a pre-release (Scirocco 13.0 Alpha 3).

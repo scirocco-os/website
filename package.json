@@ -5,7 +5,6 @@
     "imports": {
         "#assets/*": "./src/assets/*",
         "#components/*": "./src/components/*",
-        "#design": "./src/design.ts",
         "#layouts/*": "./src/layouts/*",
         "#release": "./src/release.ts"
     },
@@ -18,7 +17,8 @@
         "lint": "oxlint",
         "lint:fix": "oxlint --fix",
         "fmt": "oxfmt",
-        "fmt:check": "oxfmt --check"
+        "fmt:check": "oxfmt --check",
+        "wallpapers": "node src/assets/design/wallpapers/generate.ts"
     },
     "dependencies": {
         "@astrojs/sitemap": "^3.7.8",

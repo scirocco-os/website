@@ -16,5 +16,5 @@ export default defineConfig({
     },
     astro: {},
     // Design files are kept as delivered.
-    ignorePatterns: ['design/**', 'pnpm-lock.yaml'],
+    ignorePatterns: ['src/assets/design/**/*.svg', 'src/assets/design/*.html', 'pnpm-lock.yaml'],
 })

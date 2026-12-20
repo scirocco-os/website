@@ -20,7 +20,7 @@
     --font-*: initial;
     --font-sans: var(--font-outfit);
 
-    /* light-dark(Rosé Pine Dawn, Rosé Pine). Roles in design/DESIGN.md. */
+    /* light-dark(Rosé Pine Dawn, Rosé Pine). Roles in src/pages/design/guidelines.md. */
     --color-*: initial;
     --color-base: light-dark(#faf4ed, #191724);
     --color-surface: light-dark(#fffaf3, #1f1d2e);

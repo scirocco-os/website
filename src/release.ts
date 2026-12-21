@@ -13,11 +13,11 @@ interface Release {
 export const release: Release = {
     series: '13',
     codename: 'Torre Pali',
-    version: '13.0 Alpha 4',
+    version: '13.0 Alpha 5',
     stage: 'Alpha',
     available: true,
     downloadUrl:
-        'https://github.com/scirocco-os/scirocco/releases/download/v13.0-alpha4/scirocco-13.0-alpha4-amd64.iso',
-    isoSize: '1.7 GB',
-    sha256: '1bcd912e29ac863c0fe1a119db2a1aa35d58d7484c17932e7c70040f96e64d27',
+        'https://github.com/scirocco-os/scirocco/releases/download/v13.0-alpha5/scirocco-13.0-alpha5-amd64.iso',
+    isoSize: '1.8 GB',
+    sha256: 'f3b60aa5f803d834e5eab69cf4e15411226eccc64d1b38f6356b7d67df9ed38b',
 }

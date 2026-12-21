@@ -16,6 +16,11 @@
 /* The theme script did not run. */
 @custom-variant unscripted (&:where(:root:not(.dark, .light) *));
 
+/* The theme choice from the theme script: none means the system decides. */
+@custom-variant choice-system (&:where(:root:not([data-theme-choice]) *));
+@custom-variant choice-light (&:where(:root[data-theme-choice='light'] *));
+@custom-variant choice-dark (&:where(:root[data-theme-choice='dark'] *));
+
 @theme {
     --font-*: initial;
     --font-sans: var(--font-outfit);

@@ -1,16 +1,19 @@
 ---
 import Moon from '@lucide/astro/icons/moon'
 import Sun from '@lucide/astro/icons/sun'
+import SunMoon from '@lucide/astro/icons/sun-moon'
 import IconButton from '#components/ui/IconButton.astro'
 ---
 
-<IconButton class="theme-toggle unscripted:hidden" aria-label="Dark theme" aria-pressed="true">
-    <Sun class="light:hidden" size={20} aria-hidden="true" />
-    <Moon class="hidden light:block" size={20} aria-hidden="true" />
+<IconButton class="theme-toggle unscripted:hidden" aria-label="Theme: system" title="Theme: system">
+    <SunMoon class="hidden choice-system:block" size={20} aria-hidden="true" />
+    <Sun class="hidden choice-light:block" size={20} aria-hidden="true" />
+    <Moon class="hidden choice-dark:block" size={20} aria-hidden="true" />
 </IconButton>
 
 <script>
     type Theme = 'light' | 'dark'
+    type Choice = Theme | 'system'
 
     // Base.astro's theme script sets the class and, for a stored choice, data-theme-choice.
     const root = document.documentElement
@@ -18,19 +21,56 @@ import IconButton from '#components/ui/IconButton.astro'
     const toggles = document.querySelectorAll<HTMLButtonElement>('.theme-toggle')
     const themeColorTags = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
 
-    function storeTheme(theme: Theme) {
+    function systemTheme(): Theme {
+        return systemLight.matches ? 'light' : 'dark'
+    }
+
+    function currentChoice(): Choice {
+        const choice = root.dataset.themeChoice
+
+        if (choice === 'light' || choice === 'dark') {
+            return choice
+        }
+
+        return 'system'
+    }
+
+    // The first click always changes the look: the theme the system does not use.
+    function nextChoice(choice: Choice): Choice {
+        const otherTheme = systemTheme() === 'light' ? 'dark' : 'light'
+
+        if (choice === 'system') {
+            return otherTheme
+        }
+
+        if (choice === otherTheme) {
+            return systemTheme()
+        }
+
+        return 'system'
+    }
+
+    function storeChoice(choice: Choice) {
         try {
-            localStorage.setItem('theme', theme)
+            if (choice === 'system') {
+                localStorage.removeItem('theme')
+            } else {
+                localStorage.setItem('theme', choice)
+            }
         } catch {
             // Storage can be blocked.
         }
     }
 
-    function currentTheme(): Theme {
-        return root.classList.contains('light') ? 'light' : 'dark'
-    }
+    function applyChoice(choice: Choice) {
+        if (choice === 'system') {
+            delete root.dataset.themeChoice
+        } else {
+            root.dataset.themeChoice = choice
+        }
 
-    function applyTheme(theme: Theme) {
+        const theme = choice === 'system' ? systemTheme() : choice
+
         root.classList.toggle('dark', theme === 'dark')
         root.classList.toggle('light', theme === 'light')
 
@@ -40,28 +80,28 @@ import IconButton from '#components/ui/IconButton.astro'
             tag.content = baseColor
         }
 
+        const label = `Theme: ${choice}`
+
         for (const toggle of toggles) {
-            toggle.setAttribute('aria-pressed', String(theme === 'dark'))
+            toggle.setAttribute('aria-label', label)
+            toggle.title = label
         }
     }
 
-    applyTheme(currentTheme())
+    applyChoice(currentChoice())
 
     for (const toggle of toggles) {
         toggle.addEventListener('click', () => {
-            const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark'
+            const choice = nextChoice(currentChoice())
 
-            root.dataset.themeChoice = nextTheme
-            storeTheme(nextTheme)
-            applyTheme(nextTheme)
+            storeChoice(choice)
+            applyChoice(choice)
         })
     }
 
-    systemLight.addEventListener('change', (event) => {
-        if (root.dataset.themeChoice !== undefined) {
-            return
+    systemLight.addEventListener('change', () => {
+        if (currentChoice() === 'system') {
+            applyChoice('system')
         }
-
-        applyTheme(event.matches ? 'light' : 'dark')
     })
 </script>

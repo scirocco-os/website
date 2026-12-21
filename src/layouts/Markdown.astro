@@ -70,7 +70,6 @@ const { intro, sections, outro } = splitSections(content)
         <article class="flex flex-col gap-12">
             <header class="flex flex-col items-start gap-5">
                 <h1 class="page-title">{title}</h1>
-                <p class="max-w-[32em] text-[clamp(17px,1.6vw,20px)] leading-[1.55] text-muted">{description}</p>
                 {intro && (
                     <div class="max-w-[46em]">
                         <div class="jaamd-content prose prose-body" set:html={intro} />

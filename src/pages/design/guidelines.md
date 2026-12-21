@@ -43,19 +43,19 @@ Rules:
 [Rosé Pine](https://rosepinetheme.com) for the dark theme, Rosé Pine Dawn for the light one. Use the roles, not raw
 values.
 
-| Role    | Dark      | Light     | Used for                      |
-| ------- | --------- | --------- | ----------------------------- |
-| base    | `#191724` | `#faf4ed` | Backgrounds, the logo tile    |
-| surface | `#1f1d2e` | `#fffaf3` | Raised areas                  |
-| overlay | `#26233a` | `#f2e9e1` | Hover, placeholders           |
-| line    | `#403d52` | `#dfdad9` | Dividers, outlines, selection |
-| text    | `#e0def4` | `#575279` | Body and headings             |
-| muted   | `#908caa` | `#797593` | Secondary text                |
-| gold    | `#f6c177` | `#ea9d34` | Main action, Debian, the sail |
-| rose    | `#ebbcba` | `#d7827e` | Niri, the mast and the yard   |
-| love    | `#eb6f92` | `#b4637a` | Dux Shell, the hull, errors   |
-| pine    | `#31748f` | `#286983` | Success                       |
-| foam    | `#9ccfd8` | `#56949f` | Information                   |
+| Role    | Dark      | Light     | Used for                                                     |
+| ------- | --------- | --------- | ------------------------------------------------------------ |
+| base    | `#191724` | `#faf4ed` | Backgrounds, the logo tile                                   |
+| surface | `#1f1d2e` | `#fffaf3` | Raised areas                                                 |
+| overlay | `#26233a` | `#f2e9e1` | Hover, placeholders                                          |
+| line    | `#403d52` | `#dfdad9` | Dividers, outlines, selection                                |
+| text    | `#e0def4` | `#575279` | Body and headings                                            |
+| muted   | `#908caa` | `#797593` | Secondary text                                               |
+| gold    | `#f6c177` | `#ea9d34` | Main action, Debian, the sail, the line under "Solid Ground" |
+| rose    | `#ebbcba` | `#d7827e` | Niri, the mast and the yard                                  |
+| love    | `#eb6f92` | `#b4637a` | Dux Shell, the hull, errors                                  |
+| pine    | `#31748f` | `#286983` | Success                                                      |
+| foam    | `#9ccfd8` | `#56949f` | Information                                                  |
 
 - Text on gold is always `#191724`, in both themes.
 - Each part of the system has its accent: Debian gold, Niri rose, Dux Shell love. Keep the mapping wherever the three

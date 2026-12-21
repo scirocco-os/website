@@ -1,49 +1,37 @@
 ---
-import ChevronDown from '@lucide/astro/icons/chevron-down'
+import BrandIcon from '#components/BrandIcon.astro'
 import Button from '#components/ui/Button.astro'
-import { release } from '#release'
-
-const versionName = `Scirocco ${release.version}`
-
-const releaseLine = release.available
-    ? `${versionName} · 64-bit PC · ${release.isoSize}`
-    : `Coming soon · ${versionName} · 64-bit PC`
-
-const checksum = release.available ? release.sha256 : undefined
+import { downloadHref, hasDownload, repositoryUrl } from '#release'
 ---
 
 <section
-    class="flex flex-col items-center gap-6 pt-[clamp(3rem,8vw,6rem)] pb-[clamp(2.5rem,5vw,4rem)] text-center"
+    class="flex flex-col items-center gap-[clamp(1.75rem,3.5vw,2.5rem)] pt-[clamp(2.5rem,6vw,4.5rem)] pb-[clamp(2.5rem,5vw,3.5rem)] text-center"
     aria-labelledby="hero-title"
 >
-    <h1
-        id="hero-title"
-        class="max-w-[13em] text-[clamp(36px,5vw,60px)] leading-[1.08] font-semibold tracking-[-0.02em] text-balance"
-    >
-        A modern desktop on solid ground.
+    <h1 id="hero-title" class="flex flex-col items-center font-semibold tracking-[-0.02em]">
+        <span class="text-[clamp(40px,6.5vw,72px)] leading-[1.02]">Modern Desktop</span>
+        <span class="my-[0.15em] text-[clamp(20px,2.5vw,28px)] leading-none font-medium text-muted">on</span>
+        <span class="ground text-[clamp(40px,6.5vw,72px)] leading-[1.02]">Solid Ground</span>
     </h1>
-    <p class="max-w-[32em] text-[clamp(17px,1.6vw,20px)] leading-[1.55] text-muted">
-        Debian stable underneath, a fast tiling desktop on top. Ready from the first boot.
-    </p>
 
-    <div class="flex flex-col items-center gap-3">
-        <Button href={release.downloadUrl} size="lg" disabled={!release.available}>Download the ISO</Button>
-        <p class="text-sm text-muted">{releaseLine}</p>
-        {checksum && (
-            <details class="group w-full max-w-[36em] text-sm text-muted">
-                <summary class="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 rounded-sm hover:text-text [&::-webkit-details-marker]:hidden">
-                    Verify the download
-                    <ChevronDown
-                        class="transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
-                        size={16}
-                        aria-hidden="true"
-                    />
-                </summary>
-                <div class="flex flex-col gap-1 rounded-2xl px-4 py-3 text-left ring-1 ring-line">
-                    <span class="text-xs">SHA-256</span>
-                    <span class="font-mono text-xs break-all text-text select-all">{checksum}</span>
-                </div>
-            </details>
+    <div class="flex flex-wrap justify-center gap-3">
+        {hasDownload && (
+            <Button href={downloadHref} size="lg">
+                Download
+            </Button>
         )}
+        <Button href={repositoryUrl} size="lg" variant="outline">
+            <BrandIcon name="github" size={20} />
+            Source
+        </Button>
     </div>
 </section>
+
+<style>
+    .ground {
+        text-decoration: underline var(--color-gold);
+        text-decoration-thickness: 0.09em;
+        text-underline-offset: 0.16em;
+        text-decoration-skip-ink: none;
+    }
+</style>

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import { release } from '#release'
+import { hasDownload, release } from '#release'
 
 // Replaces JAAB's root llms.txt, which lists only the news.
 
@@ -8,14 +8,19 @@ function absolute(path: string) {
 }
 
 function downloadSection() {
-    if (!release.available) {
+    if (!hasDownload) {
         return [`Scirocco ${release.version} is coming soon.`]
     }
 
-    const checksum = release.sha256 === undefined ? '' : `, SHA-256 \`${release.sha256}\``
-    const lines = [
-        `- [Scirocco ${release.version}](${release.downloadUrl}): ISO for 64-bit PCs, ${release.isoSize}${checksum}.`,
-    ]
+    const lines = release.images.map((image) => {
+        if (!image.available) {
+            return `- Scirocco ${release.version}, ${image.label}: ISO, ${image.platform}, coming soon.`
+        }
+
+        const checksum = image.sha256 === undefined ? '' : `, SHA-256 \`${image.sha256}\``
+
+        return `- [Scirocco ${release.version}, ${image.label}](${image.url}): ISO, ${image.platform}, ${image.size}${checksum}.`
+    })
 
     if (release.stage !== undefined) {
         lines.unshift(

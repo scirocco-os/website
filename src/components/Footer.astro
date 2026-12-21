@@ -2,9 +2,8 @@
 import BrandIcon from '#components/BrandIcon.astro'
 import Logo from '#components/Logo.astro'
 import Button from '#components/ui/Button.astro'
-import { release } from '#release'
+import { downloadHref, hasDownload, repositoryUrl } from '#release'
 
-const repositoryUrl = 'https://github.com/scirocco-os/scirocco'
 const discordUrl: string | undefined = 'https://discord.sciroccoos.org'
 
 interface FooterLink {
@@ -16,7 +15,7 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
     {
         title: 'Scirocco',
         links: [
-            ...(release.available ? [{ label: 'Download', href: release.downloadUrl }] : []),
+            ...(hasDownload ? [{ label: 'Download', href: downloadHref }] : []),
             { label: 'Releases', href: `${repositoryUrl}/releases` },
             { label: 'News', href: '/news/' },
             { label: 'Manifesto', href: '/manifesto/' },

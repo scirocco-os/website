@@ -1,0 +1,124 @@
+---
+import ChevronDown from '@lucide/astro/icons/chevron-down'
+import Button from '#components/ui/Button.astro'
+import SectionTitle from '#components/ui/SectionTitle.astro'
+import { release, type ReleaseImage } from '#release'
+
+const versionName = `Scirocco ${release.version}`
+const defaultArchitecture = release.images[0]?.architecture
+const showPicker = release.images.length > 1
+
+function releaseLine(image: ReleaseImage) {
+    if (!image.available) {
+        return `Coming soon · ${image.platform}`
+    }
+
+    return `${image.platform} · ${image.size}`
+}
+---
+
+<section id="download" class="download flex scroll-mt-20 flex-col gap-7 py-12" aria-labelledby="download-title">
+    <SectionTitle id="download-title">Download</SectionTitle>
+
+    <div class="grid items-start gap-x-12 gap-y-8 md:grid-cols-2">
+        <div class="flex flex-col gap-3">
+            <p class="text-xl font-medium">
+                {versionName} <span class="text-muted">“{release.codename}”</span>
+            </p>
+            {release.stage && (
+                <p class="leading-[1.6] text-muted">
+                    An {release.stage.toLowerCase()} release: for testing, not yet for everyday use.
+                </p>
+            )}
+            <p class="leading-[1.6] text-muted">
+                Write the ISO to a USB stick and start the computer from it: a live session opens straight into the
+                desktop, and the installer is one click away.
+            </p>
+            <p class="flex flex-wrap gap-x-5 gap-y-1">
+                <a class="text-link" href={release.notesUrl}>
+                    Release notes
+                </a>
+                <a class="text-link" href={release.allReleasesUrl}>
+                    All releases
+                </a>
+            </p>
+        </div>
+
+        <div class="flex flex-col items-start gap-4 rounded-[20px] p-6 ring-1 ring-line">
+            {showPicker && (
+                <fieldset class="flex rounded-full p-0.5 ring-1 ring-line">
+                    <legend class="sr-only">Architecture</legend>
+                    {release.images.map((image) => {
+                        return (
+                            <label class="inline-flex min-h-10 cursor-pointer items-center rounded-full px-4 text-sm font-medium text-muted transition hover:text-text has-checked:bg-overlay has-checked:text-text has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-gold">
+                                <input
+                                    class="sr-only"
+                                    type="radio"
+                                    name="architecture"
+                                    value={image.architecture}
+                                    checked={image.architecture === defaultArchitecture}
+                                />
+                                {image.label}
+                                {!image.available && <span class="ml-1.5 text-xs font-normal text-muted">Soon</span>}
+                            </label>
+                        )
+                    })}
+                </fieldset>
+            )}
+
+            {release.images.map((image) => {
+                return (
+                    <div
+                        class="download-image flex w-full flex-col items-start gap-3"
+                        data-architecture={image.architecture}
+                    >
+                        <Button href={image.available ? image.url : undefined} size="lg" disabled={!image.available}>
+                            Download the ISO
+                        </Button>
+                        <p class="text-sm text-muted">{releaseLine(image)}</p>
+
+                        {image.available && image.sha256 && (
+                            <details class="group w-full text-sm text-muted">
+                                <summary class="flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 rounded-sm hover:text-text [&::-webkit-details-marker]:hidden">
+                                    Verify the download
+                                    <ChevronDown
+                                        class="transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                                        size={16}
+                                        aria-hidden="true"
+                                    />
+                                </summary>
+                                <div class="flex flex-col gap-3 rounded-2xl px-4 py-3 ring-1 ring-line">
+                                    <div class="flex flex-col gap-1">
+                                        <span class="text-xs">SHA-256</span>
+                                        <span class="font-mono text-xs break-all text-text select-all">
+                                            {image.sha256}
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                                        {release.checksumsUrl && (
+                                            <a class="text-link" href={release.checksumsUrl}>
+                                                SHA256SUMS
+                                            </a>
+                                        )}
+                                        {image.signatureUrl && (
+                                            <a class="text-link" href={image.signatureUrl}>
+                                                Signature
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            </details>
+                        )}
+                    </div>
+                )
+            })}
+        </div>
+    </div>
+</section>
+
+<style>
+    .download:has(input[value='amd64']:checked) .download-image:not([data-architecture='amd64']),
+    .download:has(input[value='arm64']:checked) .download-image:not([data-architecture='arm64']) {
+        display: none;
+    }
+</style>

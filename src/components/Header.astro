@@ -5,7 +5,7 @@ import Logo from '#components/Logo.astro'
 import ThemeToggle from '#components/ThemeToggle.astro'
 import Button from '#components/ui/Button.astro'
 import IconButton from '#components/ui/IconButton.astro'
-import { release } from '#release'
+import { downloadHref, hasDownload, repositoryUrl } from '#release'
 
 const newsHref = '/news/'
 const inNews = Astro.url.pathname.startsWith(newsHref)
@@ -27,17 +27,14 @@ const newsCurrent = inNews ? 'page' : undefined
             <Newspaper class="sm:hidden" size={20} aria-hidden="true" />
             <span class="max-sm:sr-only">News</span>
         </a>
-        <IconButton href="https://github.com/scirocco-os/scirocco" aria-label="GitHub">
+        <IconButton href={repositoryUrl} aria-label="GitHub">
             <BrandIcon name="github" size={20} />
         </IconButton>
         <ThemeToggle />
-        <Button
-            class="max-[479px]:hidden"
-            href={release.downloadUrl}
-            disabled={!release.available}
-            title={release.available ? undefined : 'Coming soon'}
-        >
-            Download
-        </Button>
+        {hasDownload && (
+            <Button class="max-[479px]:hidden" href={downloadHref}>
+                Download
+            </Button>
+        )}
     </nav>
 </header>

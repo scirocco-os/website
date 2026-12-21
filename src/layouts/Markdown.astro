@@ -64,7 +64,7 @@ const { intro, sections, outro } = splitSections(content)
 ---
 
 <Base title={`${title} · Scirocco`} description={description}>
-    <Header />
+    <Header slot="header" />
 
     <main class="pt-[clamp(2rem,6vw,4rem)] pb-16">
         <article class="flex flex-col gap-12">

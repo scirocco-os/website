@@ -12,29 +12,51 @@ const inNews = Astro.url.pathname.startsWith(newsHref)
 const newsCurrent = inNews ? 'page' : undefined
 ---
 
-<header class="flex flex-wrap items-center justify-between gap-3 py-5">
-    <a class="flex min-h-11 items-center gap-2.5 text-text no-underline" href="/">
-        <Logo />
-        <span class="text-2xl font-medium tracking-[-0.02em]">scirocco</span>
-    </a>
-
-    <nav class="flex items-center gap-1" aria-label="Main">
-        <a
-            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-[15px] font-medium text-muted transition hover:text-text focus-visible:rounded-full aria-[current=page]:text-text max-sm:hover:bg-overlay sm:px-3"
-            href={newsHref}
-            aria-current={newsCurrent}
-        >
-            <Newspaper class="sm:hidden" size={20} aria-hidden="true" />
-            <span class="max-sm:sr-only">News</span>
+<header class="site-header sticky top-0 z-10 border-b border-line bg-base">
+    <div class="mx-auto flex min-h-16 w-full max-w-[1120px] flex-wrap items-center justify-between gap-3 px-6 py-2.5">
+        <a class="flex min-h-11 items-center gap-2.5 text-text no-underline" href="/">
+            <Logo />
+            <span class="text-2xl font-medium tracking-[-0.02em]">scirocco</span>
         </a>
-        <IconButton href={repositoryUrl} aria-label="GitHub">
-            <BrandIcon name="github" size={20} />
-        </IconButton>
-        <ThemeToggle />
-        {hasDownload && (
-            <Button class="max-[479px]:hidden" href={downloadHref}>
-                Download
-            </Button>
-        )}
-    </nav>
+
+        <nav class="flex items-center gap-1" aria-label="Main">
+            <a
+                class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-[15px] font-medium text-muted transition hover:text-text focus-visible:rounded-full aria-[current=page]:text-text max-sm:hover:bg-overlay sm:px-3"
+                href={newsHref}
+                aria-current={newsCurrent}
+            >
+                <Newspaper class="sm:hidden" size={20} aria-hidden="true" />
+                <span class="max-sm:sr-only">News</span>
+            </a>
+            <IconButton href={repositoryUrl} aria-label="GitHub">
+                <BrandIcon name="github" size={20} />
+            </IconButton>
+            <ThemeToggle />
+            {hasDownload && (
+                <Button class="max-[479px]:hidden" href={downloadHref}>
+                    Download
+                </Button>
+            )}
+        </nav>
+    </div>
 </header>
+
+<style>
+    @supports (animation-timeline: scroll()) {
+        .site-header {
+            animation: show-border linear both;
+            animation-timeline: scroll();
+            animation-range: 0 24px;
+        }
+    }
+
+    @keyframes show-border {
+        from {
+            border-bottom-color: transparent;
+        }
+
+        to {
+            border-bottom-color: var(--color-line);
+        }
+    }
+</style>

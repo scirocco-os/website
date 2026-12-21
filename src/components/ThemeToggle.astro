@@ -12,10 +12,8 @@ import IconButton from '#components/ui/IconButton.astro'
 </IconButton>
 
 <script>
-    // A choice is a theme the user picked; undefined follows the system.
     type Theme = 'light' | 'dark'
 
-    // Base.astro's theme script sets the class and, for a stored choice, data-theme-choice.
     const root = document.documentElement
     const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!
     const systemLight = window.matchMedia('(prefers-color-scheme: light)')
@@ -54,7 +52,6 @@ import IconButton from '#components/ui/IconButton.astro'
         toggle.setAttribute('aria-label', label)
         toggle.title = label
 
-        // The browser UI follows the page, not only the system.
         const baseColor = getComputedStyle(document.body).backgroundColor
 
         for (const tag of themeColorTags) {
@@ -64,7 +61,7 @@ import IconButton from '#components/ui/IconButton.astro'
 
     applyChoice(root.dataset.themeChoice as Theme | undefined)
 
-    // Flips the theme: landing on the system's theme follows the system again.
+    // Landing on the system's theme follows the system again.
     toggle.addEventListener('click', () => {
         const theme: Theme = root.classList.contains('dark') ? 'light' : 'dark'
         const choice = theme === systemTheme() ? undefined : theme

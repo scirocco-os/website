@@ -6,7 +6,6 @@ import '#assets/styles/global.css'
 interface Props {
     title?: string
     description?: string
-    // Kept out of search results, as the 404 page.
     noindex?: boolean
 }
 
@@ -17,7 +16,6 @@ const {
 } = Astro.props
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
-// Source: src/assets/design/og-image.html.
 const ogImageUrl = new URL('/og-image.png', Astro.site)
 const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern desktop on solid ground.'"
 ---
@@ -55,7 +53,7 @@ const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern des
         </slot>
 
         <script is:inline>
-            // Before the first paint, so a stored theme never flashes.
+            // Before the first paint, so the theme never flashes.
             ;(function () {
                 const root = document.documentElement
                 let storedTheme = null
@@ -66,7 +64,6 @@ const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern des
                     // Storage can be blocked.
                 }
 
-                // Read by the theme toggle: a stored choice stops following the system.
                 if (storedTheme === 'light' || storedTheme === 'dark') {
                     root.classList.add(storedTheme)
                     root.dataset.themeChoice = storedTheme

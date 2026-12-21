@@ -1,7 +1,5 @@
 import type { APIRoute, GetStaticPaths, MarkdownInstance } from 'astro'
 
-// Every Markdown page, such as the manifesto, also as Markdown at its address plus .md, for language models.
-
 interface Frontmatter {
     title: string
     description: string

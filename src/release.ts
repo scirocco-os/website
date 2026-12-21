@@ -1,12 +1,9 @@
 interface Release {
-    // The codename covers the whole series.
     series: string
     // Website only, never in the OS.
     codename: string
     version: string
-    // Unset for a final release.
     stage?: 'Alpha' | 'Beta'
-    // False: the download buttons show as coming soon.
     available: boolean
     downloadUrl: string
     isoSize: string

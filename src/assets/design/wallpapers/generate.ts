@@ -1,10 +1,5 @@
-// Generates the Torre Pali wallpapers as SVG: sunset (dark) and sunrise (dawn).
-//
-// Canvas 3840x2160 (16:9). The tower, the sun and the boat stay inside the safe area x 480-3360, y 270-1890, which
-// survives a "cover" crop to 4:3, 16:10 and 21:9. Colours are Rosé Pine (dark) and Rosé Pine Dawn; the sea steps
-// between two palette tones, lighter far away and darker close by.
-//
-// Usage: pnpm wallpapers, or node generate.ts [output directory] (default: next to this script)
+// Subjects stay inside x 480-3360, y 270-1890: that area survives a "cover" crop to 4:3, 16:10 and 21:9.
+// Usage: pnpm wallpapers, or node generate.ts [output directory]
 
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -78,8 +73,6 @@ const HEIGHT = 2160
 const HORIZON = 1240
 const TOWER_BASE = 1440
 
-// Sunset: the sun sets right behind the worn slope of the tower, which stands in backlight with a gold rim. The boat
-// is a small sail far out on the water.
 const DARK: Scene = {
     name: 'dark',
     skyTop: '#191724',
@@ -117,7 +110,6 @@ const DARK: Scene = {
     shadowOpacity: 0.3,
 }
 
-// Sunrise: a smaller sun higher in the sky, light sea, the tower lit from the front-right in soft light.
 const DAWN: Scene = {
     name: 'dawn',
     skyTop: '#faf4ed',
@@ -155,7 +147,6 @@ const DAWN: Scene = {
     shadowOpacity: 0.14,
 }
 
-// Wave layers from the horizon towards the viewer. They get taller, longer and further apart as they come closer.
 const WAVES: Wave[] = [
     { top: 1620, height: 6, wavelength: 520, phase: 0.4 },
     { top: 1710, height: 10, wavelength: 820, phase: 2.0 },
@@ -164,13 +155,11 @@ const WAVES: Wave[] = [
     { top: 2090, height: 30, wavelength: 2400, phase: 1.3 },
 ]
 
-// Torre Pali traced from a photo, in photo pixels: x grows right, y grows down, the waterline (bottom of the plinth)
-// is at y 248 and the tower spans x 157-357.
+// Traced from a photo, in its pixels: waterline at y 248, tower across x 157-357.
 const TOWER_PHOTO_LEFT = 157
 const TOWER_PHOTO_WIDTH = 200
 const TOWER_PHOTO_BASE = 248
 
-// Left wall, nearly vertical and slightly battered, from the plinth up.
 const TOWER_LEFT_EDGE: Point[] = [
     [160, 232],
     [161, 200],
@@ -179,7 +168,6 @@ const TOWER_LEFT_EDGE: Point[] = [
     [166, 108],
 ]
 
-// Worn crown: rounded top-left, then the long collapsed slope down to the right.
 const TOWER_CROWN: Point[] = [
     [166, 108],
     [170, 99],
@@ -196,7 +184,6 @@ const TOWER_CROWN: Point[] = [
     [354, 199],
 ]
 
-// Lower edge of the darker crown (the overgrown top of the ruin), right to left.
 const TOWER_CROWN_INNER: Point[] = [
     [362, 207],
     [348, 205],
@@ -219,7 +206,6 @@ function hexChannels(color: string) {
     })
 }
 
-// Colour between two hex colours: amount 0 gives colorA, 1 gives colorB.
 function mix(colorA: string, colorB: string, amount: number) {
     const channelsA = hexChannels(colorA)
     const channelsB = hexChannels(colorB)
@@ -251,7 +237,6 @@ function pathPoint(point: Point) {
     return `${point[0].toFixed(1)} ${point[1].toFixed(1)}`
 }
 
-// Cubic Bezier segments through points (Catmull-Rom), without the initial move.
 function smoothThrough(points: Point[]) {
     const segments: string[] = []
 
@@ -273,11 +258,9 @@ function smoothThrough(points: Point[]) {
 function waveY(x: number, wave: Wave) {
     const angle = (x / wave.wavelength) * 2 * Math.PI + wave.phase
 
-    // Two harmonics so the crests are rounder than the troughs.
     return wave.top - wave.height * (Math.sin(angle) + 0.25 * Math.sin(2 * angle + 1.2))
 }
 
-// Closed path: a smooth wave line, filled down to the bottom edge.
 function wavePath(wave: Wave) {
     const step = 40
     const points: string[] = []
@@ -332,7 +315,6 @@ function sun(scene: Scene) {
     const y = scene.sunY
     const radius = scene.sunRadius
 
-    // One soft ring instead of hard concentric halos; clipped at the horizon.
     return [
         `<clipPath id="above-horizon"><rect width="${WIDTH}" height="${HORIZON}"/></clipPath>`,
         '<g clip-path="url(#above-horizon)">',
@@ -342,7 +324,6 @@ function sun(scene: Scene) {
     ].join('\n')
 }
 
-// Two gulls circling above the tower: one stroke each, two shallow arcs.
 function gulls(scene: Scene) {
     const birds = [
         { x: 1420, y: 600, scale: 1.0 },
@@ -363,7 +344,6 @@ function gulls(scene: Scene) {
     return strokes.join('\n')
 }
 
-// Outline, crown and plinth of the tower, in canvas coordinates.
 function towerPaths(scene: Scene): TowerPaths {
     const scale = scene.towerScale
     const left = scene.towerX - (TOWER_PHOTO_WIDTH * scale) / 2
@@ -421,7 +401,6 @@ function tower(scene: Scene) {
     const { body, top, left } = paths
     const height = TOWER_BASE - top
 
-    // The face: body, lit side, shaded left wall and crown, all clipped to the tower outline.
     const face = [`<path d="${body}" fill="${scene.tower}"/>`, '<g clip-path="url(#tower-shape)">']
 
     if (scene.towerLit !== null) {
@@ -431,7 +410,6 @@ function tower(scene: Scene) {
         )
     }
 
-    // The curving left wall turns away from the light.
     face.push(
         `<rect x="${(left - 20).toFixed(1)}" y="${top.toFixed(1)}" width="${(paths.shadeRight - left + 20).toFixed(1)}" ` +
             `height="${height.toFixed(1)}" fill="${scene.towerShade}"/>`,
@@ -457,7 +435,6 @@ function tower(scene: Scene) {
     return parts.join('\n')
 }
 
-// The tower mirrored in the calm water: squashed, fading out, broken by thin ripple gaps.
 function towerReflection(scene: Scene) {
     const paths = towerPaths(scene)
     const towerWidth = TOWER_PHOTO_WIDTH * scene.towerScale
@@ -487,10 +464,9 @@ function towerReflection(scene: Scene) {
     ].join('\n')
 }
 
-// Sun dashes on one band of water under the sun: short, scattered, fading towards the viewer.
 function glitter(scene: Scene, top: number, band: number, index: number) {
     const x = scene.sunX
-    // Fixed pseudo-random pattern (offset as a share of the spread, length, row) so renders stay identical.
+    // Fixed instead of random, so renders stay identical.
     const pattern = [
         { offset: -0.18, lengthShare: 0.6, row: 0 },
         { offset: 0.3, lengthShare: 0.3, row: 1 },
@@ -514,7 +490,6 @@ function glitter(scene: Scene, top: number, band: number, index: number) {
     return dashes.join('\n')
 }
 
-// The logo's boat (no tile), from the 120-unit logo grid, bottom of the hull at (x, y).
 function boat(scene: Scene) {
     const scale = scene.boatScale
     const x = scene.boatX
@@ -553,7 +528,6 @@ function wallpaper(scene: Scene) {
         sky(),
         sun(scene),
         gulls(scene),
-        // Calm water up to the first wave: sun glitter, the tower's reflection, the far boat.
         `<rect y="${HORIZON}" width="${WIDTH}" height="${HEIGHT - HORIZON}" fill="${scene.seaFar}"/>`,
         glitter(scene, HORIZON, 140, 0),
         towerReflection(scene),

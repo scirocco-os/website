@@ -12,7 +12,7 @@ const props = Astro.props as BlogLayoutProps
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
 
-// The post's date as written, in UTC so it never shifts by a day.
+// In UTC, so the date never shifts by a day.
 function formatDay(day: string) {
     const date = new Date(`${day}T00:00:00Z`)
 

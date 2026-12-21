@@ -1,8 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro'
 import sharp from 'sharp'
 
-// Every logo and wallpaper in src/assets/design, as its SVG and as PNGs: /design/logo/<name>-<size>.png, the longer
-// side in pixels, and /design/wallpapers/<name>-<width>x<height>.png. The design page links the same sizes.
 export const logoSizes = ['16', '32', '48', '64', '128', '256', '512', '1024']
 export const wallpaperSizes = ['3840x2160', '2560x1440', '1920x1080']
 
@@ -19,7 +17,6 @@ const wallpapers = import.meta.glob<string>('/src/assets/design/wallpapers/*.svg
 
 interface Props {
     svg: string
-    // The PNG's box: the SVG is drawn as large as it fits. None for the SVG itself.
     width?: number
     height?: number
 }

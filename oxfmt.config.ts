@@ -15,6 +15,5 @@ export default defineConfig({
         sortSideEffects: false,
     },
     astro: {},
-    // Design files are kept as delivered.
     ignorePatterns: ['src/assets/design/**/*.svg', 'src/assets/design/*.html', 'pnpm-lock.yaml'],
 })

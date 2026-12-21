@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro'
 import { release } from '#release'
 
-// Our own llms.txt replaces the one JAAB writes at the root, which lists only the news: JAAB keeps /news/llms.txt.
+// Replaces JAAB's root llms.txt, which lists only the news.
 
 function absolute(path: string) {
     return new URL(path, import.meta.env.SITE).href

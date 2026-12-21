@@ -2,7 +2,7 @@
 import { release } from '#release'
 
 const seriesName = `Scirocco ${release.series} “${release.codename}”`
-// On phones the second half is a block on its own line, so first-letter capitalises it; inline, it stays lowercase.
+// first-letter capitalises the second half only on phones, where it is a block.
 ---
 
 {release.stage && (

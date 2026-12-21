@@ -12,96 +12,70 @@ import IconButton from '#components/ui/IconButton.astro'
 </IconButton>
 
 <script>
+    // A choice is a theme the user picked; undefined follows the system.
     type Theme = 'light' | 'dark'
-    type Choice = Theme | 'system'
 
     // Base.astro's theme script sets the class and, for a stored choice, data-theme-choice.
     const root = document.documentElement
+    const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!
     const systemLight = window.matchMedia('(prefers-color-scheme: light)')
-    const toggles = document.querySelectorAll<HTMLButtonElement>('.theme-toggle')
     const themeColorTags = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
 
     function systemTheme(): Theme {
         return systemLight.matches ? 'light' : 'dark'
     }
 
-    function currentChoice(): Choice {
-        const choice = root.dataset.themeChoice
-
-        if (choice === 'light' || choice === 'dark') {
-            return choice
-        }
-
-        return 'system'
-    }
-
-    // The first click always changes the look: the theme the system does not use.
-    function nextChoice(choice: Choice): Choice {
-        const otherTheme = systemTheme() === 'light' ? 'dark' : 'light'
-
-        if (choice === 'system') {
-            return otherTheme
-        }
-
-        if (choice === otherTheme) {
-            return systemTheme()
-        }
-
-        return 'system'
-    }
-
-    function storeChoice(choice: Choice) {
+    function storeChoice(choice: Theme | undefined) {
         try {
-            if (choice === 'system') {
-                localStorage.removeItem('theme')
-            } else {
+            if (choice) {
                 localStorage.setItem('theme', choice)
+            } else {
+                localStorage.removeItem('theme')
             }
         } catch {
             // Storage can be blocked.
         }
     }
 
-    function applyChoice(choice: Choice) {
-        if (choice === 'system') {
-            delete root.dataset.themeChoice
-        } else {
-            root.dataset.themeChoice = choice
-        }
-
-        const theme = choice === 'system' ? systemTheme() : choice
+    function applyChoice(choice: Theme | undefined) {
+        const theme = choice ?? systemTheme()
 
         root.classList.toggle('dark', theme === 'dark')
         root.classList.toggle('light', theme === 'light')
 
+        if (choice) {
+            root.dataset.themeChoice = choice
+        } else {
+            delete root.dataset.themeChoice
+        }
+
+        const label = `Theme: ${choice ?? 'system'}`
+
+        toggle.setAttribute('aria-label', label)
+        toggle.title = label
+
+        // The browser UI follows the page, not only the system.
         const baseColor = getComputedStyle(document.body).backgroundColor
 
         for (const tag of themeColorTags) {
             tag.content = baseColor
         }
-
-        const label = `Theme: ${choice}`
-
-        for (const toggle of toggles) {
-            toggle.setAttribute('aria-label', label)
-            toggle.title = label
-        }
     }
 
-    applyChoice(currentChoice())
+    applyChoice(root.dataset.themeChoice as Theme | undefined)
 
-    for (const toggle of toggles) {
-        toggle.addEventListener('click', () => {
-            const choice = nextChoice(currentChoice())
+    // Flips the theme: landing on the system's theme follows the system again.
+    toggle.addEventListener('click', () => {
+        const theme: Theme = root.classList.contains('dark') ? 'light' : 'dark'
+        const choice = theme === systemTheme() ? undefined : theme
 
-            storeChoice(choice)
-            applyChoice(choice)
-        })
-    }
+        storeChoice(choice)
+        applyChoice(choice)
+    })
 
     systemLight.addEventListener('change', () => {
-        if (currentChoice() === 'system') {
-            applyChoice('system')
+        if (!root.dataset.themeChoice) {
+            applyChoice(undefined)
         }
     })
 </script>

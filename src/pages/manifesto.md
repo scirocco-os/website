@@ -4,5 +4,52 @@ title: Manifesto
 description: Why Scirocco exists, what it is for and the ideas behind it.
 ---
 
-> [!NOTE]
-> I'm writing it: the ideas behind Scirocco, what it is for and where it is going. It will be here soon.
+## What is Scirocco
+
+Scirocco is a Linux distribution based on [Debian Stable](https://www.debian.org/), created to bring [Niri](https://github.com/YaLTeR/niri) and [Dux Shell](https://github.com/duxlabs-dev/dux-shell) together in a single, ready-to-use system.
+
+It is an independent project, born out of a passion for Linux and a desire to contribute to the adoption of open source technologies and projects. Its goal is to make them more accessible, allowing anyone to try and use them without having to take on the work of integrating and configuring everything themselves.
+
+Scirocco is also a way of recognising the work of the communities that develop and maintain these projects.
+
+## Simplicity and integration
+
+Debian Stable provides the foundation for the system, offering a solid base on which to build a modern desktop experience.
+
+Niri and Dux Shell are the core components of Scirocco. The project focuses on their integration, configuration and distribution, with particular attention to consistency and the overall reliability of the system.
+
+Technical decisions follow a principle of simplicity: introduce only what is necessary to integrate and operate the system, avoiding unnecessary components and complexity.
+
+## An essential and customisable system
+
+The initial configuration is intentionally minimal. The default software selection includes the essential tools needed to get started, without imposing an extensive collection of applications.
+
+The choice of additional software is left to the user, who is free to install and configure their environment according to their own needs.
+
+The visual identity is based on [Rosé Pine](https://rosepinetheme.com/), chosen as the default theme to provide a consistent initial experience. Every aspect of the desktop remains fully customisable.
+
+## Open Source and Community
+
+Scirocco builds on the work of many people and communities. Recognising their contributions and respecting their work is an integral part of the project.
+
+We are committed to respecting software licences, acknowledging authors and contributors, and maintaining transparency about the origin of the components we use and the modifications introduced by Scirocco.
+
+Files developed specifically for Scirocco are distributed under the terms of the [MIT License](https://github.com/scirocco-os/scirocco/blob/main/LICENSE). Third-party components retain their respective licences.
+
+Whenever possible and within the limits of our available resources, we intend to contribute to upstream projects by sharing improvements and collaborating with their respective communities.
+
+We believe in an open and respectful community where users, developers and enthusiasts can share experiences, suggestions and knowledge. Everyone is welcome to participate, regardless of their level of experience.
+
+The distribution prioritises free and open source software. Proprietary or commercial applications are not included by default, but remain a matter of personal choice.
+
+## Development and responsibility
+
+Scirocco is an independent project, created and maintained by enthusiasts for enthusiasts. Its development depends on the time and resources available.
+
+Automation and artificial intelligence tools may be used to support development, but they do not replace human responsibility. Every change must be understood, reviewed and verified by a person through appropriate checks and testing.
+
+Contributions are welcome, but are evaluated according to their consistency with the project, the proper functioning of the system and the principles outlined in this manifesto. Participation does not imply automatic acceptance of proposed changes.
+
+---
+
+**Scirocco. A modern desktop on solid ground.**

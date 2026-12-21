@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 
-/* Theme class on <html> from the theme script; without JavaScript the system decides. */
 @custom-variant light {
     &:where(:root.light, :root.light *) {
         @slot;
@@ -13,10 +12,8 @@
     }
 }
 
-/* The theme script did not run. */
 @custom-variant unscripted (&:where(:root:not(.dark, .light) *));
 
-/* The theme choice from the theme script: none means the system decides. */
 @custom-variant choice-system (&:where(:root:not([data-theme-choice]) *));
 @custom-variant choice-light (&:where(:root[data-theme-choice='light'] *));
 @custom-variant choice-dark (&:where(:root[data-theme-choice='dark'] *));
@@ -25,7 +22,6 @@
     --font-*: initial;
     --font-sans: var(--font-outfit);
 
-    /* light-dark(Rosé Pine Dawn, Rosé Pine). Roles in src/pages/design/guidelines.md. */
     --color-*: initial;
     --color-base: light-dark(#faf4ed, #191724);
     --color-surface: light-dark(#fffaf3, #1f1d2e);
@@ -73,11 +69,13 @@
     }
 }
 
-/* Markdown pages in the site's style. Unlayered, to win over JAAMD's defaults and its Rosé Pine preset. */
+/* Unlayered, to win over JAAMD's own styles. */
 :root,
 :root.dark {
     --jaamd-font-sans: var(--font-sans);
     --jaamd-font-size: 17px;
+    --jaamd-font-size-h2: 28px;
+    --jaamd-font-size-h3: 20px;
     --jaamd-bg: var(--color-base);
     --jaamd-color-fg: var(--color-text);
     --jaamd-color-fg-bright: var(--color-text);
@@ -95,7 +93,6 @@
     --jaamd-pre-border: var(--color-line);
     --jaamd-blockquote-bg: transparent;
     --jaamd-blockquote-border: var(--color-line);
-    /* Alerts in the palette, not GitHub's colours. */
     --jaamd-alert-note-color: var(--color-muted);
     --jaamd-alert-tip-color: var(--color-rose);
     --jaamd-alert-important-color: var(--color-rose);
@@ -113,4 +110,26 @@
 
 .prose blockquote {
     @apply text-muted;
+}
+
+.prose-body > :first-child,
+.prose .prose-heading > h2 {
+    @apply mt-0;
+}
+
+.prose-body > :last-child,
+.prose .prose-heading > h2 {
+    @apply mb-0;
+}
+
+.prose h2 {
+    @apply mb-3 tracking-[-0.01em];
+}
+
+.prose h2:not(:first-child) {
+    @apply mt-12;
+}
+
+.prose h3 {
+    @apply mb-2 font-medium;
 }

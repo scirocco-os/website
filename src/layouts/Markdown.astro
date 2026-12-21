@@ -3,7 +3,6 @@ import Footer from '#components/Footer.astro'
 import Header from '#components/Header.astro'
 import Base from '#layouts/Base.astro'
 
-// A page written in Markdown in src/pages, processed by JAAMD like the news posts.
 interface Props {
     frontmatter: {
         title: string
@@ -11,19 +10,88 @@ interface Props {
     }
 }
 
+interface Section {
+    heading: string
+    body: string
+}
+
 const { title, description } = Astro.props.frontmatter
+
+function splitSections(html: string) {
+    const parts = html.trim().split(/(?=<h2[\s>])/)
+    const opensWithSection = parts[0]?.startsWith('<h2') ?? false
+    const intro = opensWithSection ? '' : (parts.shift() ?? '')
+
+    const sections: Section[] = parts.map((part) => {
+        const headingEnd = part.indexOf('</h2>') + '</h2>'.length
+
+        return {
+            heading: part.slice(0, headingEnd),
+            body: part.slice(headingEnd),
+        }
+    })
+
+    const lastSection = sections.at(-1)
+    let outro = ''
+
+    if (lastSection) {
+        const ending = splitOutro(lastSection.body)
+
+        lastSection.body = ending.body
+        outro = ending.outro
+    }
+
+    return { intro, sections, outro }
+}
+
+function splitOutro(body: string) {
+    const ruleStart = body.lastIndexOf('<hr')
+
+    if (ruleStart === -1) {
+        return { body, outro: '' }
+    }
+
+    const ruleEnd = body.indexOf('>', ruleStart) + 1
+
+    return {
+        body: body.slice(0, ruleStart),
+        outro: body.slice(ruleEnd).trim(),
+    }
+}
+
+const content = await Astro.slots.render('default')
+const { intro, sections, outro } = splitSections(content)
 ---
 
 <Base title={`${title} · Scirocco`} description={description}>
     <Header />
 
     <main class="pt-[clamp(2rem,6vw,4rem)] pb-16">
-        <article class="mx-auto flex max-w-[46em] flex-col gap-6">
-            <h1 class="page-title">{title}</h1>
+        <article class="flex flex-col gap-12">
+            <header class="flex flex-col items-start gap-5">
+                <h1 class="page-title">{title}</h1>
+                <p class="max-w-[32em] text-[clamp(17px,1.6vw,20px)] leading-[1.55] text-muted">{description}</p>
+                {intro && (
+                    <div class="max-w-[46em]">
+                        <div class="jaamd-content prose prose-body" set:html={intro} />
+                    </div>
+                )}
+            </header>
 
-            <div class="jaamd-content prose">
-                <slot />
-            </div>
+            {sections.length > 0 && (
+                <div class="jaamd-content prose">
+                    {sections.map((section) => {
+                        return (
+                            <section class="grid gap-x-12 gap-y-4 border-b border-line py-10 first:border-t md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                                <div class="prose-heading" set:html={section.heading} />
+                                <div class="prose-body" set:html={section.body} />
+                            </section>
+                        )
+                    })}
+                </div>
+            )}
+
+            {outro && <div class="jaamd-content prose prose-body" set:html={outro} />}
         </article>
     </main>
 

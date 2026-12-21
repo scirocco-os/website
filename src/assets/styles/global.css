@@ -60,6 +60,12 @@
         text-size-adjust: 100%;
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
     body {
         @apply min-h-screen bg-base font-sans text-text antialiased;
     }

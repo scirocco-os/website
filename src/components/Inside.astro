@@ -16,7 +16,7 @@ const items: InsideItem[] = [
     {
         name: 'Debian 13 stable',
         href: 'https://www.debian.org',
-        description: 'The base. Security updates and years of support, no surprises.',
+        description: 'The base. It changes little, with security updates and years of support.',
         logo: 'debian',
         accent: 'text-gold',
     },
@@ -31,7 +31,7 @@ const items: InsideItem[] = [
         name: 'Dux Shell',
         href: 'https://github.com/duxlabs-dev/dux-shell',
         description:
-            'The desktop. Panel, launcher, notifications and login screen, in the Scirocco theme or in colours from your wallpaper.',
+            'The desktop. Panel, launcher, notifications and login screen. New versions arrive directly from Dux Labs.',
         logo: 'dux',
         accent: 'text-love',
     },
@@ -39,7 +39,17 @@ const items: InsideItem[] = [
 ---
 
 <section class="flex flex-col gap-7 py-12" aria-labelledby="inside-title">
-    <SectionTitle id="inside-title">What's inside</SectionTitle>
+    <div class="flex flex-col gap-3">
+        <SectionTitle id="inside-title">What's inside</SectionTitle>
+        <p class="max-w-[46em] leading-[1.6] text-muted">
+            Debian 13 stable with Niri and Dux Shell, ready from the first boot. Scirocco adds its look and a few
+            settings, and can be removed without reinstalling:{' '}
+            <a class="text-link" href="/what-scirocco-changes/">
+                see what it changes
+            </a>
+            .
+        </p>
+    </div>
 
     <div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-12 gap-y-8">
         {items.map((item) => {

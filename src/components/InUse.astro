@@ -1,0 +1,51 @@
+---
+import launcherDark from '#assets/screenshots/scirocco-launcher-dark.png'
+import launcherDawn from '#assets/screenshots/scirocco-launcher-dawn.png'
+import overviewDark from '#assets/screenshots/scirocco-overview-dark.png'
+import overviewDawn from '#assets/screenshots/scirocco-overview-dawn.png'
+import windowsDark from '#assets/screenshots/scirocco-windows-dark.png'
+import windowsDawn from '#assets/screenshots/scirocco-windows-dawn.png'
+import Screenshot from '#components/Screenshot.astro'
+import SectionTitle from '#components/ui/SectionTitle.astro'
+
+const fullWidth = '(min-width: 1120px) 1072px, calc(100vw - 3rem)'
+const halfWidth = '(min-width: 1120px) 512px, (min-width: 768px) calc(50vw - 3rem), calc(100vw - 3rem)'
+---
+
+<section class="flex flex-col gap-7 py-12" aria-labelledby="in-use-title">
+    <SectionTitle id="in-use-title">In use</SectionTitle>
+
+    <div class="grid gap-x-12 gap-y-10 md:grid-cols-2">
+        <figure class="flex flex-col gap-4 md:col-span-2">
+            <Screenshot dark={windowsDark} dawn={windowsDawn} alt="Files and Firefox side by side" sizes={fullWidth} />
+            <figcaption class="leading-[1.6] text-muted">
+                <span class="font-medium text-text">Windows side by side.</span> A new one opens next to the others, on
+                a strip that scrolls.
+            </figcaption>
+        </figure>
+
+        <figure class="flex flex-col gap-4">
+            <Screenshot
+                dark={launcherDark}
+                dawn={launcherDawn}
+                alt="The launcher with the installed apps"
+                sizes={halfWidth}
+            />
+            <figcaption class="leading-[1.6] text-muted">
+                <span class="font-medium text-text">One launcher.</span> Apps and files from the same search.
+            </figcaption>
+        </figure>
+
+        <figure class="flex flex-col gap-4">
+            <Screenshot
+                dark={overviewDark}
+                dawn={overviewDawn}
+                alt="The overview with two workspaces, one above the other"
+                sizes={halfWidth}
+            />
+            <figcaption class="leading-[1.6] text-muted">
+                <span class="font-medium text-text">The overview.</span> All windows and workspaces at once.
+            </figcaption>
+        </figure>
+    </div>
+</section>

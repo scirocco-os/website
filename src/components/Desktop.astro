@@ -1,32 +1,14 @@
 ---
-import { Image } from 'astro:assets'
 import desktopDark from '#assets/screenshots/scirocco-desktop-dark.png'
 import desktopDawn from '#assets/screenshots/scirocco-desktop-dawn.png'
-
-const imageClasses = 'aspect-video w-full rounded-[20px] bg-overlay object-cover ring-1 ring-line'
-
-// Lazy loading keeps the hidden theme's screenshot from downloading.
-const widths = [640, 1120, 1680, 2240]
-const sizes = '(min-width: 1120px) 1072px, calc(100vw - 3rem)'
+import Screenshot from '#components/Screenshot.astro'
 ---
 
 <section class="pb-16" aria-label="Desktop">
-    <Image
-        class:list={[imageClasses, 'light:hidden']}
-        src={desktopDark}
-        alt="The Scirocco desktop in the dark theme: the Dux Shell bar, the Torre Pali wallpaper at sunset and the dock"
-        format="avif"
-        widths={widths}
-        sizes={sizes}
-        loading="lazy"
-    />
-    <Image
-        class:list={[imageClasses, 'hidden light:block']}
-        src={desktopDawn}
-        alt="The Scirocco desktop in the light theme: the Dux Shell bar, the Torre Pali wallpaper at sunrise and the dock"
-        format="avif"
-        widths={widths}
-        sizes={sizes}
-        loading="lazy"
+    <Screenshot
+        dark={desktopDark}
+        dawn={desktopDawn}
+        alt="The Scirocco desktop with the Dux Shell bar, the Torre Pali wallpaper and the dock"
+        sizes="(min-width: 1120px) 1072px, calc(100vw - 3rem)"
     />
 </section>

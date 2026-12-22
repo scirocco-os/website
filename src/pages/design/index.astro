@@ -1,4 +1,9 @@
 ---
+import helpDark from '#assets/screenshots/scirocco-help-dark.png'
+import helpDawn from '#assets/screenshots/scirocco-help-dawn.png'
+import terminalDark from '#assets/screenshots/scirocco-terminal-dark.png'
+import terminalDawn from '#assets/screenshots/scirocco-terminal-dawn.png'
+import DesktopCard from '#components/design/DesktopCard.astro'
 import LogoCard from '#components/design/LogoCard.astro'
 import WallpaperCard from '#components/design/WallpaperCard.astro'
 import Footer from '#components/Footer.astro'
@@ -70,6 +75,38 @@ import Base from '#layouts/Base.astro'
                     <WallpaperCard name="Torre Pali, sunrise" file="scirocco-torre-pali-dawn" />
                 </ul>
             </div>
+        </section>
+
+        <section class="flex flex-col gap-7 py-12" aria-labelledby="desktop-title">
+            <div class="flex flex-col gap-3">
+                <SectionTitle id="desktop-title">On the desktop</SectionTitle>
+                <p class="max-w-[46em] leading-[1.6] text-muted">
+                    The same palette in the bar, Scirocco Help and the terminal,{' '}
+                    <a class="text-link" href="https://rosepinetheme.com">
+                        Rosé Pine
+                    </a>{' '}
+                    in the dark theme and Rosé Pine Dawn in the light one.
+                </p>
+            </div>
+
+            <ul class="grid gap-x-12 gap-y-8 sm:grid-cols-2">
+                <DesktopCard
+                    name="Scirocco Help, dark"
+                    image={helpDark}
+                    alt="The Scirocco Help window in the dark theme"
+                />
+                <DesktopCard
+                    name="Scirocco Help, light"
+                    image={helpDawn}
+                    alt="The Scirocco Help window in the light theme"
+                />
+                <DesktopCard name="Terminal, dark" image={terminalDark} alt="The terminal colours in the dark theme" />
+                <DesktopCard
+                    name="Terminal, light"
+                    image={terminalDawn}
+                    alt="The terminal colours in the light theme"
+                />
+            </ul>
         </section>
 
         <section class="flex flex-col gap-3 pt-12 pb-16" aria-labelledby="contribute-title">

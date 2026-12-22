@@ -1,0 +1,37 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+
+interface Props {
+    dark: ImageMetadata
+    dawn: ImageMetadata
+    alt: string
+    sizes: string
+}
+
+const { dark, dawn, alt, sizes } = Astro.props
+
+const imageClasses = 'aspect-video w-full rounded-[20px] bg-overlay object-cover ring-1 ring-line'
+const widths = [640, 1120, 1680, 2240]
+
+// Lazy loading keeps the hidden theme's screenshot from downloading.
+---
+
+<Image
+    class:list={[imageClasses, 'light:hidden']}
+    src={dark}
+    alt={`${alt}, in the dark theme`}
+    format="avif"
+    widths={widths}
+    sizes={sizes}
+    loading="lazy"
+/>
+<Image
+    class:list={[imageClasses, 'hidden light:block']}
+    src={dawn}
+    alt={`${alt}, in the light theme`}
+    format="avif"
+    widths={widths}
+    sizes={sizes}
+    loading="lazy"
+/>

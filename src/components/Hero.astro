@@ -1,7 +1,7 @@
 ---
 import BrandIcon from '#components/BrandIcon.astro'
 import Button from '#components/ui/Button.astro'
-import { downloadHref, hasDownload, repositoryUrl } from '#release'
+import { downloadHref, repositoryUrl } from '#release'
 ---
 
 <section
@@ -15,11 +15,7 @@ import { downloadHref, hasDownload, repositoryUrl } from '#release'
     </h1>
 
     <div class="flex flex-wrap justify-center gap-3">
-        {hasDownload && (
-            <Button href={downloadHref} size="lg">
-                Download
-            </Button>
-        )}
+        <Button href={downloadHref} size="lg">Download</Button>
         <Button href={repositoryUrl} size="lg" variant="outline">
             <BrandIcon name="github" size={20} />
             Source

@@ -1,24 +1,13 @@
-export type Architecture = 'amd64' | 'arm64'
+type Architecture = 'amd64' | 'arm64'
 
-interface ImageDetails {
+interface ReleaseImage {
     architecture: Architecture
     label: string
     platform: string
-}
-
-interface AvailableImage extends ImageDetails {
-    available: true
     url: string
     size: string
-    sha256?: string
-    signatureUrl?: string
+    sha256: string
 }
-
-interface UpcomingImage extends ImageDetails {
-    available: false
-}
-
-export type ReleaseImage = AvailableImage | UpcomingImage
 
 interface Release {
     series: string
@@ -28,7 +17,7 @@ interface Release {
     stage?: 'Alpha' | 'Beta'
     // The first image is the default choice.
     images: ReleaseImage[]
-    checksumsUrl?: string
+    checksumsUrl: string
     notesUrl: string
     allReleasesUrl: string
 }
@@ -47,7 +36,6 @@ export const release: Release = {
             architecture: 'amd64',
             label: 'x86-64',
             platform: '64-bit PC',
-            available: true,
             url: `${releaseUrl}/scirocco-13.0-alpha6-amd64.iso`,
             size: '1.8 GB',
             sha256: '6960c292fb170cc44079dbdfe858dd9817ab3d718f3c0b87ab0ec9f322931c24',
@@ -56,7 +44,6 @@ export const release: Release = {
             architecture: 'arm64',
             label: 'ARM64',
             platform: 'ARM64 with UEFI',
-            available: true,
             url: `${releaseUrl}/scirocco-13.0-alpha6-arm64.iso`,
             size: '1.6 GB',
             sha256: '17ea0548519bf1e462f1f71f8fa53ad6e2a50af62e5cd0a56d5be5d92eda9516',
@@ -66,9 +53,5 @@ export const release: Release = {
     notesUrl: `${repositoryUrl}/releases/tag/v13.0-alpha6`,
     allReleasesUrl: `${repositoryUrl}/releases`,
 }
-
-export const hasDownload = release.images.some((image) => {
-    return image.available
-})
 
 export const downloadHref = '/#download'

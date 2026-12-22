@@ -4,10 +4,9 @@ import type { HTMLAttributes } from 'astro/types'
 interface Props extends HTMLAttributes<'a'> {
     variant?: 'primary' | 'outline'
     size?: 'md' | 'lg'
-    disabled?: boolean
 }
 
-const { variant = 'primary', size = 'md', disabled = false, class: className, href, ...attributes } = Astro.props
+const { variant = 'primary', size = 'md', class: className, href, ...attributes } = Astro.props
 
 const variants = {
     primary: 'bg-gold text-on-gold',
@@ -28,17 +27,11 @@ const classes = [
     'inline-flex items-center justify-center gap-2 rounded-full font-medium no-underline transition focus-visible:rounded-full',
     variants[variant],
     sizes[size],
-    disabled ? 'cursor-not-allowed opacity-50' : hovers[variant],
+    hovers[variant],
     className,
 ]
 ---
 
-{disabled ? (
-    <span class:list={classes} aria-disabled="true" {...attributes}>
-        <slot />
-    </span>
-) : (
-    <a class:list={classes} href={href} {...attributes}>
-        <slot />
-    </a>
-)}
+<a class:list={classes} href={href} {...attributes}>
+    <slot />
+</a>

@@ -34,9 +34,9 @@ import SectionTitle from '#components/ui/SectionTitle.astro'
             <a class="text-link" href="https://github.com/duxlabs-dev/dux-shell">
                 Dux Shell
             </a>{' '}
-            already installed and set up. Scirocco adds its theme and a few settings, summarised in{' '}
-            <a class="text-link" href="/what-scirocco-changes/">
-                What Scirocco changes
+            already installed and set up. Scirocco adds its theme and a few settings, described in{' '}
+            <a class="text-link" href="/about/">
+                About
             </a>.
         </FaqItem>
 
@@ -51,14 +51,18 @@ import SectionTitle from '#components/ui/SectionTitle.astro'
         </FaqItem>
 
         <FaqItem question="Can I remove Scirocco and keep the system?">
-            Yes. Remove its packages with <code>sudo apt remove 'scirocco-*'</code> and restart: Debian, Niri, Dux Shell
-            and your apps stay, and keep getting updates.
+            Yes, with one command: Debian, Niri, Dux Shell and your apps stay. See{' '}
+            <a class="text-link" href="/help/#removing-scirocco">
+                Removing Scirocco
+            </a>.
         </FaqItem>
 
         <FaqItem question="Which apps come with it?">
             Firefox ESR for the web, Files for your documents, Alacritty as the terminal, Papers for PDFs, Loupe for
-            images, Celluloid for videos, and Dux Edit and Dux Calendar from Dux Labs. Anything else is an apt install
-            away, from the whole Debian archive.
+            images, Celluloid for videos, and Dux Edit and Dux Calendar from Dux Labs. To add others, see{' '}
+            <a class="text-link" href="/help/#adding-software">
+                Adding software
+            </a>.
         </FaqItem>
 
         <FaqItem question="How do I start it?">
@@ -84,20 +88,11 @@ import SectionTitle from '#components/ui/SectionTitle.astro'
         </FaqItem>
 
         <FaqItem question="How do I get updates?">
-            Debian's security and stable updates install on their own in the background. Dux Shell lets you know when
-            others are ready and installs them after asking for your password. Underneath it is apt, like on Debian:
-            security and stable updates come from
-            <a class="text-link" href="https://www.debian.org/security/">
-                Debian
-            </a>, Dux Shell from{' '}
-            <a class="text-link" href="https://duxlabs.dev">
-                Dux Labs
-            </a>{' '}
-            and Scirocco's own packages from its repository on the{' '}
-            <a class="text-link" href="https://build.opensuse.org/project/show/home:kasui92:scirocco">
-                openSUSE Build Service
-            </a>. Debian changes little, while Dux Shell and Niri are updated often and come straight from Dux Labs,
-            without passing through Scirocco.
+            Debian's updates install on their own in the background. Dux Shell lets you know when others are ready and
+            installs them after asking for your password. See{' '}
+            <a class="text-link" href="/help/#updates">
+                Updates
+            </a>.
         </FaqItem>
 
         <FaqItem question="What happens when Debian 14 comes out?">

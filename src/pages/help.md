@@ -1,7 +1,7 @@
 ---
 layout: '#layouts/Markdown.astro'
 title: Help
-description: First steps with Scirocco, how to add software, how updates work and where to ask.
+description: First steps with Scirocco, software, updates, how to remove it and where to ask.
 ---
 
 ## First steps
@@ -39,11 +39,21 @@ Some apps are not in Debian but on [Flathub](https://flathub.org), which is a se
 
 Debian's security and stable updates, new kernels included, install on their own in the background, together with Scirocco's packages. Restart the computer to use a new kernel.
 
-Dux Shell tells you when other updates are ready and installs them after asking for your password. To install everything from a terminal:
+Dux Shell and Niri are updated often, directly by Dux Labs. Dux Shell tells you when new versions are ready and installs them after asking for your password. To install everything from a terminal:
 
 ```sh
 sudo apt update && sudo apt full-upgrade
 ```
+
+## Removing Scirocco
+
+Remove its packages and restart:
+
+```sh
+sudo apt remove 'scirocco-*'
+```
+
+Debian, Niri, Dux Shell and your apps stay and keep getting updates. The desktop goes back to the Dux Shell look.
 
 ## Learning more
 

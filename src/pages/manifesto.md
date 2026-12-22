@@ -38,7 +38,7 @@ Scirocco itself is optional: removing its packages leaves a working system with 
 
 Scirocco builds on the work of many people and communities. Recognising their contributions and respecting their work is an integral part of the project.
 
-We are committed to respecting software licences, acknowledging authors and contributors, and maintaining transparency about the origin of the components we use and the modifications introduced by Scirocco, summarised in [What Scirocco changes](/what-scirocco-changes/).
+We are committed to respecting software licences, acknowledging authors and contributors, and maintaining transparency about the origin of the components we use and the modifications introduced by Scirocco. Both are on the [About](/about/) page.
 
 Files developed specifically for Scirocco are distributed under the terms of the [MIT License](https://github.com/scirocco-os/scirocco/blob/main/LICENSE). Third-party components retain their respective licences.
 

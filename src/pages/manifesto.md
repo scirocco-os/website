@@ -6,7 +6,7 @@ description: Why Scirocco exists, what it is for and the ideas behind it.
 
 ## What is Scirocco
 
-Scirocco is an unofficial spin of [Debian Stable](https://www.debian.org/), created to bring [Niri](https://github.com/niri-wm/niri) and [Dux Shell](https://github.com/duxlabs-dev/dux-shell) together in a single, ready-to-use system.
+Scirocco is a derivative of [Debian Stable](https://www.debian.org/), created to bring [Niri](https://github.com/niri-wm/niri) and [Dux Shell](https://github.com/duxlabs-dev/dux-shell) together in a single, ready-to-use system.
 
 It is an independent project, born out of a passion for Linux and a desire to contribute to the adoption of open source technologies and projects. Its goal is to make them more accessible, allowing people to try and use them without having to take on the work of integrating and configuring everything themselves.
 

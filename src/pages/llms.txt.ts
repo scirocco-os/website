@@ -23,7 +23,7 @@ function downloadSection() {
 export const GET: APIRoute = () => {
     const blocks = [
         '# Scirocco',
-        '> Scirocco is Debian 13 stable with the Niri compositor and Dux Shell, ready from the first boot.',
+        '> Scirocco brings the Niri compositor and Dux Shell to Debian 13 stable, ready from the first boot.',
         `Scirocco is unofficial: not affiliated with the Debian Project. The source is at ${repositoryUrl}.`,
         '## Download',
         ...downloadSection(),

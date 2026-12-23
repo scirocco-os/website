@@ -4,7 +4,7 @@ title: About
 description: What Scirocco is made of, what it adds and who to thank.
 ---
 
-Scirocco is Debian 13 stable with Niri and Dux Shell, ready from the first boot. Why it exists is in the [manifesto](/manifesto/).
+Scirocco brings Niri and Dux Shell to Debian 13 stable, ready from the first boot. Why it exists is in the [manifesto](/manifesto/).
 
 ## What it adds
 

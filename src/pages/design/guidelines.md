@@ -50,7 +50,7 @@ values.
 | overlay | `#26233a` | `#f2e9e1` | Hover, placeholders                                          |
 | line    | `#403d52` | `#dfdad9` | Dividers, outlines, selection                                |
 | text    | `#e0def4` | `#575279` | Body and headings                                            |
-| muted   | `#908caa` | `#797593` | Secondary text                                               |
+| muted   | `#908caa` | `#6e6a86` | Secondary text                                               |
 | gold    | `#f6c177` | `#ea9d34` | Main action, Debian, the sail, the line under "Solid Ground" |
 | rose    | `#ebbcba` | `#d7827e` | Niri, the mast and the yard                                  |
 | love    | `#eb6f92` | `#b4637a` | Dux Shell, the hull, errors                                  |

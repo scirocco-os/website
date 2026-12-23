@@ -28,7 +28,7 @@
     --color-overlay: light-dark(#f2e9e1, #26233a);
     --color-line: light-dark(#dfdad9, #403d52);
     --color-text: light-dark(#575279, #e0def4);
-    --color-muted: light-dark(#797593, #908caa);
+    --color-muted: light-dark(#6e6a86, #908caa);
     --color-gold: light-dark(#ea9d34, #f6c177);
     --color-rose: light-dark(#d7827e, #ebbcba);
     --color-love: light-dark(#b4637a, #eb6f92);
@@ -71,7 +71,7 @@
     }
 
     :focus-visible {
-        @apply rounded-sm outline-2 outline-offset-3 outline-gold;
+        @apply rounded-sm outline-2 outline-offset-3 outline-text;
     }
 }
 
@@ -116,6 +116,11 @@
 
 .prose blockquote {
     @apply text-muted;
+}
+
+/* The gold and rose of the light palette are too pale for code. */
+.prose .astro-code span {
+    --shiki-light: var(--color-text) !important;
 }
 
 .prose-body > :first-child,

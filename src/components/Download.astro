@@ -1,6 +1,7 @@
 ---
 import ChevronDown from '@lucide/astro/icons/chevron-down'
 import Button from '#components/ui/Button.astro'
+import PillOption from '#components/ui/PillOption.astro'
 import SectionTitle from '#components/ui/SectionTitle.astro'
 import { release } from '#release'
 
@@ -40,16 +41,13 @@ const defaultArchitecture = release.images[0]?.architecture
                 <legend class="sr-only">Architecture</legend>
                 {release.images.map((image) => {
                     return (
-                        <label class="inline-flex min-h-10 cursor-pointer items-center rounded-full px-4 text-sm font-medium text-muted transition hover:text-text has-checked:bg-overlay has-checked:text-text has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-gold">
-                            <input
-                                class="sr-only"
-                                type="radio"
-                                name="architecture"
-                                value={image.architecture}
-                                checked={image.architecture === defaultArchitecture}
-                            />
+                        <PillOption
+                            name="architecture"
+                            value={image.architecture}
+                            checked={image.architecture === defaultArchitecture}
+                        >
                             {image.label}
-                        </label>
+                        </PillOption>
                     )
                 })}
             </fieldset>

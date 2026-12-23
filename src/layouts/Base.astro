@@ -1,5 +1,7 @@
 ---
 import { Font } from 'astro:assets'
+import Footer from '#components/Footer.astro'
+import Header from '#components/Header.astro'
 import StageNotice from '#components/StageNotice.astro'
 import '#assets/styles/global.css'
 
@@ -79,9 +81,10 @@ const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern des
     </head>
     <body>
         <StageNotice />
-        <slot name="header" />
+        <Header />
         <div class="mx-auto w-full max-w-[1120px] px-6">
             <slot />
+            <Footer />
         </div>
     </body>
 </html>

@@ -3,8 +3,6 @@ import type { BlogLayoutProps } from '@jaamd/jaab/layout'
 import BlogMeta from '@jaamd/jaab/components/BlogMeta.astro'
 import ArrowLeft from '@lucide/astro/icons/arrow-left'
 import Rss from '@lucide/astro/icons/rss'
-import Footer from '#components/Footer.astro'
-import Header from '#components/Header.astro'
 import Button from '#components/ui/Button.astro'
 import Base from '#layouts/Base.astro'
 
@@ -25,8 +23,6 @@ function formatDay(day: string) {
         <title>{props.meta.head.title}</title>
         <BlogMeta {...props.meta} />
     </Fragment>
-
-    <Header slot="header" />
 
     <main class="pt-[clamp(2rem,6vw,4rem)] pb-16">
         {props.kind === 'index' ? (
@@ -124,6 +120,4 @@ function formatDay(day: string) {
             </article>
         )}
     </main>
-
-    <Footer />
 </Base>

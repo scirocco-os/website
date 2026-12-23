@@ -6,8 +6,6 @@ import terminalDawn from '#assets/screenshots/scirocco-terminal-dawn.png'
 import DesktopCard from '#components/design/DesktopCard.astro'
 import LogoCard from '#components/design/LogoCard.astro'
 import WallpaperCard from '#components/design/WallpaperCard.astro'
-import Footer from '#components/Footer.astro'
-import Header from '#components/Header.astro'
 import Button from '#components/ui/Button.astro'
 import SectionTitle from '#components/ui/SectionTitle.astro'
 import Base from '#layouts/Base.astro'
@@ -15,8 +13,6 @@ import { discussionsUrl } from '#links'
 ---
 
 <Base title="Design · Scirocco" description="The Scirocco logo and wallpapers, to download and use.">
-    <Header slot="header" />
-
     <main class="pt-[clamp(2rem,6vw,4rem)]">
         <div class="flex flex-col items-start gap-5 pb-4">
             <h1 class="page-title">Design</h1>
@@ -133,6 +129,4 @@ import { discussionsUrl } from '#links'
             </p>
         </section>
     </main>
-
-    <Footer />
 </Base>

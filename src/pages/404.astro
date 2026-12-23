@@ -1,13 +1,9 @@
 ---
-import Footer from '#components/Footer.astro'
-import Header from '#components/Header.astro'
 import Button from '#components/ui/Button.astro'
 import Base from '#layouts/Base.astro'
 ---
 
 <Base title="Page not found · Scirocco" description="This page is not on the Scirocco website." noindex>
-    <Header slot="header" />
-
     <main
         class="flex flex-col items-center gap-6 pt-[clamp(3rem,8vw,6rem)] pb-[clamp(3rem,8vw,6rem)] text-center"
         aria-labelledby="not-found-title"
@@ -24,6 +20,4 @@ import Base from '#layouts/Base.astro'
             <Button href="/news/" variant="outline">Read the news</Button>
         </div>
     </main>
-
-    <Footer />
 </Base>

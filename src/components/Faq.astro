@@ -1,115 +1,58 @@
 ---
 import FaqItem from '#components/ui/FaqItem.astro'
+import PillOption from '#components/ui/PillOption.astro'
 import SectionTitle from '#components/ui/SectionTitle.astro'
+import { release, repositoryUrl } from '#release'
+
+const topics = [
+    { value: 'about', label: 'About it' },
+    { value: 'installing', label: 'Installing' },
+    { value: 'using', label: 'Using it' },
+]
 ---
 
-<section class="flex flex-col gap-5 pt-12 pb-16" aria-labelledby="faq-title">
-    <SectionTitle id="faq-title">FAQ</SectionTitle>
+<section class="faq flex flex-col gap-7 pt-12 pb-16" aria-labelledby="faq-title">
+    <SectionTitle id="faq-title">Questions and answers</SectionTitle>
 
-    <div>
-        <FaqItem question="Is Scirocco free?">
-            Yes. Scirocco costs nothing, and its own files are released under the MIT License. Everything else on the
-            ISO comes from{' '}
-            <a class="text-link" href="https://www.debian.org">
-                Debian
-            </a>{' '}
-            and
-            <a class="text-link" href="https://duxlabs.dev">
-                Dux Labs
-            </a>{' '}
-            and keeps its own license, including the non-free firmware that makes common Wi-Fi, graphics and sound
-            hardware work.
-        </FaqItem>
+    <fieldset class="flex w-fit rounded-full p-0.5 ring-1 ring-line">
+        <legend class="sr-only">Topic</legend>
+        {topics.map((topic) => {
+            return (
+                <PillOption name="faq-topic" value={topic.value} checked={topic.value === topics[0]?.value}>
+                    {topic.label}
+                </PillOption>
+            )
+        })}
+    </fieldset>
+
+    <div class="faq-topic grid gap-x-12 gap-y-8 md:grid-cols-2" data-topic="about">
+        {release.stage && (
+            <FaqItem question="Is it ready for everyday use?">
+                Not yet: it is in {release.stage.toLowerCase()}, for testing. What you install today keeps updating up
+                to the final release, but a change along the way may still need a reinstall.
+            </FaqItem>
+        )}
 
         <FaqItem question="How is it different from Debian?">
-            It is{' '}
-            <a class="text-link" href="https://www.debian.org">
-                Debian
-            </a>{' '}
-            13 stable with
-            <a class="text-link" href="https://github.com/niri-wm/niri">
-                Niri
-            </a>{' '}
-            and
-            <a class="text-link" href="https://github.com/duxlabs-dev/dux-shell">
-                Dux Shell
-            </a>{' '}
-            already installed and set up. Scirocco adds its theme and a few settings, described in{' '}
-            <a class="text-link" href="/about/">
-                About
-            </a>.
-        </FaqItem>
-
-        <FaqItem question="Why not install Dux Shell on Debian myself?">
-            You can: if you already have Debian, the{' '}
+            It is Debian 13 stable with Niri and Dux Shell already set up, along with firmware, printing, Bluetooth and
+            automatic updates. If you already have Debian, the{' '}
             <a class="text-link" href="https://duxlabs.dev/docs">
                 Dux Labs installer
             </a>{' '}
-            adds Niri and Dux Shell with one command. Scirocco is for starting from scratch: you try the desktop from
-            the USB stick, install it without a network connection, and find firmware, printing, Bluetooth, the login
-            screen and automatic updates already in place.
-        </FaqItem>
-
-        <FaqItem question="Can I remove Scirocco and keep the system?">
-            Yes, with one command: Debian, Niri, Dux Shell and your apps stay. See{' '}
+            adds the same desktop. What Scirocco puts on top is{' '}
+            <a class="text-link" href="/about/">
+                little
+            </a>, and you can{' '}
             <a class="text-link" href="/help/#removing-scirocco">
-                Removing Scirocco
-            </a>.
-        </FaqItem>
-
-        <FaqItem question="Which apps come with it?">
-            Firefox ESR for the web, Files for your documents, Alacritty as the terminal, Papers for PDFs, Loupe for
-            images, Celluloid for videos, and Dux Edit and Dux Calendar from Dux Labs. To add others, see{' '}
-            <a class="text-link" href="/help/#adding-software">
-                Adding software
-            </a>.
-        </FaqItem>
-
-        <FaqItem question="How do I start it?">
-            Download the ISO and write it to a USB stick with a tool like{' '}
-            <a class="text-link" href="https://etcher.balena.io">
-                balenaEtcher
-            </a>, which runs on Windows, macOS and Linux. Then restart the computer and pick the USB stick from its boot
-            menu, usually opened with F12, F2 or Esc right after power-on: the key depends on the computer.
-        </FaqItem>
-
-        <FaqItem question="Can I try it before installing?">
-            Yes. The ISO starts a live session straight into the desktop, without touching your disk; if it asks for a
-            password, use <code>live</code>. To install, open Install Scirocco from the live session: the installer is{' '}
-            <a class="text-link" href="https://calamares.io">
-                Calamares
-            </a>.
-        </FaqItem>
-
-        <FaqItem question="Can I run it in a virtual machine?">
-            Yes, as long as the virtual machine offers 3D acceleration, which Niri needs to start. QEMU with
-            virt-manager works with 3D acceleration turned on; VirtualBox may show a black screen. Choose UEFI as the
-            firmware: with a legacy BIOS the boot menu can freeze.
-        </FaqItem>
-
-        <FaqItem question="How do I get updates?">
-            Debian's updates install on their own in the background. Dux Shell lets you know when others are ready and
-            installs them after asking for your password. See{' '}
-            <a class="text-link" href="/help/#updates">
-                Updates
-            </a>.
-        </FaqItem>
-
-        <FaqItem question="What happens when Debian 14 comes out?">
-            Scirocco 13 stays on Debian 13 and keeps getting its updates. There is no date yet for a version based on
-            Debian 14.
-        </FaqItem>
-
-        <FaqItem question="Does it work with NVIDIA graphics cards?">
-            Scirocco adds nothing specific for NVIDIA: it works as Debian and Niri do. Install the driver as described
-            in{' '}
-            <a class="text-link" href="https://wiki.debian.org/NvidiaGraphicsDrivers">
-                Debian's guide
-            </a>, then check
-            <a class="text-link" href="https://github.com/niri-wm/niri/wiki/Nvidia">
-                Niri's notes on NVIDIA
+                remove it
             </a>{' '}
-            for known quirks.
+            and keep the system.
+        </FaqItem>
+
+        <FaqItem question="Is it free, and who makes it?">
+            It is free of charge and open source, made by an independent project that is not affiliated with Debian,
+            Niri or Dux Labs. Scirocco's own files are under the MIT License and every other program keeps its own. The
+            only non-free part is the firmware from Debian, needed by common Wi‑Fi, graphics and sound hardware.
         </FaqItem>
 
         <FaqItem question="What does the name mean?">
@@ -117,7 +60,99 @@ import SectionTitle from '#components/ui/SectionTitle.astro'
             <a class="text-link" href="https://en.wikipedia.org/wiki/Sirocco">
                 scirocco
             </a>{' '}
-            is the warm wind that blows from the south-east across the Mediterranean, from the Sahara to southern Italy.
+            is the warm wind that blows across the Mediterranean, from the Sahara to southern Italy. Torre Pali, the
+            name of Scirocco 13, is the watchtower in its wallpaper: it stands in the sea on the coast of Salento.
         </FaqItem>
     </div>
+
+    <div class="faq-topic grid gap-x-12 gap-y-8 md:grid-cols-2" data-topic="installing">
+        <FaqItem question="How do I try it or install it?">
+            Write the ISO to a USB stick with a tool like{' '}
+            <a class="text-link" href="https://etcher.balena.io">
+                balenaEtcher
+            </a>, restart the computer and pick the stick from the boot menu, usually opened with F12, F2 or Esc. The
+            desktop starts without touching your disk; if it asks for a password, use <code>live</code>. When you want
+            to install it, open Install Scirocco.
+        </FaqItem>
+
+        <FaqItem question="Can I keep Windows on the same computer?">
+            Yes. In the installer choose Install alongside, which shrinks the Windows partition to make room, and pick
+            the system each time the computer starts. Before that, back up your files, turn off BitLocker and shut
+            Windows down completely.
+        </FaqItem>
+
+        <FaqItem question="Does it work with my hardware, NVIDIA included?">
+            What works with Debian 13 works here too, and the live session is the quickest way to find out. For NVIDIA
+            cards, install the driver with{' '}
+            <a class="text-link" href="https://wiki.debian.org/NvidiaGraphicsDrivers">
+                Debian's guide
+            </a>{' '}
+            and read{' '}
+            <a class="text-link" href="https://github.com/niri-wm/niri/wiki/Nvidia">
+                Niri's notes
+            </a>{' '}
+            on known quirks.
+        </FaqItem>
+
+        <FaqItem question="Can I run it in a virtual machine?">
+            Yes, with 3D acceleration turned on, which Niri needs to start. QEMU with virt-manager works; VirtualBox may
+            show a black screen.
+        </FaqItem>
+    </div>
+
+    <div class="faq-topic grid gap-x-12 gap-y-8 md:grid-cols-2" data-topic="using">
+        <FaqItem question="Do I need experience with Linux?">
+            It helps, but it is not required. The bar, the launcher and the settings work with the mouse, while windows
+            are quicker to move with the keyboard. A few things, such as adding apps, start from a command to copy:{' '}
+            <a class="text-link" href="/help/">
+                Help
+            </a>{' '}
+            has the shortcuts and the commands.
+        </FaqItem>
+
+        <FaqItem question="Which apps come with it, and how do I add others?">
+            Firefox ESR, Files, the Alacritty terminal, Papers for PDFs, Loupe for images, Celluloid for videos, Dux
+            Edit and Dux Calendar. Others come from Debian or Flathub, with a command or from an app store: see{' '}
+            <a class="text-link" href="/help/#adding-software">
+                Adding software
+            </a>.
+        </FaqItem>
+
+        <FaqItem question="Is it available in my language?">
+            The live session starts in English. The installed system uses the language you choose in the installer, as
+            far as each program is translated. You can{' '}
+            <a class="text-link" href={`${repositoryUrl}/blob/main/CONTRIBUTING.md`}>
+                help translate
+            </a>{' '}
+            the welcome window.
+        </FaqItem>
+
+        <FaqItem question="How do updates work, and what about Debian 14?">
+            Debian's updates install on their own, while Dux Shell tells you when its own are ready. Scirocco 13 stays
+            on Debian 13 and keeps getting its updates; there is no date yet for a version based on Debian 14. More in{' '}
+            <a class="text-link" href="/help/#updates">
+                Updates
+            </a>.
+        </FaqItem>
+    </div>
+
+    <p class="leading-[1.6] text-muted">
+        Something else? Ask in the{' '}
+        <a class="text-link" href={`${repositoryUrl}/discussions`}>
+            discussions
+        </a>{' '}
+        or on{' '}
+        <a class="text-link" href="https://discord.sciroccoos.org">
+            Discord
+        </a>
+        .
+    </p>
 </section>
+
+<style>
+    .faq:has(input[value='about']:checked) .faq-topic:not([data-topic='about']),
+    .faq:has(input[value='installing']:checked) .faq-topic:not([data-topic='installing']),
+    .faq:has(input[value='using']:checked) .faq-topic:not([data-topic='using']) {
+        display: none;
+    }
+</style>

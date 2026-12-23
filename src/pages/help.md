@@ -19,12 +19,24 @@ Niri places windows side by side on a strip that scrolls: a new window opens nex
 
 Scirocco Help, in the launcher, opens the full list of shortcuts and the Dux Shell welcome, where you choose theme, wallpaper, bar and dock.
 
+Settings, in the launcher or with `Super+,`, covers Wi-Fi, Bluetooth, displays, keyboard, printers and users. The time zone changes with a command, for example:
+
+```sh
+timedatectl set-timezone Europe/Rome
+```
+
 ## Adding software
 
 Scirocco starts with the essentials and leaves the rest to you. The whole Debian archive is one command away, for example:
 
 ```sh
 sudo apt install libreoffice
+```
+
+The same command installs a `.deb` file you downloaded, given its path:
+
+```sh
+sudo apt install ./Downloads/example.deb
 ```
 
 If you prefer an app store, install GNOME Software once and use it from the launcher:
@@ -50,6 +62,17 @@ Dux Shell and Niri are updated often, directly by Dux Labs. Dux Shell tells you 
 ```sh
 sudo apt update && sudo apt full-upgrade
 ```
+
+## Newer hardware
+
+The kernel of Debian 13 dates from the end of 2024. If part of a more recent computer does not work, try the newer kernel and firmware in Debian's backports:
+
+```sh
+sudo apt update
+sudo apt install -t trixie-backports linux-image-amd64 firmware-linux
+```
+
+Restart to use them. The previous kernel stays in the boot menu, under Advanced options, in case something gets worse.
 
 ## Going back in time
 

@@ -25,7 +25,7 @@ The non-free firmware packaged by Debian is included, for Wi-Fi, graphics, sound
 - [Debian](https://www.debian.org), the base of everything.
 - [Niri](https://niri-wm.github.io/niri/), by [Ivan Molodetskikh (YaLTeR)](https://github.com/YaLTeR) and contributors.
 - [Dux Labs](https://duxlabs.dev), for Dux Shell, its apps and the Debian packages of Niri.
-- [GNOME](https://www.gnome.org), for Files, Papers and Loupe.
+- [GNOME](https://www.gnome.org), for Files and the other GNOME apps.
 - [Calamares](https://calamares.io), the installer.
 - [Rosé Pine](https://rosepinetheme.com), the palette.
 - [openSUSE Build Service](https://build.opensuse.org), which builds and hosts the Scirocco packages.

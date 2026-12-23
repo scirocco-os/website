@@ -102,4 +102,4 @@ Debian, Niri, Dux Shell and your apps stay and keep getting updates. The desktop
 
 ## Asking and reporting
 
-Ask questions and share ideas in the [discussions](https://github.com/scirocco-os/scirocco/discussions) or on [Discord](https://discord.sciroccoos.org). If something does not work, [report it](https://github.com/scirocco-os/scirocco/issues) with the steps to reproduce it and the Scirocco version, shown by `cat /etc/os-release`.
+Ask questions and share ideas in the [discussions](https://github.com/scirocco-os/scirocco/discussions) or on [Discord](https://discord.sciroccoos.org). If something does not work, [report it](https://github.com/scirocco-os/scirocco/issues) with the steps to reproduce it and the Scirocco version, shown in Scirocco Help.

@@ -29,14 +29,14 @@ interface Release {
 }
 
 // As in the names of the tag and of the files.
-const fileVersion = '13.0-alpha8'
+const fileVersion = '13.0-alpha9'
 
 const releaseUrl = `${repositoryUrl}/releases/download/v${fileVersion}`
 
 export const release: Release = {
     series: '13',
     codename: 'Torre Pali',
-    version: '13.0 Alpha 8',
+    version: '13.0 Alpha 9',
     stage: {
         name: 'an alpha release',
         advice: 'for testing, not yet for everyday use',
@@ -47,16 +47,16 @@ export const release: Release = {
             label: 'x86-64',
             platform: '64-bit PC',
             url: `${releaseUrl}/scirocco-${fileVersion}-amd64.iso`,
-            size: '1.8 GB',
-            sha256: '7132f727cda825238a1f92918e8ad0565e20aa44a6aac86d838329e61990bb03',
+            size: '1.6 GB',
+            sha256: 'a50778d2ef00125ea41b04342900c96141507f737137fd61e620cec4d43a007e',
         },
         {
             architecture: 'arm64',
             label: 'ARM64',
             platform: 'ARM64 with UEFI',
             url: `${releaseUrl}/scirocco-${fileVersion}-arm64.iso`,
-            size: '1.7 GB',
-            sha256: 'bcbb069736dc3ec2fa5bd4aa7834177d058b260db453c4fbb9303ecb5f85b5df',
+            size: '1.5 GB',
+            sha256: 'f57b1c84afd14807d78b3c524f2c65450b7ad1b978aaa3c8f10bda61cb65b6a5',
         },
     ],
     checksumsUrl: `${releaseUrl}/SHA256SUMS`,

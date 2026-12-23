@@ -11,6 +11,7 @@ import Header from '#components/Header.astro'
 import Button from '#components/ui/Button.astro'
 import SectionTitle from '#components/ui/SectionTitle.astro'
 import Base from '#layouts/Base.astro'
+import { discussionsUrl } from '#links'
 ---
 
 <Base title="Design · Scirocco" description="The Scirocco logo and wallpapers, to download and use.">
@@ -114,7 +115,7 @@ import Base from '#layouts/Base.astro'
             <p class="max-w-[46em] leading-[1.6] text-muted">
                 The logo and the wallpapers were generated with AI (Claude, by Anthropic). Like the rest of Scirocco,
                 the design is open to contributions: ideas and feedback go to{' '}
-                <a class="text-link" href="https://github.com/scirocco-os/scirocco/discussions">
+                <a class="text-link" href={discussionsUrl}>
                     Discussions
                 </a>
                 , changes to the files to a pull request on the{' '}

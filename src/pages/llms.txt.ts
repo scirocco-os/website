@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro'
+import { repositoryUrl } from '#links'
 import { release } from '#release'
 
 // Replaces JAAB's root llms.txt, which lists only the news.
@@ -25,7 +26,7 @@ export const GET: APIRoute = () => {
     const blocks = [
         '# Scirocco',
         '> Scirocco is Debian 13 stable with the Niri compositor and Dux Shell, ready from the first boot.',
-        'Scirocco is unofficial: not affiliated with the Debian Project. The source is at https://github.com/scirocco-os/scirocco.',
+        `Scirocco is unofficial: not affiliated with the Debian Project. The source is at ${repositoryUrl}.`,
         '## Download',
         ...downloadSection(),
         '## Pages',

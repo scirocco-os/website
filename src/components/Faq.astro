@@ -2,7 +2,8 @@
 import FaqItem from '#components/ui/FaqItem.astro'
 import PillOption from '#components/ui/PillOption.astro'
 import SectionTitle from '#components/ui/SectionTitle.astro'
-import { release, repositoryUrl } from '#release'
+import { discordUrl, discussionsUrl, repositoryUrl } from '#links'
+import { release } from '#release'
 
 const topics = [
     { value: 'about', label: 'About it' },
@@ -138,11 +139,11 @@ const topics = [
 
     <p class="leading-[1.6] text-muted">
         Something else? Ask in the{' '}
-        <a class="text-link" href={`${repositoryUrl}/discussions`}>
+        <a class="text-link" href={discussionsUrl}>
             discussions
         </a>{' '}
         or on{' '}
-        <a class="text-link" href="https://discord.sciroccoos.org">
+        <a class="text-link" href={discordUrl}>
             Discord
         </a>
         .

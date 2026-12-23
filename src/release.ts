@@ -1,3 +1,5 @@
+import { repositoryUrl } from '#links'
+
 type Architecture = 'amd64' | 'arm64'
 
 interface ReleaseImage {
@@ -22,9 +24,10 @@ interface Release {
     allReleasesUrl: string
 }
 
-export const repositoryUrl = 'https://github.com/scirocco-os/scirocco'
+// As in the names of the tag and of the files.
+const fileVersion = '13.0-alpha8'
 
-const releaseUrl = `${repositoryUrl}/releases/download/v13.0-alpha8`
+const releaseUrl = `${repositoryUrl}/releases/download/v${fileVersion}`
 
 export const release: Release = {
     series: '13',
@@ -36,7 +39,7 @@ export const release: Release = {
             architecture: 'amd64',
             label: 'x86-64',
             platform: '64-bit PC',
-            url: `${releaseUrl}/scirocco-13.0-alpha8-amd64.iso`,
+            url: `${releaseUrl}/scirocco-${fileVersion}-amd64.iso`,
             size: '1.8 GB',
             sha256: '7132f727cda825238a1f92918e8ad0565e20aa44a6aac86d838329e61990bb03',
         },
@@ -44,14 +47,12 @@ export const release: Release = {
             architecture: 'arm64',
             label: 'ARM64',
             platform: 'ARM64 with UEFI',
-            url: `${releaseUrl}/scirocco-13.0-alpha8-arm64.iso`,
+            url: `${releaseUrl}/scirocco-${fileVersion}-arm64.iso`,
             size: '1.7 GB',
             sha256: 'bcbb069736dc3ec2fa5bd4aa7834177d058b260db453c4fbb9303ecb5f85b5df',
         },
     ],
     checksumsUrl: `${releaseUrl}/SHA256SUMS`,
-    notesUrl: `${repositoryUrl}/releases/tag/v13.0-alpha8`,
+    notesUrl: `${repositoryUrl}/releases/tag/v${fileVersion}`,
     allReleasesUrl: `${repositoryUrl}/releases`,
 }
-
-export const downloadHref = '/#download'

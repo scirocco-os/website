@@ -2,7 +2,7 @@
 import BrandIcon from '#components/BrandIcon.astro'
 import Logo from '#components/Logo.astro'
 import Button from '#components/ui/Button.astro'
-import { downloadHref, repositoryUrl } from '#release'
+import { discordUrl, discussionsUrl, downloadHref, repositoryUrl } from '#links'
 
 interface FooterLink {
     label: string
@@ -27,7 +27,7 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
             { label: 'Help', href: '/help/' },
             { label: 'GitHub', href: repositoryUrl },
             { label: 'Report a bug', href: `${repositoryUrl}/issues` },
-            { label: 'Discussions', href: `${repositoryUrl}/discussions` },
+            { label: 'Discussions', href: discussionsUrl },
         ],
     },
     {
@@ -49,7 +49,7 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
                 <span class="text-2xl font-medium tracking-[-0.02em]">scirocco</span>
             </a>
             <p class="leading-[1.6]">A modern desktop on solid ground.</p>
-            <Button href="https://discord.sciroccoos.org" variant="outline">
+            <Button href={discordUrl} variant="outline">
                 <BrandIcon name="discord" size={20} />
                 Join us on Discord
             </Button>

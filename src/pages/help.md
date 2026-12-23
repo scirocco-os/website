@@ -35,6 +35,12 @@ sudo apt install gnome-software
 
 Some apps are not in Debian but on [Flathub](https://flathub.org), which is a separate source, not reviewed by Debian or Scirocco. Follow [Flathub's guide for Debian](https://flathub.org/setup/Debian) to add it.
 
+If Firefox is in English, add your language by its code, such as `it` for Italian or `pt-br` for Brazilian Portuguese:
+
+```sh
+sudo apt install firefox-esr-l10n-it
+```
+
 ## Updates
 
 Debian's security and stable updates, new kernels included, install on their own in the background, together with Scirocco's packages. Restart the computer to use a new kernel.
@@ -44,6 +50,16 @@ Dux Shell and Niri are updated often, directly by Dux Labs. Dux Shell tells you 
 ```sh
 sudo apt update && sudo apt full-upgrade
 ```
+
+## Going back in time
+
+Timeshift takes snapshots of the system and brings it back to one of them, for example after an update that went wrong. Your personal files are not touched.
+
+```sh
+sudo apt install timeshift
+```
+
+Open it from the launcher, choose BTRFS and create a snapshot before a big change. It works with the disk layout Scirocco sets up when it erases the disk.
 
 ## Removing Scirocco
 

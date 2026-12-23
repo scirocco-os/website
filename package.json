@@ -24,16 +24,16 @@
     "dependencies": {
         "@astrojs/sitemap": "^3.7.8",
         "@jaamd/jaab": "^1.4.1",
-        "@lucide/astro": "^1.94.0",
+        "@lucide/astro": "^1.95.0",
         "@tailwindcss/vite": "^4.3.5",
-        "astro": "^7.5.2",
+        "astro": "^7.5.3",
         "sharp": "0.35.6",
         "tailwindcss": "^4.3.5"
     },
     "devDependencies": {
         "@astrojs/check": "^0.9.12",
-        "oxfmt": "^0.83.0",
-        "oxlint": "^1.98.0",
+        "oxfmt": "^0.84.0",
+        "oxlint": "^1.99.0",
         "typescript": "^6.0.3"
     },
     "engines": {

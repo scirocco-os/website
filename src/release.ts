@@ -16,7 +16,11 @@ interface Release {
     // Website only, never in the OS.
     codename: string
     version: string
-    stage?: 'Alpha' | 'Beta'
+    // Left out from the final release on.
+    stage?: {
+        name: string
+        advice: string
+    }
     // The first image is the default choice.
     images: ReleaseImage[]
     checksumsUrl: string
@@ -33,7 +37,10 @@ export const release: Release = {
     series: '13',
     codename: 'Torre Pali',
     version: '13.0 Alpha 8',
-    stage: 'Alpha',
+    stage: {
+        name: 'an alpha release',
+        advice: 'for testing, not yet for everyday use',
+    },
     images: [
         {
             architecture: 'amd64',

@@ -14,9 +14,7 @@ function downloadSection() {
     })
 
     if (release.stage !== undefined) {
-        lines.unshift(
-            `Scirocco ${release.series} is in ${release.stage.toLowerCase()}: for testing, not yet for everyday use.`,
-        )
+        lines.unshift(`Scirocco ${release.series} is ${release.stage.name}: ${release.stage.advice}.`)
     }
 
     return lines

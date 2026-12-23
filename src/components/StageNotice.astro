@@ -9,10 +9,10 @@ const seriesName = `Scirocco ${release.series} “${release.codename}”`
     <div class="border-b border-line bg-surface text-sm leading-[1.6] text-muted">
         <p class="mx-auto w-full max-w-[1120px] px-6 py-2.5 text-center">
             <span class="font-medium text-text">
-                {seriesName} is in {release.stage.toLowerCase()}
+                {seriesName} is {release.stage.name}
             </span>
             <span class="max-sm:hidden">: </span>
-            <span class="block first-letter:uppercase sm:inline">for testing, not yet for everyday use.</span>
+            <span class="block first-letter:uppercase sm:inline">{release.stage.advice}.</span>
         </p>
     </div>
 )}

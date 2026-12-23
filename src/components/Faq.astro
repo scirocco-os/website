@@ -29,8 +29,8 @@ const topics = [
     <div class="faq-topic grid gap-x-12 gap-y-8 md:grid-cols-2" data-topic="about">
         {release.stage && (
             <FaqItem question="Is it ready for everyday use?">
-                Not yet: it is in {release.stage.toLowerCase()}, for testing. What you install today keeps updating up
-                to the final release, but a change along the way may still need a reinstall.
+                Not yet: this is {release.stage.name}, for testing. What you install today keeps updating up to the
+                final release, but a change along the way may still need a reinstall.
             </FaqItem>
         )}
 

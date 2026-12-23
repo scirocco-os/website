@@ -28,3 +28,6 @@ The design section of the site is in `src/pages/design/`: the page with the down
 (`guidelines.md`, the logo, colours, type and wallpapers) and the endpoint that serves the files as SVG and PNG. The
 files themselves are in `src/assets/design/`. Read the guidelines before changing how the site looks, and update them
 when a design decision changes.
+
+The wallpapers are drawn by `src/assets/design/wallpapers/generate.ts`. The system ships copies of them, in
+`packages/scirocco/branding/wallpapers/` of the scirocco repository: update both.

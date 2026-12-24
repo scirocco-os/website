@@ -190,16 +190,16 @@ importers:
         version: 3.7.8
       '@jaamd/jaab':
         specifier: ^1.4.1
-        version: 1.4.1(@tailwindcss/vite@4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(tailwindcss@4.3.5)
+        version: 1.4.1(@tailwindcss/vite@4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(tailwindcss@4.3.5)
       '@lucide/astro':
         specifier: ^1.95.0
-        version: 1.95.0(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.95.0(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       astro:
-        specifier: ^7.5.3
-        version: 7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+        specifier: 7.5.2
+        version: 7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       sharp:
         specifier: 0.35.6
         version: 0.35.6(@types/node@26.6.12)
@@ -1322,8 +1322,8 @@ packages:
     resolution: {integrity: sha512-COROpnaoap1E2F000S62r6A60uHZnmlvomhfyT2DlTcrY1OrBKn2UhH7qn5wTC9zMvD0AY7csdPSNwKP+7WiQw==}
     engines: {node: '>= 0.4'}
 
-  astro@7.5.3:
-    resolution: {integrity: sha512-R1V4+xE3ktJz8q1Tq8237oboYMC28Fh38t0pUx/A7NycT7e+GiAqh77aKHD2NzmG89UqgXYXbAz/cN0JSsraaA==}
+  astro@7.5.2:
+    resolution: {integrity: sha512-LqQvANKB4lwqc3mJc45R5flT/8P0djALYpJoZTnmb+8SNDgJHkvhB4NeMSjESDy3Pnk4T0LcshjbFYHcnst62g==}
     engines: {node: '>=22.23.4', npm: '>=9.6.5', pnpm: '>=7.1.0'}
     hasBin: true
     peerDependencies:
@@ -2877,10 +2877,10 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@jaamd/astro@1.4.1(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)':
+  '@jaamd/astro@1.4.1(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)':
     dependencies:
       '@jaamd/core': 1.4.1(satteri@0.11.7)
-      astro: 7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+      astro: 7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - satteri
       - supports-color
@@ -2897,12 +2897,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@jaamd/jaab@1.4.1(@tailwindcss/vite@4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(tailwindcss@4.3.5)':
+  '@jaamd/jaab@1.4.1(@tailwindcss/vite@4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(tailwindcss@4.3.5)':
     dependencies:
       '@astrojs/rss': 4.0.20
-      '@jaamd/astro': 1.4.1(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)
-      '@jaamd/site': 1.4.1(@tailwindcss/vite@4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(tailwindcss@4.3.5)
-      astro: 7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+      '@jaamd/astro': 1.4.1(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)
+      '@jaamd/site': 1.4.1(@tailwindcss/vite@4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(tailwindcss@4.3.5)
+      astro: 7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       github-slugger: 2.0.0
     optionalDependencies:
       '@tailwindcss/vite': 4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -2912,12 +2912,12 @@ snapshots:
       - satteri
       - supports-color
 
-  '@jaamd/site@1.4.1(@tailwindcss/vite@4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(tailwindcss@4.3.5)':
+  '@jaamd/site@1.4.1(@tailwindcss/vite@4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(tailwindcss@4.3.5)':
     dependencies:
       '@astrojs/sitemap': 3.7.8
-      '@jaamd/astro': 1.4.1(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)
+      '@jaamd/astro': 1.4.1(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)
       '@types/mdast': 4.0.4
-      astro: 7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+      astro: 7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       remark-directive: 4.0.0
       remark-gfm: 4.0.1
       remark-parse: 11.0.0
@@ -2952,9 +2952,9 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lucide/astro@1.95.0(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
+  '@lucide/astro@1.95.0(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      astro: 7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+      astro: 7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
   '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)':
     dependencies:
@@ -3390,7 +3390,7 @@ snapshots:
 
   aria-query@5.3.2: {}
 
-  astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1):
+  astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.1

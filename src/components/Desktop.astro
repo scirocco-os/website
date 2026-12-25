@@ -1,14 +1,20 @@
 ---
-import desktopDark from '#assets/screenshots/scirocco-desktop-dark.png'
-import desktopDawn from '#assets/screenshots/scirocco-desktop-dawn.png'
 import Screenshot from '#components/Screenshot.astro'
+import { DESKTOP_SCREENSHOT, tinyPreview } from '#screenshots'
+
+const { dark, dawn, sizes } = DESKTOP_SCREENSHOT
+
+const darkPreview = await tinyPreview('scirocco-desktop-dark.png')
+const dawnPreview = await tinyPreview('scirocco-desktop-dawn.png')
 ---
 
 <section class="pb-16" aria-label="Desktop">
     <Screenshot
-        dark={desktopDark}
-        dawn={desktopDawn}
+        dark={dark}
+        dawn={dawn}
+        darkPreview={darkPreview}
+        dawnPreview={dawnPreview}
         alt="The Scirocco desktop with the Dux Shell bar, the Torre Pali wallpaper and the dock"
-        sizes="(min-width: 1120px) 1072px, calc(100vw - 3rem)"
+        sizes={sizes}
     />
 </section>

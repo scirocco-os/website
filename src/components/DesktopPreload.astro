@@ -1,0 +1,29 @@
+---
+import { getImage } from 'astro:assets'
+import { DESKTOP_SCREENSHOT, SCREENSHOT_WIDTHS } from '#screenshots'
+
+const { dark, dawn, sizes } = DESKTOP_SCREENSHOT
+
+const darkImage = await getImage({ src: dark, format: 'avif', widths: SCREENSHOT_WIDTHS, sizes })
+const dawnImage = await getImage({ src: dawn, format: 'avif', widths: SCREENSHOT_WIDTHS, sizes })
+
+const preloads = [
+    { image: darkImage, media: '(prefers-color-scheme: dark)' },
+    { image: dawnImage, media: '(prefers-color-scheme: light)' },
+]
+---
+
+{preloads.map(({ image, media }) => {
+    return (
+        <link
+            rel="preload"
+            as="image"
+            type="image/avif"
+            href={image.src}
+            imagesrcset={image.srcSet.attribute}
+            imagesizes={sizes}
+            media={media}
+            fetchpriority="high"
+        />
+    )
+})}

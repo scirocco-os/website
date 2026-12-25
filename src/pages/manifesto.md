@@ -24,6 +24,8 @@ The two layers move at different speeds. Debian Stable changes little for years,
 
 Technical decisions follow a principle of simplicity: introduce only what is necessary to integrate and operate the system, avoiding unnecessary components and complexity.
 
+Niri and Dux Shell stay as their authors made them, without patches or third-party plugins. Scirocco adds its look, a help window and the few scripts the system needs to work.
+
 ## An essential and customisable system
 
 The initial configuration is intentionally minimal. The default software selection includes the essential tools needed to get started, without imposing an extensive collection of applications.

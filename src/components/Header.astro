@@ -1,4 +1,5 @@
 ---
+import BookOpen from '@lucide/astro/icons/book-open'
 import Newspaper from '@lucide/astro/icons/newspaper'
 import BrandIcon from '#components/BrandIcon.astro'
 import Logo from '#components/Logo.astro'
@@ -7,9 +8,10 @@ import Button from '#components/ui/Button.astro'
 import IconButton from '#components/ui/IconButton.astro'
 import { downloadHref, repositoryUrl } from '#links'
 
-const newsHref = '/news/'
-const inNews = Astro.url.pathname.startsWith(newsHref)
-const newsCurrent = inNews ? 'page' : undefined
+const links = [
+    { label: 'User guide', href: '/guide/', icon: BookOpen },
+    { label: 'News', href: '/news/', icon: Newspaper },
+]
 ---
 
 <header class="site-header sticky top-0 z-10 border-b border-line bg-base">
@@ -20,14 +22,20 @@ const newsCurrent = inNews ? 'page' : undefined
         </a>
 
         <nav class="flex items-center gap-1" aria-label="Main">
-            <a
-                class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-[15px] font-medium text-muted transition hover:text-text focus-visible:rounded-full aria-[current=page]:text-text max-sm:hover:bg-overlay sm:px-3"
-                href={newsHref}
-                aria-current={newsCurrent}
-            >
-                <Newspaper class="sm:hidden" size={20} aria-hidden="true" />
-                <span class="max-sm:sr-only">News</span>
-            </a>
+            {links.map(({ label, href, icon: Icon }) => {
+                const current = Astro.url.pathname.startsWith(href) ? 'page' : undefined
+
+                return (
+                    <a
+                        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-[15px] font-medium text-muted transition hover:text-text focus-visible:rounded-full aria-[current=page]:text-text max-sm:hover:bg-overlay sm:px-3"
+                        href={href}
+                        aria-current={current}
+                    >
+                        <Icon class="sm:hidden" size={20} aria-hidden="true" />
+                        <span class="max-sm:sr-only">{label}</span>
+                    </a>
+                )
+            })}
             <IconButton href={repositoryUrl} aria-label="GitHub">
                 <BrandIcon name="github" size={20} />
             </IconButton>

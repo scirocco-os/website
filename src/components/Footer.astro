@@ -1,5 +1,4 @@
 ---
-import BrandIcon from '#components/BrandIcon.astro'
 import Logo from '#components/Logo.astro'
 import Button from '#components/ui/Button.astro'
 import { discordUrl, discussionsUrl, downloadHref, repositoryUrl } from '#links'
@@ -13,29 +12,26 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
     {
         title: 'Scirocco',
         links: [
-            { label: 'Download', href: downloadHref },
-            { label: 'Releases', href: `${repositoryUrl}/releases` },
-            { label: 'News', href: '/news/' },
             { label: 'About', href: '/about/' },
             { label: 'Manifesto', href: '/manifesto/' },
             { label: 'Design', href: '/design/' },
+            { label: 'News', href: '/news/' },
+        ],
+    },
+    {
+        title: 'Support',
+        links: [
+            { label: 'User guide', href: '/guide/' },
+            { label: 'FAQ', href: '/faq/' },
+            { label: 'Report a bug', href: `${repositoryUrl}/issues` },
         ],
     },
     {
         title: 'Community',
         links: [
-            { label: 'Help', href: '/help/' },
-            { label: 'GitHub', href: repositoryUrl },
-            { label: 'Report a bug', href: `${repositoryUrl}/issues` },
+            { label: 'Discord', href: discordUrl },
             { label: 'Discussions', href: discussionsUrl },
-        ],
-    },
-    {
-        title: 'Built on',
-        links: [
-            { label: 'Debian', href: 'https://www.debian.org' },
-            { label: 'Niri', href: 'https://github.com/niri-wm/niri' },
-            { label: 'Dux Shell', href: 'https://github.com/duxlabs-dev/dux-shell' },
+            { label: 'GitHub', href: repositoryUrl },
         ],
     },
 ]
@@ -49,13 +45,10 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
                 <span class="text-2xl font-medium tracking-[-0.02em]">scirocco</span>
             </a>
             <p class="leading-[1.6]">A modern desktop on solid ground.</p>
-            <Button href={discordUrl} variant="outline">
-                <BrandIcon name="discord" size={20} />
-                Join us on Discord
-            </Button>
+            <Button href={downloadHref} variant="outline">Download</Button>
         </div>
 
-        <nav class="grid grid-cols-2 gap-x-16 gap-y-8 sm:grid-cols-3" aria-label="Site">
+        <nav class="grid grid-cols-2 gap-x-14 gap-y-8 sm:grid-cols-3" aria-label="Site">
             {linkGroups.map((group) => {
                 return (
                     <div class="flex flex-col gap-2">

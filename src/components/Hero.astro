@@ -25,9 +25,17 @@ import { downloadHref, repositoryUrl } from '#links'
 
 <style>
     .ground {
-        text-decoration: underline var(--color-gold);
-        text-decoration-thickness: 0.09em;
-        text-underline-offset: 0.16em;
-        text-decoration-skip-ink: none;
+        position: relative;
+    }
+
+    /* A text underline cannot have rounded ends. */
+    .ground::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        top: 1.04em;
+        height: 0.09em;
+        border-radius: 1em;
+        background-color: var(--color-gold);
     }
 </style>

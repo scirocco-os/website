@@ -14,11 +14,23 @@ Niri, Dux Shell and the other programs are the packages published by Debian and 
 - **The system:** Debian's updates install on their own, swap is compressed in memory and shutdown waits less for stuck services.
 - **Scirocco Help:** a welcome window with links to settings, guides and the community.
 
-They can be [removed](/help/#removing-scirocco) without reinstalling.
+They can be [removed](/guide/#removing-scirocco) without reinstalling.
+
+## Compared to Debian
+
+It is Debian 13 stable, with firmware, printing, Bluetooth and automatic updates already set up. If you already have Debian, the [Dux Labs installer](https://duxlabs.dev/docs) adds the same desktop.
+
+## Who makes it
+
+An independent project, free of charge and open source, not affiliated with Debian, Niri or Dux Labs. Scirocco's own files are under the MIT License and every other program keeps its own.
+
+## The name
+
+The [scirocco](https://en.wikipedia.org/wiki/Sirocco) is the warm wind that blows across the Mediterranean, from the Sahara to southern Italy. Torre Pali, the name of Scirocco 13, is the watchtower in its wallpaper: it stands in the sea on the coast of Salento.
 
 ## Firmware
 
-The non-free firmware packaged by Debian is included, for Wi-Fi, graphics, sound and Bluetooth on common hardware.
+The only non-free part is the firmware packaged by Debian, for Wi-Fi, graphics, sound and Bluetooth on common hardware.
 
 ## Thanks to
 

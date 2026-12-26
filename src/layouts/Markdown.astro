@@ -1,4 +1,6 @@
 ---
+import type { MarkdownHeading } from 'astro'
+import SectionTopics from '#components/SectionTopics.astro'
 import Base from '#layouts/Base.astro'
 
 interface Props {
@@ -6,6 +8,7 @@ interface Props {
         title: string
         description: string
     }
+    headings: MarkdownHeading[]
 }
 
 interface Section {
@@ -13,7 +16,8 @@ interface Section {
     body: string
 }
 
-const { title, description } = Astro.props.frontmatter
+const { frontmatter, headings } = Astro.props
+const { title, description } = frontmatter
 
 function splitSections(html: string) {
     const parts = html.trim().split(/(?=<h2[\s>])/)
@@ -57,8 +61,24 @@ function splitOutro(body: string) {
     }
 }
 
+// One list of topics, the h3 headings, for each h2 section.
+function groupTopics() {
+    const groups: MarkdownHeading[][] = []
+
+    for (const heading of headings) {
+        if (heading.depth === 2) {
+            groups.push([])
+        } else if (heading.depth === 3) {
+            groups.at(-1)?.push(heading)
+        }
+    }
+
+    return groups
+}
+
 const content = await Astro.slots.render('default')
 const { intro, sections, outro } = splitSections(content)
+const topics = groupTopics()
 ---
 
 <Base title={`${title} | Scirocco`} description={description}>
@@ -74,12 +94,15 @@ const { intro, sections, outro } = splitSections(content)
             </header>
 
             {sections.length > 0 && (
-                <div class="jaamd-content prose">
-                    {sections.map((section) => {
+                <div>
+                    {sections.map((section, index) => {
                         return (
                             <section class="grid grid-cols-1 gap-x-12 gap-y-4 border-b border-line py-10 first:border-t md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-                                <div class="prose-heading" set:html={section.heading} />
-                                <div class="prose-body" set:html={section.body} />
+                                <div class="md:sticky md:top-24 md:self-start">
+                                    <div class="jaamd-content prose prose-heading" set:html={section.heading} />
+                                    <SectionTopics topics={topics[index] ?? []} />
+                                </div>
+                                <div class="jaamd-content prose prose-body" set:html={section.body} />
                             </section>
                         )
                     })}

@@ -124,12 +124,12 @@
 }
 
 .prose-body > :first-child,
-.prose .prose-heading > h2 {
+.prose.prose-heading > h2 {
     @apply mt-0;
 }
 
 .prose-body > :last-child,
-.prose .prose-heading > h2 {
+.prose.prose-heading > h2 {
     @apply mb-0;
 }
 

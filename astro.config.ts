@@ -6,6 +6,8 @@ import jaabConfig, { SITE } from './jaab.config.ts'
 
 export default defineConfig({
     site: SITE,
+    // Scirocco Help opened it up to 13.0 RC 1.
+    redirects: { '/help': '/guide/' },
     integrations: [sitemap(), ...jaab(jaabConfig)],
     fonts: [
         {

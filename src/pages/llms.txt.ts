@@ -29,8 +29,9 @@ export const GET: APIRoute = () => {
         ...downloadSection(),
         '## Pages',
         [
-            `- [Home](${absolute('/')}): what Scirocco is, the download and the answers to common questions.`,
-            `- [Help](${absolute('/help.md')}): first steps, adding software, updates, removing Scirocco and where to ask.`,
+            `- [Home](${absolute('/')}): what Scirocco is and the download.`,
+            `- [User guide](${absolute('/guide.md')}): installing, first steps, apps, updates, newer hardware, snapshots, removing Scirocco.`,
+            `- [FAQ](${absolute('/faq.md')}): short answers for those who are choosing Scirocco.`,
             `- [About](${absolute('/about.md')}): what Scirocco is made of, what it adds and credits.`,
             `- [Manifesto](${absolute('/manifesto.md')}): why Scirocco exists and the ideas behind it.`,
             `- [Design](${absolute('/design/')}): the logo and the wallpapers to download, as SVG and PNG.`,

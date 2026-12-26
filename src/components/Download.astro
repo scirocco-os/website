@@ -7,6 +7,15 @@ import { release } from '#release'
 
 const versionName = `Scirocco ${release.version}`
 const defaultArchitecture = release.images[0]?.architecture
+
+// The installer refuses less than 15 GiB of disk.
+const requirements = [
+    '64-bit processor: x86-64, or ARM64 with UEFI',
+    '2 GB of RAM',
+    '20 GB of disk space',
+    'UEFI, Secure Boot included, or legacy BIOS on x86-64',
+    'USB stick of 4 GB or more',
+]
 ---
 
 <section id="download" class="download flex scroll-mt-20 flex-col gap-7 py-12" aria-labelledby="download-title">
@@ -19,7 +28,8 @@ const defaultArchitecture = release.images[0]?.architecture
             </p>
             {release.stage && (
                 <p class="leading-[1.6] text-muted first-letter:uppercase">
-                    {release.stage.name}: {release.stage.advice}.
+                    {release.stage.name}: {release.stage.advice}. What you install today becomes that release with its
+                    updates.
                 </p>
             )}
             <p class="leading-[1.6] text-muted">
@@ -27,6 +37,9 @@ const defaultArchitecture = release.images[0]?.architecture
                 desktop, and the installer is one click away.
             </p>
             <p class="flex flex-wrap gap-x-5 gap-y-1">
+                <a class="text-link" href="/guide/#install">
+                    How to install it
+                </a>
                 <a class="text-link" href={release.notesUrl}>
                     Release notes
                 </a>
@@ -88,6 +101,15 @@ const defaultArchitecture = release.images[0]?.architecture
                 )
             })}
         </div>
+    </div>
+
+    <div class="flex flex-col gap-3">
+        <h3 class="text-xl font-medium">What it needs</h3>
+        <ul class="list-disc columns-[2_280px] gap-x-12 pl-5 leading-loose text-muted">
+            {requirements.map((requirement) => {
+                return <li class="break-inside-avoid">{requirement}</li>
+            })}
+        </ul>
     </div>
 </section>
 

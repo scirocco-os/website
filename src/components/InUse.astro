@@ -5,6 +5,7 @@ import overviewDark from '#assets/screenshots/scirocco-overview-dark.png'
 import overviewDawn from '#assets/screenshots/scirocco-overview-dawn.png'
 import windowsDark from '#assets/screenshots/scirocco-windows-dark.png'
 import windowsDawn from '#assets/screenshots/scirocco-windows-dawn.png'
+import DesktopVideo from '#components/DesktopVideo.astro'
 import Screenshot from '#components/Screenshot.astro'
 import SectionTitle from '#components/ui/SectionTitle.astro'
 
@@ -17,7 +18,15 @@ const halfWidth = '(min-width: 1120px) 512px, (min-width: 768px) calc(50vw - 3re
 
     <div class="grid gap-x-12 gap-y-10 md:grid-cols-2">
         <figure class="flex flex-col gap-4 md:col-span-2">
-            <Screenshot dark={windowsDark} dawn={windowsDawn} alt="Files and Firefox side by side" sizes={fullWidth} />
+            <div class="relative">
+                <Screenshot
+                    dark={windowsDark}
+                    dawn={windowsDawn}
+                    alt="Files and Firefox side by side"
+                    sizes={fullWidth}
+                />
+                <DesktopVideo />
+            </div>
             <figcaption class="leading-[1.6] text-muted">
                 <span class="font-medium text-text">Windows side by side.</span> A new one opens next to the others, on
                 a strip that scrolls.

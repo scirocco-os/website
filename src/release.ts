@@ -1,52 +1,60 @@
-import { repositoryUrl } from '#links'
+import { releasesUrl } from '#links'
 
-type Architecture = 'amd64' | 'arm64'
+type Stage = 'alpha' | 'rc' | 'final'
 
-interface ReleaseImage {
-    architecture: Architecture
-    label: string
-    platform: string
-    url: string
-    size: string
-    sha256: string
-}
-
-interface Release {
-    series: string
-    // Website only, never in the OS.
-    codename: string
+interface StageDetails {
     version: string
-    // Left out from the final release on.
-    stage?: {
+    // As in the names of the tag and of the files.
+    fileVersion: string
+    notice?: {
         name: string
         advice: string
     }
-    // The first image is the default choice.
-    images: ReleaseImage[]
-    checksumsUrl: string
-    notesUrl: string
-    allReleasesUrl: string
 }
 
-// As in the names of the tag and of the files.
-const fileVersion = '13.0-rc3'
+const baseVersion = '13.0'
+const currentStage: Stage = 'rc'
+// Ignored by the final release.
+const iteration = 3
 
-const releaseUrl = `${repositoryUrl}/releases/download/v${fileVersion}`
+const stages: Record<Stage, StageDetails> = {
+    alpha: {
+        version: `${baseVersion} Alpha ${iteration}`,
+        fileVersion: `${baseVersion}-alpha${iteration}`,
+        notice: {
+            name: 'an alpha release',
+            advice: 'for testing, not yet for everyday use',
+        },
+    },
+    rc: {
+        version: `${baseVersion} RC ${iteration}`,
+        fileVersion: `${baseVersion}-rc${iteration}`,
+        notice: {
+            name: 'a release candidate',
+            advice: 'in its last tests before the final release',
+        },
+    },
+    final: {
+        version: baseVersion,
+        fileVersion: baseVersion,
+    },
+}
 
-export const release: Release = {
+const { version, fileVersion, notice } = stages[currentStage]
+const downloadUrl = `${releasesUrl}/download/v${fileVersion}`
+
+export const release = {
     series: '13',
     codename: 'Torre Pali',
-    version: '13.0 RC 3',
-    stage: {
-        name: 'a release candidate',
-        advice: 'in its last tests before the final release',
-    },
+    version,
+    stage: notice,
+    // The first image is the default choice.
     images: [
         {
             architecture: 'amd64',
             label: 'x86-64',
             platform: '64-bit PC',
-            url: `${releaseUrl}/scirocco-${fileVersion}-amd64.iso`,
+            url: `${downloadUrl}/scirocco-${fileVersion}-amd64.iso`,
             size: '1.6 GB',
             sha256: 'bf6e5af07d65f8b17f0154e10c446484949584cd23d17cc606bfa0535f445c90',
         },
@@ -54,12 +62,11 @@ export const release: Release = {
             architecture: 'arm64',
             label: 'ARM64',
             platform: 'ARM64 with UEFI',
-            url: `${releaseUrl}/scirocco-${fileVersion}-arm64.iso`,
+            url: `${downloadUrl}/scirocco-${fileVersion}-arm64.iso`,
             size: '1.5 GB',
             sha256: 'c637873805d21e0128f23286d5fee4799953e3113a56d36a0144a640418c17e5',
         },
     ],
-    checksumsUrl: `${releaseUrl}/SHA256SUMS`,
-    notesUrl: `${repositoryUrl}/releases/tag/v${fileVersion}`,
-    allReleasesUrl: `${repositoryUrl}/releases`,
+    checksumsUrl: `${downloadUrl}/SHA256SUMS`,
+    notesUrl: `${releasesUrl}/tag/v${fileVersion}`,
 }

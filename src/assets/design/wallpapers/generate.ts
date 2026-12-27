@@ -23,8 +23,6 @@ interface Scene {
     seaNear: string
     waveFar: string
     glitter: string
-    towerX: number
-    towerScale: number
     tower: string
     towerShade: string
     towerLit: string | null
@@ -33,9 +31,6 @@ interface Scene {
     plinth: string
     reflection: string
     reflectionOpacity: number
-    boatX: number
-    boatY: number
-    boatScale: number
     mast: string
     sail: string
     hull: string
@@ -71,7 +66,14 @@ interface TowerPaths {
 const WIDTH = 3840
 const HEIGHT = 2160
 const HORIZON = 1240
+
+const TOWER_X = 1180
 const TOWER_BASE = 1440
+const TOWER_SCALE = 4.2
+
+const BOAT_X = 2860
+const BOAT_Y = HORIZON + 78
+const BOAT_SCALE = 1.5
 
 const DARK: Scene = {
     name: 'dark',
@@ -89,8 +91,6 @@ const DARK: Scene = {
     seaNear: '#191724',
     waveFar: '#2a273f',
     glitter: '#f6c177',
-    towerX: 1180,
-    towerScale: 4.2,
     tower: '#2a273f',
     towerShade: '#21202e',
     towerLit: null,
@@ -99,9 +99,6 @@ const DARK: Scene = {
     plinth: '#1f1d2e',
     reflection: '#1f1d2e',
     reflectionOpacity: 0.6,
-    boatX: 2860,
-    boatY: HORIZON + 78,
-    boatScale: 1.5,
     mast: '#ebbcba',
     sail: '#f6c177',
     hull: '#eb6f92',
@@ -126,8 +123,6 @@ const DAWN: Scene = {
     seaNear: '#b9b4be',
     waveFar: '#dfdad9',
     glitter: '#ea9d34',
-    towerX: 1180,
-    towerScale: 4.2,
     tower: '#dfdad9',
     towerShade: '#cecacd',
     towerLit: '#f4ede8',
@@ -136,9 +131,6 @@ const DAWN: Scene = {
     plinth: '#9893a5',
     reflection: '#9893a5',
     reflectionOpacity: 0.4,
-    boatX: 2860,
-    boatY: HORIZON + 78,
-    boatScale: 1.5,
     mast: '#d7827e',
     sail: '#ea9d34',
     hull: '#b4637a',
@@ -344,9 +336,9 @@ function gulls(scene: Scene) {
     return strokes.join('\n')
 }
 
-function towerPaths(scene: Scene): TowerPaths {
-    const scale = scene.towerScale
-    const left = scene.towerX - (TOWER_PHOTO_WIDTH * scale) / 2
+function towerPaths(): TowerPaths {
+    const scale = TOWER_SCALE
+    const left = TOWER_X - (TOWER_PHOTO_WIDTH * scale) / 2
 
     function toCanvas([x, y]: Point): Point {
         return [left + (x - TOWER_PHOTO_LEFT) * scale, TOWER_BASE - (TOWER_PHOTO_BASE - y) * scale]
@@ -397,7 +389,7 @@ function rectAttributes(rect: Rect) {
 }
 
 function tower(scene: Scene) {
-    const paths = towerPaths(scene)
+    const paths = towerPaths()
     const { body, top, left } = paths
     const height = TOWER_BASE - top
 
@@ -436,8 +428,8 @@ function tower(scene: Scene) {
 }
 
 function towerReflection(scene: Scene) {
-    const paths = towerPaths(scene)
-    const towerWidth = TOWER_PHOTO_WIDTH * scene.towerScale
+    const paths = towerPaths()
+    const towerWidth = TOWER_PHOTO_WIDTH * TOWER_SCALE
     const squash = 0.42
     const ripples: string[] = []
 
@@ -491,10 +483,9 @@ function glitter(scene: Scene, top: number, band: number, index: number) {
 }
 
 function boat(scene: Scene) {
-    const scale = scene.boatScale
-    const x = scene.boatX
-    const y = scene.boatY
-    const transform = `translate(${(x - 62.5 * scale).toFixed(1)} ${(y - 104 * scale).toFixed(1)}) scale(${scale})`
+    const x = BOAT_X - 62.5 * BOAT_SCALE
+    const y = BOAT_Y - 104 * BOAT_SCALE
+    const transform = `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${BOAT_SCALE})`
 
     return (
         `<g transform="${transform}" filter="url(#shadow-small)">` +

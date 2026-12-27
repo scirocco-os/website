@@ -12,14 +12,7 @@ const path = `/design/wallpapers/${file}`
 ---
 
 <li class="flex flex-col gap-3">
-    <img
-        class="aspect-video w-full rounded-[20px] bg-overlay object-cover ring-1 ring-line"
-        src={`${path}.svg`}
-        alt={name}
-        width="3840"
-        height="2160"
-        loading="lazy"
-    />
+    <img class="media-frame" src={`${path}.svg`} alt={name} width="3840" height="2160" loading="lazy" />
     <p class="font-medium">{name}</p>
     <Downloads name={name} path={path} sizes={wallpaperSizes} />
 </li>

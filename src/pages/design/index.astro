@@ -3,26 +3,23 @@ import DesktopCard from '#components/design/DesktopCard.astro'
 import LogoCard from '#components/design/LogoCard.astro'
 import WallpaperCard from '#components/design/WallpaperCard.astro'
 import Button from '#components/ui/Button.astro'
-import SectionTitle from '#components/ui/SectionTitle.astro'
+import Section from '#components/ui/Section.astro'
 import Base from '#layouts/Base.astro'
 import { discussionsUrl } from '#lib/links'
 ---
 
 <Base title="Design | Scirocco" description="The Scirocco logo and wallpapers, to download and use.">
-    <main class="pt-[clamp(2rem,6vw,4rem)]">
+    <main class="pt-[clamp(2rem,6vw,4rem)] pb-4">
         <div class="flex flex-col items-start gap-5 pb-4">
             <h1 class="page-title">Design</h1>
             <Button variant="outline" href="/design/guidelines/">Read the guidelines</Button>
         </div>
 
-        <section class="flex flex-col gap-7 py-12" aria-labelledby="logo-title">
-            <div class="flex flex-col gap-3">
-                <SectionTitle id="logo-title">Logo</SectionTitle>
-                <p class="max-w-[46em] leading-[1.6] text-muted">
-                    A sail boat seen from the side, in a rounded tile. Every file comes as SVG and as PNG from 16 to
-                    1024 pixels.
-                </p>
-            </div>
+        <Section id="logo" title="Logo">
+            <p slot="intro" class="max-w-[46em] leading-[1.6] text-muted">
+                A sail boat seen from the side, in a rounded tile. Every file comes as SVG and as PNG from 16 to 1024
+                pixels.
+            </p>
 
             <ul class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-12 gap-y-10">
                 <LogoCard name="Icon, dark" file="scirocco-icon-dark" background="#26233a">
@@ -41,16 +38,13 @@ import { discussionsUrl } from '#lib/links'
                     Without the tile, on photos and light backgrounds.
                 </LogoCard>
             </ul>
-        </section>
+        </Section>
 
-        <section class="flex flex-col gap-7 py-12" aria-labelledby="wallpapers-title">
-            <div class="flex flex-col gap-3">
-                <SectionTitle id="wallpapers-title">Wallpapers</SectionTitle>
-                <p class="max-w-[46em] leading-[1.6] text-muted">
-                    One set for each codename, in a dark and a light version. Every wallpaper comes as SVG and as PNG in
-                    three sizes.
-                </p>
-            </div>
+        <Section id="wallpapers" title="Wallpapers">
+            <p slot="intro" class="max-w-[46em] leading-[1.6] text-muted">
+                One set for each codename, in a dark and a light version. Every wallpaper comes as SVG and as PNG in
+                three sizes.
+            </p>
 
             <div class="flex flex-col gap-5">
                 <div class="flex flex-col gap-2">
@@ -68,19 +62,16 @@ import { discussionsUrl } from '#lib/links'
                     <WallpaperCard name="Torre Pali, sunrise" file="scirocco-torre-pali-dawn" />
                 </ul>
             </div>
-        </section>
+        </Section>
 
-        <section class="flex flex-col gap-7 py-12" aria-labelledby="desktop-title">
-            <div class="flex flex-col gap-3">
-                <SectionTitle id="desktop-title">On the desktop</SectionTitle>
-                <p class="max-w-[46em] leading-[1.6] text-muted">
-                    The same palette in the bar, Scirocco Help and the terminal,{' '}
-                    <a class="text-link" href="https://rosepinetheme.com">
-                        Rosé Pine
-                    </a>{' '}
-                    in the dark theme and Rosé Pine Dawn in the light one.
-                </p>
-            </div>
+        <Section id="desktop" title="On the desktop">
+            <p slot="intro" class="max-w-[46em] leading-[1.6] text-muted">
+                The same palette in the bar, Scirocco Help and the terminal,{' '}
+                <a class="text-link" href="https://rosepinetheme.com">
+                    Rosé Pine
+                </a>{' '}
+                in the dark theme and Rosé Pine Dawn in the light one.
+            </p>
 
             <ul class="grid gap-x-12 gap-y-8 sm:grid-cols-2">
                 <DesktopCard
@@ -108,11 +99,10 @@ import { discussionsUrl } from '#lib/links'
                     alt="The terminal colours in the light theme"
                 />
             </ul>
-        </section>
+        </Section>
 
-        <section class="flex flex-col gap-3 pt-12 pb-16" aria-labelledby="contribute-title">
-            <SectionTitle id="contribute-title">Made with AI, open to everyone</SectionTitle>
-            <p class="max-w-[46em] leading-[1.6] text-muted">
+        <Section id="contribute" title="Made with AI, open to everyone">
+            <p slot="intro" class="max-w-[46em] leading-[1.6] text-muted">
                 The logo and the wallpapers were generated with AI (Claude, by Anthropic). Like the rest of Scirocco,
                 the design is open to contributions: ideas and feedback go to{' '}
                 <a class="text-link" href={discussionsUrl}>
@@ -124,13 +114,13 @@ import { discussionsUrl } from '#lib/links'
                 </a>
                 .
             </p>
-            <p class="max-w-[46em] leading-[1.6] text-muted">
+            <p slot="intro" class="max-w-[46em] leading-[1.6] text-muted">
                 They are released under{' '}
                 <a class="text-link" href="https://creativecommons.org/licenses/by-sa/4.0/">
                     CC BY-SA 4.0
                 </a>
                 : use and adapt them, credit Scirocco, and share what you make from them under the same licence.
             </p>
-        </section>
+        </Section>
     </main>
 </Base>

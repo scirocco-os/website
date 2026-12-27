@@ -1,14 +1,12 @@
 ---
 import DesktopVideo from '#components/DesktopVideo.astro'
 import Screenshot from '#components/Screenshot.astro'
-import SectionTitle from '#components/ui/SectionTitle.astro'
+import Section from '#components/ui/Section.astro'
 
 const halfWidth = '(min-width: 1120px) 512px, (min-width: 768px) calc(50vw - 3rem), calc(100vw - 3rem)'
 ---
 
-<section class="flex flex-col gap-7 py-12" aria-labelledby="in-use-title">
-    <SectionTitle id="in-use-title">In use</SectionTitle>
-
+<Section id="in-use" title="In use">
     <div class="grid gap-x-12 gap-y-10 md:grid-cols-2">
         <figure class="flex flex-col gap-4 md:col-span-2">
             <div class="relative">
@@ -35,4 +33,4 @@ const halfWidth = '(min-width: 1120px) 512px, (min-width: 768px) calc(50vw - 3re
             </figcaption>
         </figure>
     </div>
-</section>
+</Section>

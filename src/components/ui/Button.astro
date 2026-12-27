@@ -6,16 +6,11 @@ interface Props extends HTMLAttributes<'a'> {
     size?: 'md' | 'lg'
 }
 
-const { variant = 'primary', size = 'md', class: className, href, ...attributes } = Astro.props
+const { variant = 'primary', size = 'md', class: className, ...attributes } = Astro.props
 
 const variants = {
-    primary: 'bg-gold text-on-gold',
-    outline: 'border border-line text-text',
-}
-
-const hovers = {
-    primary: 'hover:brightness-110',
-    outline: 'hover:bg-overlay',
+    primary: 'bg-gold text-on-gold hover:brightness-110',
+    outline: 'border border-line text-text hover:bg-overlay',
 }
 
 const sizes = {
@@ -27,11 +22,10 @@ const classes = [
     'inline-flex items-center justify-center gap-2 rounded-full font-medium no-underline transition focus-visible:rounded-full',
     variants[variant],
     sizes[size],
-    hovers[variant],
     className,
 ]
 ---
 
-<a class:list={classes} href={href} {...attributes}>
+<a class:list={classes} {...attributes}>
     <slot />
 </a>

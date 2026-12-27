@@ -2,7 +2,7 @@
 import ChevronDown from '@lucide/astro/icons/chevron-down'
 import Button from '#components/ui/Button.astro'
 import PillOption from '#components/ui/PillOption.astro'
-import SectionTitle from '#components/ui/SectionTitle.astro'
+import Section from '#components/ui/Section.astro'
 import { releasesUrl } from '#lib/links'
 import { release } from '#lib/release'
 
@@ -19,9 +19,7 @@ const requirements = [
 ]
 ---
 
-<section id="download" class="download flex scroll-mt-20 flex-col gap-7 py-12" aria-labelledby="download-title">
-    <SectionTitle id="download-title">Download</SectionTitle>
-
+<Section id="download" title="Download">
     <div class="grid items-start gap-x-12 gap-y-8 md:grid-cols-2">
         <div class="flex flex-col gap-3">
             <p class="text-xl font-medium">
@@ -50,7 +48,7 @@ const requirements = [
             </p>
         </div>
 
-        <div class="flex flex-col items-start gap-4 rounded-[20px] p-6 ring-1 ring-line">
+        <div class="download-options flex flex-col items-start gap-4 rounded-[20px] p-6 ring-1 ring-line">
             <fieldset class="flex rounded-full p-0.5 ring-1 ring-line">
                 <legend class="sr-only">Architecture</legend>
                 {release.images.map((image) => {
@@ -112,11 +110,11 @@ const requirements = [
             })}
         </ul>
     </div>
-</section>
+</Section>
 
 <style>
-    .download:has(input[value='amd64']:checked) .download-image:not([data-architecture='amd64']),
-    .download:has(input[value='arm64']:checked) .download-image:not([data-architecture='arm64']) {
+    .download-options:has(input[value='amd64']:checked) .download-image:not([data-architecture='amd64']),
+    .download-options:has(input[value='arm64']:checked) .download-image:not([data-architecture='arm64']) {
         display: none;
     }
 </style>

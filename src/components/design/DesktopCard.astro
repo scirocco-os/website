@@ -14,7 +14,7 @@ const { name, screenshot, theme, alt } = Astro.props
 
 <li class="flex flex-col gap-3">
     <Image
-        class="aspect-video w-full rounded-[20px] bg-overlay object-cover ring-1 ring-line"
+        class="media-frame"
         src={findScreenshot(screenshot, theme)}
         alt={alt}
         format="avif"

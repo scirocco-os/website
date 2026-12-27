@@ -42,10 +42,7 @@ const versions = [
 {versions.map((version) => {
     return (
         <Image
-            class:list={[
-                'aspect-video w-full rounded-[20px] bg-overlay object-cover ring-1 ring-line',
-                version.visibility,
-            ]}
+            class:list={['media-frame', version.visibility]}
             style={version.style}
             src={version.image}
             alt={version.alt}

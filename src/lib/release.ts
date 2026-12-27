@@ -1,4 +1,4 @@
-import { releasesUrl } from '#links'
+import { releasesUrl } from '#lib/links'
 
 type Stage = 'alpha' | 'rc' | 'final'
 

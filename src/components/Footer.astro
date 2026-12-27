@@ -1,7 +1,7 @@
 ---
 import Logo from '#components/Logo.astro'
 import Button from '#components/ui/Button.astro'
-import { discordUrl, discussionsUrl, downloadHref, repositoryUrl } from '#links'
+import { discordUrl, discussionsUrl, downloadHref, issuesUrl, repositoryUrl } from '#lib/links'
 
 interface FooterLink {
     label: string
@@ -23,7 +23,7 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
         links: [
             { label: 'User guide', href: '/guide/' },
             { label: 'FAQ', href: '/faq/' },
-            { label: 'Report a bug', href: `${repositoryUrl}/issues` },
+            { label: 'Report a bug', href: issuesUrl },
         ],
     },
     {

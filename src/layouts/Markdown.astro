@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from 'astro'
 import SectionTopics from '#components/SectionTopics.astro'
 import Base from '#layouts/Base.astro'
+import { splitSections } from '#lib/sections'
 
 interface Props {
     frontmatter: {
@@ -11,74 +12,11 @@ interface Props {
     headings: MarkdownHeading[]
 }
 
-interface Section {
-    heading: string
-    body: string
-}
-
 const { frontmatter, headings } = Astro.props
 const { title, description } = frontmatter
 
-function splitSections(html: string) {
-    const parts = html.trim().split(/(?=<h2[\s>])/)
-    const opensWithSection = parts[0]?.startsWith('<h2') ?? false
-    const intro = opensWithSection ? '' : (parts.shift() ?? '')
-
-    const sections: Section[] = parts.map((part) => {
-        const headingEnd = part.indexOf('</h2>') + '</h2>'.length
-
-        return {
-            heading: part.slice(0, headingEnd),
-            body: part.slice(headingEnd),
-        }
-    })
-
-    const lastSection = sections.at(-1)
-    let outro = ''
-
-    if (lastSection) {
-        const ending = splitOutro(lastSection.body)
-
-        lastSection.body = ending.body
-        outro = ending.outro
-    }
-
-    return { intro, sections, outro }
-}
-
-function splitOutro(body: string) {
-    const ruleStart = body.lastIndexOf('<hr')
-
-    if (ruleStart === -1) {
-        return { body, outro: '' }
-    }
-
-    const ruleEnd = body.indexOf('>', ruleStart) + 1
-
-    return {
-        body: body.slice(0, ruleStart),
-        outro: body.slice(ruleEnd).trim(),
-    }
-}
-
-// One list of topics, the h3 headings, for each h2 section.
-function groupTopics() {
-    const groups: MarkdownHeading[][] = []
-
-    for (const heading of headings) {
-        if (heading.depth === 2) {
-            groups.push([])
-        } else if (heading.depth === 3) {
-            groups.at(-1)?.push(heading)
-        }
-    }
-
-    return groups
-}
-
 const content = await Astro.slots.render('default')
-const { intro, sections, outro } = splitSections(content)
-const topics = groupTopics()
+const { intro, sections, outro } = splitSections(content, headings)
 ---
 
 <Base title={`${title} | Scirocco`} description={description}>
@@ -95,12 +33,12 @@ const topics = groupTopics()
 
             {sections.length > 0 && (
                 <div>
-                    {sections.map((section, index) => {
+                    {sections.map((section) => {
                         return (
                             <section class="grid grid-cols-1 gap-x-12 gap-y-4 border-b border-line py-10 first:border-t md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
                                 <div class="md:sticky md:top-24 md:self-start">
                                     <div class="jaamd-content prose prose-heading" set:html={section.heading} />
-                                    <SectionTopics topics={topics[index] ?? []} />
+                                    <SectionTopics topics={section.topics} />
                                 </div>
                                 <div class="jaamd-content prose prose-body" set:html={section.body} />
                             </section>

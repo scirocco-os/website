@@ -3,8 +3,8 @@ import ChevronDown from '@lucide/astro/icons/chevron-down'
 import Button from '#components/ui/Button.astro'
 import PillOption from '#components/ui/PillOption.astro'
 import SectionTitle from '#components/ui/SectionTitle.astro'
-import { releasesUrl } from '#links'
-import { release } from '#release'
+import { releasesUrl } from '#lib/links'
+import { release } from '#lib/release'
 
 const versionName = `Scirocco ${release.version}`
 const defaultArchitecture = release.images[0]?.architecture

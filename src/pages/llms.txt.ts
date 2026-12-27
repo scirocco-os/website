@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro'
-import { repositoryUrl } from '#links'
-import { release } from '#release'
+import { repositoryUrl } from '#lib/links'
+import { release } from '#lib/release'
 
 // Replaces JAAB's root llms.txt, which lists only the news.
 

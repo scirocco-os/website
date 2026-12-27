@@ -1,8 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro'
 import sharp from 'sharp'
-
-export const logoSizes = ['16', '32', '48', '64', '128', '256', '512', '1024']
-export const wallpaperSizes = ['3840x2160', '2560x1440', '1920x1080']
+import { logoSizes, wallpaperSizes } from '#lib/design'
 
 const logos = import.meta.glob<string>('/src/assets/design/logo/*.svg', {
     query: '?raw',

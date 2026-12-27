@@ -1,15 +1,20 @@
 ---
 import { getImage } from 'astro:assets'
-import { DESKTOP_SCREENSHOT, SCREENSHOT_WIDTHS } from '#lib/screenshots'
+import { findScreenshot, fullWidthSizes, screenshotWidths, type ScreenshotTheme } from '#lib/screenshots'
 
-const { dark, dawn, sizes } = DESKTOP_SCREENSHOT
-
-const darkImage = await getImage({ src: dark, format: 'avif', widths: SCREENSHOT_WIDTHS, sizes })
-const dawnImage = await getImage({ src: dawn, format: 'avif', widths: SCREENSHOT_WIDTHS, sizes })
+// Same widths and sizes as Screenshot.astro, or the browser downloads the image twice.
+function desktopImage(theme: ScreenshotTheme) {
+    return getImage({
+        src: findScreenshot('desktop', theme),
+        format: 'avif',
+        widths: screenshotWidths,
+        sizes: fullWidthSizes,
+    })
+}
 
 const preloads = [
-    { image: darkImage, media: '(prefers-color-scheme: dark)' },
-    { image: dawnImage, media: '(prefers-color-scheme: light)' },
+    { image: await desktopImage('dark'), media: '(prefers-color-scheme: dark)' },
+    { image: await desktopImage('dawn'), media: '(prefers-color-scheme: light)' },
 ]
 ---
 
@@ -21,7 +26,7 @@ const preloads = [
             type="image/avif"
             href={image.src}
             imagesrcset={image.srcSet.attribute}
-            imagesizes={sizes}
+            imagesizes={fullWidthSizes}
             media={media}
             fetchpriority="high"
         />

@@ -1,8 +1,4 @@
 ---
-import helpDark from '#assets/screenshots/scirocco-help-dark.png'
-import helpDawn from '#assets/screenshots/scirocco-help-dawn.png'
-import terminalDark from '#assets/screenshots/scirocco-terminal-dark.png'
-import terminalDawn from '#assets/screenshots/scirocco-terminal-dawn.png'
 import DesktopCard from '#components/design/DesktopCard.astro'
 import LogoCard from '#components/design/LogoCard.astro'
 import WallpaperCard from '#components/design/WallpaperCard.astro'
@@ -89,18 +85,26 @@ import { discussionsUrl } from '#lib/links'
             <ul class="grid gap-x-12 gap-y-8 sm:grid-cols-2">
                 <DesktopCard
                     name="Scirocco Help, dark"
-                    image={helpDark}
+                    screenshot="help"
+                    theme="dark"
                     alt="The Scirocco Help window in the dark theme"
                 />
                 <DesktopCard
                     name="Scirocco Help, light"
-                    image={helpDawn}
+                    screenshot="help"
+                    theme="dawn"
                     alt="The Scirocco Help window in the light theme"
                 />
-                <DesktopCard name="Terminal, dark" image={terminalDark} alt="The terminal colours in the dark theme" />
+                <DesktopCard
+                    name="Terminal, dark"
+                    screenshot="terminal"
+                    theme="dark"
+                    alt="The terminal colours in the dark theme"
+                />
                 <DesktopCard
                     name="Terminal, light"
-                    image={terminalDawn}
+                    screenshot="terminal"
+                    theme="dawn"
                     alt="The terminal colours in the light theme"
                 />
             </ul>

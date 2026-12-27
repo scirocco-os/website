@@ -1,20 +1,21 @@
 ---
-import type { ImageMetadata } from 'astro'
 import { Image } from 'astro:assets'
+import { findScreenshot, type ScreenshotTheme } from '#lib/screenshots'
 
 interface Props {
     name: string
-    image: ImageMetadata
+    screenshot: string
+    theme: ScreenshotTheme
     alt: string
 }
 
-const { name, image, alt } = Astro.props
+const { name, screenshot, theme, alt } = Astro.props
 ---
 
 <li class="flex flex-col gap-3">
     <Image
         class="aspect-video w-full rounded-[20px] bg-overlay object-cover ring-1 ring-line"
-        src={image}
+        src={findScreenshot(screenshot, theme)}
         alt={alt}
         format="avif"
         widths={[640, 1120, 1680]}

@@ -1,5 +1,5 @@
 ---
-import BrandIcon from '#components/BrandIcon.astro'
+import GithubLogo from '#assets/brands/github.svg'
 import Button from '#components/ui/Button.astro'
 import { downloadHref, repositoryUrl } from '#lib/links'
 ---
@@ -17,7 +17,7 @@ import { downloadHref, repositoryUrl } from '#lib/links'
     <div class="flex flex-wrap justify-center gap-3">
         <Button href={downloadHref} size="lg">Download</Button>
         <Button href={repositoryUrl} size="lg" variant="outline">
-            <BrandIcon name="github" size={20} />
+            <GithubLogo width={20} height={20} aria-hidden="true" />
             Source
         </Button>
     </div>

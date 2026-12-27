@@ -1,7 +1,7 @@
 ---
 import BookOpen from '@lucide/astro/icons/book-open'
 import Newspaper from '@lucide/astro/icons/newspaper'
-import BrandIcon from '#components/BrandIcon.astro'
+import GithubLogo from '#assets/brands/github.svg'
 import Logo from '#components/Logo.astro'
 import ThemeToggle from '#components/ThemeToggle.astro'
 import Button from '#components/ui/Button.astro'
@@ -34,7 +34,7 @@ const links = [
                 )
             })}
             <IconButton href={repositoryUrl} aria-label="GitHub">
-                <BrandIcon name="github" size={20} />
+                <GithubLogo width={20} height={20} aria-hidden="true" />
             </IconButton>
             <ThemeToggle />
             <Button class="max-[479px]:hidden" href={downloadHref}>Download</Button>

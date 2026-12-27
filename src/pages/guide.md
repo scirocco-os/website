@@ -26,9 +26,9 @@ Before that, back up your files, turn off BitLocker and shut Windows down comple
 
 ### Encrypting the disk
 
-The installer asks for a password that then unlocks the disk at every start. It is read with the American keyboard layout: use only letters and numbers that are in the same place on yours.
+The installer asks for a password that then unlocks the disk at every start, typed with the keyboard you chose.
 
-Nothing appears while you type, and the disk takes a few seconds to open.
+If you partition by hand, keep `/boot` on its own partition, not encrypted: without it the password only works with the letters and numbers of an American keyboard.
 
 ### In a virtual machine
 

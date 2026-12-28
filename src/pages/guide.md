@@ -34,6 +34,28 @@ If you partition by hand, keep `/boot` on its own partition, not encrypted: with
 
 Turn on 3D acceleration, which Niri needs to start. QEMU with virt-manager works; VirtualBox may show a black screen.
 
+### On an existing Debian
+
+Scirocco can also be added to the Debian 13 you already have. This way is experimental, tried on a minimal Debian and on one with GNOME.
+
+Add the Scirocco and Dux Labs repositories:
+
+```sh
+wget https://download.opensuse.org/repositories/home:/scirocco-os/Debian_13/all/scirocco-archive-keyring_PACKAGE_VERSION_all.deb
+sudo apt install ./scirocco-archive-keyring_PACKAGE_VERSION_all.deb
+sudo apt update
+```
+
+Then install the desktop and restart:
+
+```sh
+sudo apt install --no-install-recommends xdg-desktop-portal-gnome
+sudo apt install scirocco-desktop
+```
+
+- **With GNOME:** choose Niri from the gear button of the login screen. Keep that login screen, without turning on the Dux Shell one.
+- **If the bar shows no network:** Debian is still managing it through `/etc/network/interfaces`. [Move it to NetworkManager](https://lucapattocchio.dev/blog/networkmanager-on-debian-trixie/), saving the Wi-Fi password before you restart.
+
 ## Use
 
 ### First steps
@@ -147,6 +169,8 @@ sudo apt remove 'scirocco-*'
 ```
 
 Debian, Niri, Dux Shell and your apps stay and keep getting updates. The desktop goes back to the Dux Shell look.
+
+If you had added Scirocco to an existing Debian, do not run `apt autoremove` afterwards: it would also remove Niri, Dux Shell and the network manager.
 
 ### Reporting a problem
 

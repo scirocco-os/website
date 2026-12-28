@@ -6,6 +6,8 @@ interface StageDetails {
     version: string
     // As in the names of the tag and of the files.
     fileVersion: string
+    // As in the names of the Debian packages.
+    packageVersion: string
     notice?: {
         name: string
         advice: string
@@ -21,6 +23,7 @@ const stages: Record<Stage, StageDetails> = {
     alpha: {
         version: `${baseVersion} Alpha ${iteration}`,
         fileVersion: `${baseVersion}-alpha${iteration}`,
+        packageVersion: `${baseVersion}~alpha${iteration}`,
         notice: {
             name: 'an alpha release',
             advice: 'for testing, not yet for everyday use',
@@ -29,6 +32,7 @@ const stages: Record<Stage, StageDetails> = {
     rc: {
         version: `${baseVersion} RC ${iteration}`,
         fileVersion: `${baseVersion}-rc${iteration}`,
+        packageVersion: `${baseVersion}~rc${iteration}`,
         notice: {
             name: 'a release candidate',
             advice: 'in its last tests before the final release',
@@ -37,10 +41,11 @@ const stages: Record<Stage, StageDetails> = {
     final: {
         version: baseVersion,
         fileVersion: baseVersion,
+        packageVersion: baseVersion,
     },
 }
 
-const { version, fileVersion, notice } = stages[currentStage]
+const { version, fileVersion, packageVersion, notice } = stages[currentStage]
 const downloadUrl = `${releasesUrl}/download/v${fileVersion}`
 
 export const release = {
@@ -69,4 +74,9 @@ export const release = {
     ],
     checksumsUrl: `${downloadUrl}/SHA256SUMS`,
     notesUrl: `${releasesUrl}/tag/v${fileVersion}`,
+}
+
+// Markdown pages write PACKAGE_VERSION where a command names a package file.
+export function fillPackageVersion(text: string) {
+    return text.replaceAll('PACKAGE_VERSION', packageVersion)
 }

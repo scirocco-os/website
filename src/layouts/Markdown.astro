@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from 'astro'
 import SectionTopics from '#components/SectionTopics.astro'
 import Base from '#layouts/Base.astro'
+import { fillPackageVersion } from '#lib/release'
 import { splitSections } from '#lib/sections'
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 const { frontmatter, headings } = Astro.props
 const { title, description } = frontmatter
 
-const content = await Astro.slots.render('default')
+const content = fillPackageVersion(await Astro.slots.render('default'))
 const { intro, sections, outro } = splitSections(content, headings)
 ---
 

@@ -1,4 +1,5 @@
 import type { APIRoute, GetStaticPaths, MarkdownInstance } from 'astro'
+import { fillPackageVersion } from '#lib/release'
 
 interface Frontmatter {
     title: string
@@ -17,7 +18,8 @@ export const getStaticPaths = (() => {
 
 export const GET: APIRoute<{ page: MarkdownInstance<Frontmatter> }> = ({ props }) => {
     const { frontmatter, rawContent } = props.page
-    const blocks = [`# ${frontmatter.title}`, `> ${frontmatter.description}`, rawContent().trim()]
+    const content = fillPackageVersion(rawContent()).trim()
+    const blocks = [`# ${frontmatter.title}`, `> ${frontmatter.description}`, content]
 
     return new Response(`${blocks.join('\n\n')}\n`, {
         headers: { 'Content-Type': 'text/markdown; charset=utf-8' },

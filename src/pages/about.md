@@ -18,7 +18,7 @@ They can be [removed](/guide/#removing-scirocco) without reinstalling.
 
 ## Compared to Debian
 
-It is Debian 13 stable, with firmware, printing, Bluetooth and automatic updates already set up. If you already have Debian, the [Dux Labs installer](https://duxlabs.dev/docs) adds the same desktop.
+It is Debian 13 stable, with firmware, printing, Bluetooth and automatic updates already set up. If you already have Debian, you can [add Scirocco to it](/guide/#on-an-existing-debian).
 
 ## Who makes it
 

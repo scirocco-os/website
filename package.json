@@ -22,7 +22,7 @@
     },
     "dependencies": {
         "@astrojs/sitemap": "^3.7.8",
-        "@jaamd/jaab": "^2.0.0",
+        "@jaamd/site": "^3.0.1",
         "@lucide/astro": "^1.95.0",
         "@tailwindcss/vite": "^4.3.5",
         "astro": "^7.5.3",

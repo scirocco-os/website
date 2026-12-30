@@ -1,14 +1,28 @@
 import sitemap from '@astrojs/sitemap'
-import jaab from '@jaamd/jaab'
+import site from '@jaamd/site'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, fontProviders } from 'astro/config'
-import jaabConfig, { SITE } from './jaab.config.ts'
 
 export default defineConfig({
-    site: SITE,
+    site: 'https://sciroccoos.org',
     // Scirocco Help opened it up to 13.0 RC 1.
     redirects: { '/help': '/guide/' },
-    integrations: [sitemap(), ...jaab(jaabConfig)],
+    integrations: [
+        sitemap(),
+        site({
+            title: 'Scirocco',
+            description: 'News about Scirocco: releases, changes and plans.',
+            theme: { light: 'rose-pine-dawn', dark: 'rose-pine' },
+            ogImage: '/og-image.png',
+            blog: {
+                dir: './news',
+                routeBase: '/news',
+                // The pages are in src/pages/news/, in the site's own layout.
+                pages: false,
+                editLink: false,
+            },
+        }),
+    ],
     fonts: [
         {
             provider: fontProviders.fontsource(),

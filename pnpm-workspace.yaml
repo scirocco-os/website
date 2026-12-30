@@ -1,5 +1,2 @@
 minimumReleaseAgeExclude:
-    - '@jaamd/astro@2.0.0'
-    - '@jaamd/core@2.0.0'
-    - '@jaamd/jaab@2.0.0'
-    - '@jaamd/site@2.0.0'
+    - '@jaamd/*'

@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro'
 import { repositoryUrl } from '#lib/links'
 import { release } from '#lib/release'
 
-// Replaces JAAB's root llms.txt, which lists only the news.
+// Replaces JAAMD's root llms.txt, which lists only the news.
 
 function absolute(path: string) {
     return new URL(path, import.meta.env.SITE).href

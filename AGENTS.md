@@ -20,7 +20,8 @@ Consult these guides before working on related tasks:
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Using custom fonts](https://docs.astro.build/en/guides/fonts/)
 
-The news pages are built by JAAB: its documentation ships in `node_modules/@jaamd/jaab/docs/`.
+The news pages, in `src/pages/news/`, take their content from `@jaamd/site`: its documentation ships in
+`node_modules/@jaamd/site/docs/`.
 
 ## Design
 

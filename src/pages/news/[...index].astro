@@ -1,0 +1,64 @@
+---
+import { getBlogIndex, indexPagePaths } from '@jaamd/site/blog'
+import Rss from '@lucide/astro/icons/rss'
+import Button from '#components/ui/Button.astro'
+import News from '#layouts/News.astro'
+import { formatDay } from '#lib/dates'
+
+export const getStaticPaths = indexPagePaths
+
+const { posts, heading, newerHref, olderHref, feedHref, meta } = await getBlogIndex(Astro.props)
+---
+
+<News meta={meta}>
+    <section class="flex flex-col gap-10" aria-labelledby="news-title">
+        <h1 id="news-title" class="page-title">
+            {heading}
+        </h1>
+
+        {posts.length === 0 ? (
+            <p class="border-t border-line py-6 text-muted">No news yet. Check back soon.</p>
+        ) : (
+            <ol>
+                {posts.map((post) => {
+                    return (
+                        <li class="flex flex-col gap-2 border-b border-line py-6 first:border-t">
+                            <time class="text-sm text-muted" datetime={post.date.toISOString()}>
+                                {formatDay(post.date)}
+                            </time>
+                            <h2 class="text-xl font-medium">
+                                <a class="text-link" href={post.href}>
+                                    {post.title}
+                                </a>
+                            </h2>
+                            {post.description && (
+                                <p class="max-w-[46em] leading-[1.6] text-muted">{post.description}</p>
+                            )}
+                        </li>
+                    )
+                })}
+            </ol>
+        )}
+
+        <nav class="flex flex-wrap items-center justify-between gap-4" aria-label="News pages">
+            <div class="flex flex-wrap gap-2">
+                {newerHref && (
+                    <Button href={newerHref} variant="outline">
+                        Newer
+                    </Button>
+                )}
+                {olderHref && (
+                    <Button href={olderHref} variant="outline">
+                        Older
+                    </Button>
+                )}
+            </div>
+            {feedHref && (
+                <a class="inline-flex items-center gap-2 text-muted hover:text-text" href={feedHref}>
+                    <Rss size={18} aria-hidden="true" />
+                    RSS feed
+                </a>
+            )}
+        </nav>
+    </section>
+</News>

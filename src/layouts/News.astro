@@ -1,123 +1,22 @@
 ---
-import type { BlogLayoutProps } from '@jaamd/jaab/layout'
-import BlogMeta from '@jaamd/jaab/components/BlogMeta.astro'
-import ArrowLeft from '@lucide/astro/icons/arrow-left'
-import Rss from '@lucide/astro/icons/rss'
-import Button from '#components/ui/Button.astro'
+import type { PageMeta } from '@jaamd/site/blog'
+import Meta from '@jaamd/site/Meta.astro'
 import Base from '#layouts/Base.astro'
 
-const props = Astro.props as BlogLayoutProps
-
-const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
-
-// In UTC, so the date never shifts by a day.
-function formatDay(day: string) {
-    const date = new Date(`${day}T00:00:00Z`)
-
-    return dateFormat.format(date)
+interface Props {
+    meta: PageMeta
 }
+
+const { meta } = Astro.props
 ---
 
 <Base>
     <Fragment slot="head">
-        <title>{props.meta.head.title}</title>
-        <BlogMeta {...props.meta} />
+        <title>{meta.title}</title>
+        <Meta {...meta} />
     </Fragment>
 
     <main class="pt-[clamp(2rem,6vw,4rem)] pb-16">
-        {props.kind === 'index' ? (
-            <section class="flex flex-col gap-10" aria-labelledby="news-title">
-                <h1 id="news-title" class="page-title">
-                    {props.heading}
-                </h1>
-
-                {props.posts.length === 0 ? (
-                    <p class="border-t border-line py-6 text-muted">No news yet. Check back soon.</p>
-                ) : (
-                    <ol>
-                        {props.posts.map((post) => {
-                            return (
-                                <li class="flex flex-col gap-2 border-b border-line py-6 first:border-t">
-                                    <time class="text-sm text-muted" datetime={post.day}>
-                                        {formatDay(post.day)}
-                                    </time>
-                                    <h2 class="text-xl font-medium">
-                                        <a class="text-link" href={post.href}>
-                                            {post.title}
-                                        </a>
-                                    </h2>
-                                    {post.description && (
-                                        <p class="max-w-[46em] leading-[1.6] text-muted">{post.description}</p>
-                                    )}
-                                </li>
-                            )
-                        })}
-                    </ol>
-                )}
-
-                <nav class="flex flex-wrap items-center justify-between gap-4" aria-label="News pages">
-                    <div class="flex flex-wrap gap-2">
-                        {props.newerHref && (
-                            <Button href={props.newerHref} variant="outline">
-                                Newer
-                            </Button>
-                        )}
-                        {props.olderHref && (
-                            <Button href={props.olderHref} variant="outline">
-                                Older
-                            </Button>
-                        )}
-                    </div>
-                    {props.feedHref && (
-                        <a class="inline-flex items-center gap-2 text-muted hover:text-text" href={props.feedHref}>
-                            <Rss size={18} aria-hidden="true" />
-                            RSS feed
-                        </a>
-                    )}
-                </nav>
-            </section>
-        ) : (
-            <article class="mx-auto flex max-w-[46em] flex-col gap-6">
-                <a class="inline-flex items-center gap-2 self-start text-muted hover:text-text" href={props.indexHref}>
-                    <ArrowLeft size={18} aria-hidden="true" />
-                    All news
-                </a>
-
-                <header class="flex flex-col gap-3">
-                    <p class="text-sm text-muted">
-                        <time datetime={props.post.day}>{formatDay(props.post.day)}</time>
-                        {props.post.readingTime > 0 && <> · {props.post.readingTime} min read</>}
-                    </p>
-                    {!props.ownHeading && <h1 class="page-title">{props.post.title}</h1>}
-                </header>
-
-                <div class="jaamd-content prose">
-                    <slot />
-                </div>
-
-                {props.post.updatedDay && (
-                    <p class="text-sm text-muted">
-                        Updated <time datetime={props.post.updatedDay}>{formatDay(props.post.updatedDay)}</time>
-                    </p>
-                )}
-
-                {(props.post.newer || props.post.older) && (
-                    <nav class="mt-6 grid gap-4 border-t border-line pt-6 sm:grid-cols-2" aria-label="More news">
-                        {props.post.older && (
-                            <a class="flex flex-col gap-1" href={props.post.older.href}>
-                                <span class="text-sm text-muted">Older</span>
-                                <span class="text-link">{props.post.older.title}</span>
-                            </a>
-                        )}
-                        {props.post.newer && (
-                            <a class="flex flex-col gap-1 sm:col-start-2 sm:text-right" href={props.post.newer.href}>
-                                <span class="text-sm text-muted">Newer</span>
-                                <span class="text-link">{props.post.newer.title}</span>
-                            </a>
-                        )}
-                    </nav>
-                )}
-            </article>
-        )}
+        <slot />
     </main>
 </Base>

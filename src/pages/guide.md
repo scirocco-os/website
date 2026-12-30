@@ -22,7 +22,13 @@ Open Install Scirocco from the dock. It asks for the language, the keyboard, the
 
 In the installer choose Install alongside, which shrinks the Windows partition to make room, and pick the system each time the computer starts.
 
-Before that, back up your files, turn off BitLocker and shut Windows down completely.
+Before that, back up your files, turn off BitLocker (Device encryption on Windows Home) and leave Windows with Restart instead of Shut down.
+
+If the clock is wrong in Windows afterwards, run this in Scirocco:
+
+```sh
+timedatectl set-local-rtc 1
+```
 
 ### Encrypting the disk
 

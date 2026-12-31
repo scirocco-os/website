@@ -38,7 +38,12 @@ If you partition by hand, keep `/boot` on its own partition, not encrypted: with
 
 ### In a virtual machine
 
-Turn on 3D acceleration, which Niri needs to start. QEMU with virt-manager works; VirtualBox may show a black screen.
+Niri needs working 3D acceleration: without it the screen stays black after the logo. It is often off in a new virtual machine.
+
+- **virt-manager:** in Video choose Virtio with 3D acceleration, in Display Spice turn on OpenGL and set Listen type to None. It uses QEMU, where Scirocco is tested.
+- **VMware and VirtualBox:** turn on 3D acceleration in the display settings. Some people still get a black screen.
+
+If it stays black, see the [known problems](#known-problems).
 
 ### On an existing Debian
 
@@ -138,6 +143,10 @@ sudo apt update && sudo apt full-upgrade
 - [Dux Shell documentation](https://duxlabs.dev/docs), for the bar, the launcher and the settings.
 
 ## Fix and undo
+
+### Known problems
+
+- **Black screen after the logo:** Niri does not work without 3D acceleration, which a virtual machine often lacks. [Turn it on](#in-a-virtual-machine) or start Scirocco from a USB stick, which leaves the disk alone until you install it. We follow it in [issue 10](https://github.com/scirocco-os/scirocco/issues/10), and Niri has an [open proposal](https://github.com/niri-wm/niri/pull/3959) to do without it.
 
 ### Newer hardware
 

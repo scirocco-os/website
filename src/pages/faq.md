@@ -16,6 +16,10 @@ It helps, but it is not required. The bar, the launcher and the settings work wi
 
 What works with Debian 13 works here too, and the live session is the quickest way to find out. A recent computer may need a [newer kernel](/guide/#newer-hardware), and [NVIDIA cards](/guide/#nvidia-cards) need their own driver.
 
+## Does it work in a virtual machine?
+
+Yes, with [3D acceleration turned on](/guide/#in-a-virtual-machine): without it the screen stays black. On VMware and VirtualBox it may not be enough.
+
 ## Can I keep Windows?
 
 Yes, the installer can make room for Scirocco [next to it](/guide/#next-to-windows), and you pick the system each time the computer starts.

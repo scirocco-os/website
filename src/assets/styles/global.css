@@ -126,6 +126,18 @@
     @apply text-muted;
 }
 
+.prose figure {
+    @apply my-8;
+}
+
+.prose figure img {
+    @apply w-full rounded-[20px] ring-1 ring-line;
+}
+
+.prose figcaption {
+    @apply mt-3 text-sm text-muted;
+}
+
 /* The gold and rose of the light palette are too pale for code. */
 .prose .astro-code span {
     --shiki-light: var(--color-text) !important;

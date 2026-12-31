@@ -14,7 +14,11 @@ export default defineConfig({
             description: 'News about Scirocco: releases, changes and plans.',
             theme: { light: 'rose-pine-dawn', dark: 'rose-pine' },
             ogImage: '/og-image.png',
+            authors: {
+                kasui92: { name: 'Kasui92', url: 'https://lucapattocchio.dev' },
+            },
             blog: {
+                author: 'kasui92',
                 dir: './news',
                 routeBase: '/news',
                 // The pages are in src/pages/news/, in the site's own layout.

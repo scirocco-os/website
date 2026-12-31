@@ -20,6 +20,20 @@ const { post, Content, ownHeading, indexHref, meta } = await getPost(Astro.props
             <p class="text-sm text-muted">
                 <time datetime={post.date.toISOString()}>{formatDay(post.date)}</time>
                 {post.readingTime > 0 && <> · {post.readingTime} min read</>}
+                {post.authors.map(({ name, url }) => {
+                    return (
+                        <>
+                            {' · '}
+                            {url ? (
+                                <a class="text-link" href={url} rel="author">
+                                    {name}
+                                </a>
+                            ) : (
+                                name
+                            )}
+                        </>
+                    )
+                })}
             </p>
             {!ownHeading && <h1 class="page-title">{post.title}</h1>}
         </header>

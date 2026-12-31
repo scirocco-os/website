@@ -14,7 +14,7 @@ interface StageDetails {
     }
 }
 
-const baseVersion = '13.0'
+const baseVersion = '13.0.1'
 const currentStage: Stage = 'final'
 // Ignored by the final release.
 const iteration = 3
@@ -61,7 +61,7 @@ export const release = {
             platform: '64-bit PC',
             url: `${downloadUrl}/scirocco-${fileVersion}-amd64.iso`,
             size: '1.6 GB',
-            sha256: '0dfaf45ef7a69e39d2b3671aae0f40e735896423658f72bb000196a1b3c383c1',
+            sha256: 'eb21033e5b88812dab4e28c642e6c6075955c22f125cd89a910aa2f2d6cd1e08',
         },
         {
             architecture: 'arm64',
@@ -69,7 +69,7 @@ export const release = {
             platform: 'ARM64 with UEFI',
             url: `${downloadUrl}/scirocco-${fileVersion}-arm64.iso`,
             size: '1.5 GB',
-            sha256: '1e06112845f02f37419331e318abe46f9be7bd810bc47dea33e66c355b1caee0',
+            sha256: 'd468a8459e47d93a89c39aeeec365ccbd007c0b1be81fae18ce97bbb71d5e694',
         },
     ],
     checksumsUrl: `${downloadUrl}/SHA256SUMS`,

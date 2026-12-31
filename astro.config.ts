@@ -14,6 +14,7 @@ export default defineConfig({
             description: 'News about Scirocco: releases, changes and plans.',
             theme: { light: 'rose-pine-dawn', dark: 'rose-pine' },
             ogImage: '/og-image.png',
+            ogImageRenderer: './src/og-image.ts',
             authors: {
                 kasui92: { name: 'Kasui92', url: 'https://lucapattocchio.dev' },
             },

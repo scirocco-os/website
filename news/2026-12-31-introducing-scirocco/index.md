@@ -51,7 +51,7 @@ At that point, the name was missing. At first I wanted to give a little nod to t
 
 I had a house in [**Torre Pali**](https://it.wikipedia.org/wiki/Torre_Pali), a small fishing harbour in Salento, in the south of Italy, and my grandfather would sit there, on the veranda, guessing the winds a bit as if he were a compass rose: he looked at the sea and could tell whether it was blowing from the south, the _[scirocco](https://en.wikipedia.org/wiki/Sirocco)_, or from the north. And to me, as I was little, he told the stories of how those two, the cool one and the warm one, used to quarrel with each other.
 
-He actually preferred the _tramontana_ because, as we say in dialect, _’ndrafischa li morti_, it cools down even the dead. But the scirocco came from the sea, and he loved the sea.
+He actually preferred the _tramontana_ because, as we say in dialect, _’ndrafisca li morti_, it cools down even the dead. But the scirocco came from the sea, and he loved the sea.
 
 _I miss you, nonno, and I miss playing cards with you on that veranda._
 

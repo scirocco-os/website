@@ -42,9 +42,26 @@ import { discussionsUrl } from '#lib/links'
 
         <Section id="wallpapers" title="Wallpapers">
             <p slot="intro" class="max-w-[46em] leading-[1.6] text-muted">
-                One set for each codename, in a dark and a light version. Every wallpaper comes as SVG and as PNG in
-                three sizes.
+                Two with the boat of the logo in the wind, and one set for each codename, all in a dark and a light
+                version. Every wallpaper comes as SVG and as PNG in three sizes.
             </p>
+
+            <div class="flex flex-col gap-5">
+                <div class="flex flex-col gap-2">
+                    <h3 class="text-xl font-medium">Wind and Gust</h3>
+                    <p class="max-w-[46em] leading-[1.6] text-muted">
+                        The scirocco is a wind, and here it carries the boat of the logo: quiet in Wind, in full colour
+                        in Gust.
+                    </p>
+                </div>
+
+                <ul class="grid gap-x-12 gap-y-8 sm:grid-cols-2">
+                    <WallpaperCard name="Wind, dark" file="scirocco-wind-dark" />
+                    <WallpaperCard name="Wind, light" file="scirocco-wind-dawn" />
+                    <WallpaperCard name="Gust, dark" file="scirocco-gust-dark" />
+                    <WallpaperCard name="Gust, light" file="scirocco-gust-dawn" />
+                </ul>
+            </div>
 
             <div class="flex flex-col gap-5">
                 <div class="flex flex-col gap-2">

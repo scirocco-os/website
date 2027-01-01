@@ -83,6 +83,15 @@ Every wallpaper:
 - Is flat: plain shapes, soft shadows between layers, light from one side. No text, no fine gradients that band once
   compressed.
 
+### Wind and Gust
+
+The wallpapers of Scirocco itself, not tied to a version: bands of wind that start narrow on the left and open to the
+right, with the boat of the logo, upright and without shadow.
+
+- Wind: the boat large in the centre, the bands behind it in steps close to the background.
+- Gust: the boat on the left, resting on the wind where it is level. The bands take the colours of the logo, with gold
+  the widest of the bright ones, and a soft shadow between them.
+
 ### Torre Pali
 
 The coastal watchtower standing in the sea on the Ionian coast of Salento, with the logo's boat sailing far out.

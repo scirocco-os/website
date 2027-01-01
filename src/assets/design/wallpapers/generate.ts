@@ -37,6 +37,14 @@ interface Scene {
     gull: string
     shadow: string
     shadowOpacity: number
+    windBands: string[]
+    gustBands: GustBand[]
+}
+
+// The offset places the band between the top of the gust, 0, and its bottom, 1.
+interface GustBand {
+    offset: number
+    color: string
 }
 
 interface Wave {
@@ -75,6 +83,14 @@ const BOAT_X = 2860
 const BOAT_Y = HORIZON + 78
 const BOAT_SCALE = 1.5
 
+const WIND_BOAT_SCALE = 8
+const WIND_BOAT_BOTTOM = 1400
+
+// Where the gust is level, so the hull sits flat on it.
+const GUST_BOAT_X = 800
+const GUST_BOAT_SCALE = 7
+const GUST_BOAT_BAND = 1
+
 const DARK: Scene = {
     name: 'dark',
     skyTop: '#191724',
@@ -105,6 +121,19 @@ const DARK: Scene = {
     gull: '#6e6a86',
     shadow: '#000000',
     shadowOpacity: 0.3,
+    windBands: windBands('#191724', '#393552', [0.13, 0.25, 0.4, 0.58, 0.77, 0.58, 0.4, 0.25]),
+    gustBands: [
+        { offset: 0, color: '#1f1d2e' },
+        { offset: 0.15, color: '#26233a' },
+        { offset: 0.29, color: '#312d47' },
+        { offset: 0.41, color: mix('#393552', '#eb6f92', 0.22) },
+        { offset: 0.49, color: mix('#393552', '#eb6f92', 0.62) },
+        { offset: 0.56, color: '#ebbcba' },
+        { offset: 0.61, color: '#f6c177' },
+        { offset: 0.71, color: mix('#393552', '#eb6f92', 0.3) },
+        { offset: 0.8, color: '#2a273f' },
+        { offset: 0.91, color: '#1f1d2e' },
+    ],
 }
 
 const DAWN: Scene = {
@@ -137,6 +166,19 @@ const DAWN: Scene = {
     gull: '#9893a5',
     shadow: '#575279',
     shadowOpacity: 0.14,
+    windBands: windBands('#faf4ed', '#d7827e', [0.035, 0.07, 0.11, 0.155, 0.2, 0.155, 0.11, 0.07]),
+    gustBands: [
+        { offset: 0, color: '#f6eee6' },
+        { offset: 0.15, color: '#f2e9e1' },
+        { offset: 0.29, color: '#e9e3e1' },
+        { offset: 0.41, color: mix('#f2e9e1', '#d7827e', 0.28) },
+        { offset: 0.49, color: mix('#f2e9e1', '#d7827e', 0.75) },
+        { offset: 0.56, color: mix('#f2e9e1', '#d7827e', 0.35) },
+        { offset: 0.61, color: '#ea9d34' },
+        { offset: 0.71, color: mix('#dfdad9', '#b4637a', 0.35) },
+        { offset: 0.8, color: '#dfdad9' },
+        { offset: 0.91, color: '#e9e3e1' },
+    ],
 }
 
 const WAVES: Wave[] = [
@@ -214,6 +256,12 @@ function mix(colorA: string, colorB: string, amount: number) {
     return `#${hex.join('')}`
 }
 
+function windBands(background: string, tint: string, amounts: number[]) {
+    return amounts.map((amount) => {
+        return mix(background, tint, amount)
+    })
+}
+
 function pointAt(points: Point[], index: number): Point {
     const clamped = Math.min(Math.max(index, 0), points.length - 1)
     const point = points[clamped]
@@ -253,15 +301,28 @@ function waveY(x: number, wave: Wave) {
     return wave.top - wave.height * (Math.sin(angle) + 0.25 * Math.sin(2 * angle + 1.2))
 }
 
-function wavePath(wave: Wave) {
+// Everything below the line, down to the bottom of the image.
+function areaBelow(lineY: (x: number) => number) {
     const step = 40
     const points: string[] = []
 
     for (let x = -step; x < WIDTH + 2 * step; x += step) {
-        points.push(`${x} ${waveY(x, wave).toFixed(1)}`)
+        points.push(`${x} ${lineY(x).toFixed(1)}`)
     }
 
     return `M ${points.join(' L ')} L ${WIDTH + 2 * step} ${HEIGHT} L ${-step} ${HEIGHT} Z`
+}
+
+function wavePath(wave: Wave) {
+    return areaBelow((x) => {
+        return waveY(x, wave)
+    })
+}
+
+function shadowFilter(scene: Scene) {
+    return `<filter id="shadow" x="-5%" y="-20%" width="110%" height="140%">
+<feDropShadow dx="0" dy="-4" stdDeviation="18" flood-color="${scene.shadow}" flood-opacity="${scene.shadowOpacity}"/>
+</filter>`
 }
 
 function defs(scene: Scene) {
@@ -285,9 +346,7 @@ function defs(scene: Scene) {
 <stop offset="0" stop-color="#fff" stop-opacity="1"/>
 <stop offset="1" stop-color="#fff" stop-opacity="0"/>
 </linearGradient>
-<filter id="shadow" x="-5%" y="-20%" width="110%" height="140%">
-<feDropShadow dx="0" dy="-4" stdDeviation="18" flood-color="${shadow}" flood-opacity="${opacity}"/>
-</filter>
+${shadowFilter(scene)}
 <filter id="shadow-small" x="-30%" y="-30%" width="160%" height="160%">
 <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="${shadow}" flood-opacity="${opacity}"/>
 </filter>
@@ -482,19 +541,29 @@ function glitter(scene: Scene, top: number, band: number, index: number) {
     return dashes.join('\n')
 }
 
+// In the coordinates of the logo: the hull is centred on x 62 and its bottom is at y 104.
+function boatShapes(scene: Scene) {
+    return (
+        `<rect x="60" y="34" width="5" height="60" rx="2.5" fill="${scene.mast}"/>` +
+        `<path d="M38 44 L98 19 Q102 62 66 88 Q52 66 38 44 Z" fill="${scene.sail}"/>` +
+        `<path d="M33 46 L101 17" fill="none" stroke="${scene.mast}" stroke-width="4" stroke-linecap="round"/>` +
+        `<path d="M26 92 H98 Q94 104 82 104 H40 Q30 104 26 92 Z" fill="${scene.hull}"/>`
+    )
+}
+
 function boat(scene: Scene) {
     const x = BOAT_X - 62.5 * BOAT_SCALE
     const y = BOAT_Y - 104 * BOAT_SCALE
     const transform = `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${BOAT_SCALE})`
 
-    return (
-        `<g transform="${transform}" filter="url(#shadow-small)">` +
-        `<rect x="60" y="34" width="5" height="60" rx="2.5" fill="${scene.mast}"/>` +
-        `<path d="M38 44 L98 19 Q102 62 66 88 Q52 66 38 44 Z" fill="${scene.sail}"/>` +
-        `<path d="M33 46 L101 17" fill="none" stroke="${scene.mast}" stroke-width="4" stroke-linecap="round"/>` +
-        `<path d="M26 92 H98 Q94 104 82 104 H40 Q30 104 26 92 Z" fill="${scene.hull}"/>` +
-        '</g>'
-    )
+    return `<g transform="${transform}" filter="url(#shadow-small)">${boatShapes(scene)}</g>`
+}
+
+function largeBoat(scene: Scene, centerX: number, bottom: number, scale: number) {
+    const x = centerX - 62 * scale
+    const y = bottom - 104 * scale
+
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${scale})">${boatShapes(scene)}</g>`
 }
 
 function waves(scene: Scene) {
@@ -512,9 +581,14 @@ function waves(scene: Scene) {
     return parts
 }
 
-function wallpaper(scene: Scene) {
-    const parts = [
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}">`,
+function svg(parts: string[]) {
+    const open = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}">`
+
+    return `${[open, ...parts, '</svg>'].join('\n')}\n`
+}
+
+function torrePali(scene: Scene) {
+    return svg([
         defs(scene),
         sky(),
         sun(scene),
@@ -525,20 +599,89 @@ function wallpaper(scene: Scene) {
         boat(scene),
         `<g filter="url(#shadow)">${tower(scene)}</g>`,
         ...waves(scene),
-        '</svg>',
+    ])
+}
+
+// From 0 to 1, slow at both ends.
+function ease(amount: number) {
+    const clamped = Math.min(Math.max(amount, 0), 1)
+
+    return clamped * clamped * (3 - 2 * clamped)
+}
+
+function windY(x: number, offset: number) {
+    const progress = x / WIDTH
+    const center = 1500 - 760 * ease(progress) + 130 * Math.sin(progress * 5.4 + 0.4)
+    const spread = 420 + 1250 * ease(progress)
+
+    return center + (offset - 0.1) * spread
+}
+
+function wind(scene: Scene) {
+    const bands = scene.windBands.map((color, index) => {
+        const offset = index / scene.windBands.length
+        const path = areaBelow((x) => {
+            return windY(x, offset)
+        })
+
+        return `<path d="${path}" fill="${color}"/>`
+    })
+
+    return svg([
+        `<rect width="${WIDTH}" height="${HEIGHT}" fill="${scene.skyTop}"/>`,
+        ...bands,
+        largeBoat(scene, WIDTH / 2, WIND_BOAT_BOTTOM, WIND_BOAT_SCALE),
+    ])
+}
+
+function gustY(x: number, offset: number, index: number) {
+    const progress = x / WIDTH
+    const rise = ease((progress - 0.2) / 0.95)
+    const center = 1590 - 760 * rise + 90 * Math.sin(progress * Math.PI * 1.5 + 0.1)
+    const spread = 300 + 1150 * ease(progress * 0.9)
+    const ripple = 22 * Math.sin(progress * 5 + index * 0.55)
+
+    return center + (offset - 0.25) * spread + ripple
+}
+
+function gust(scene: Scene) {
+    const parts = [
+        `<defs>\n${shadowFilter(scene)}\n</defs>`,
+        `<rect width="${WIDTH}" height="${HEIGHT}" fill="${scene.skyTop}"/>`,
     ]
 
-    return `${parts.join('\n')}\n`
+    scene.gustBands.forEach(({ offset, color }, index) => {
+        if (index === GUST_BOAT_BAND) {
+            const waterline = gustY(GUST_BOAT_X, offset, index)
+            parts.push(largeBoat(scene, GUST_BOAT_X, waterline + 14, GUST_BOAT_SCALE))
+        }
+
+        const path = areaBelow((x) => {
+            return gustY(x, offset, index)
+        })
+
+        parts.push(`<path d="${path}" fill="${color}" filter="url(#shadow)"/>`)
+    })
+
+    return svg(parts)
 }
 
 function main() {
     const outputDirectory = process.argv[2] ?? fileURLToPath(new URL('.', import.meta.url))
     mkdirSync(outputDirectory, { recursive: true })
 
-    for (const scene of [DARK, DAWN]) {
-        const path = join(outputDirectory, `scirocco-torre-pali-${scene.name}.svg`)
-        writeFileSync(path, wallpaper(scene))
-        console.log(path)
+    const wallpapers = [
+        { name: 'wind', draw: wind },
+        { name: 'gust', draw: gust },
+        { name: 'torre-pali', draw: torrePali },
+    ]
+
+    for (const { name, draw } of wallpapers) {
+        for (const scene of [DARK, DAWN]) {
+            const path = join(outputDirectory, `scirocco-${name}-${scene.name}.svg`)
+            writeFileSync(path, draw(scene))
+            console.log(path)
+        }
     }
 }
 

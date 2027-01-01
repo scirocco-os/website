@@ -5,10 +5,10 @@ import SunMoon from '@lucide/astro/icons/sun-moon'
 import IconButton from '#components/ui/IconButton.astro'
 ---
 
-<IconButton class="theme-toggle unscripted:hidden" aria-label="Theme: system" title="Theme: system">
-    <SunMoon class="hidden choice-system:block" size={20} aria-hidden="true" />
-    <Sun class="hidden choice-light:block" size={20} aria-hidden="true" />
-    <Moon class="hidden choice-dark:block" size={20} aria-hidden="true" />
+<IconButton class="theme-toggle noscript:hidden" aria-label="Theme: system" title="Theme: system">
+    <SunMoon class="in-data-theme-choice:hidden" size={20} aria-hidden="true" />
+    <Sun class="hidden in-data-[theme-choice=light]:block" size={20} aria-hidden="true" />
+    <Moon class="hidden in-data-[theme-choice=dark]:block" size={20} aria-hidden="true" />
 </IconButton>
 
 <script>
@@ -21,6 +21,15 @@ import IconButton from '#components/ui/IconButton.astro'
 
     function systemTheme(): Theme {
         return systemLight.matches ? 'light' : 'dark'
+    }
+
+    function readChoice() {
+        try {
+            return (localStorage.getItem('theme') ?? undefined) as Theme | undefined
+        } catch {
+            // Storage can be blocked: the choice lasts as long as the page.
+            return root.dataset.themeChoice as Theme | undefined
+        }
     }
 
     function storeChoice(choice: Theme | undefined) {
@@ -59,7 +68,9 @@ import IconButton from '#components/ui/IconButton.astro'
         }
     }
 
-    applyChoice(root.dataset.themeChoice as Theme | undefined)
+    function refresh() {
+        applyChoice(readChoice())
+    }
 
     // Landing on the system's theme follows the system again.
     toggle.addEventListener('click', () => {
@@ -70,9 +81,6 @@ import IconButton from '#components/ui/IconButton.astro'
         applyChoice(choice)
     })
 
-    systemLight.addEventListener('change', () => {
-        if (!root.dataset.themeChoice) {
-            applyChoice(undefined)
-        }
-    })
+    refresh()
+    systemLight.addEventListener('change', refresh)
 </script>

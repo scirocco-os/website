@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import ChevronDown from '@lucide/astro/icons/chevron-down'
+
+interface Props extends HTMLAttributes<'details'> {
+    title: string
+    titleClass?: string
+}
+
+const { title, titleClass, class: className, ...attributes } = Astro.props
+---
+
+<details class:list={['group', className]} {...attributes}>
+    <summary
+        class:list={[
+            'flex min-h-11 cursor-pointer list-none items-center transition [&::-webkit-details-marker]:hidden',
+            titleClass,
+        ]}
+    >
+        {title}
+        <ChevronDown
+            class="shrink-0 text-muted transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+            size={16}
+            aria-hidden="true"
+        />
+    </summary>
+    <slot />
+</details>

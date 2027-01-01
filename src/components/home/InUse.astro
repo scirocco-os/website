@@ -1,6 +1,6 @@
 ---
-import DesktopVideo from '#components/DesktopVideo.astro'
-import Screenshot from '#components/Screenshot.astro'
+import DesktopVideo from '#components/home/DesktopVideo.astro'
+import Screenshot from '#components/ui/Screenshot.astro'
 import Section from '#components/ui/Section.astro'
 
 const halfWidth = '(min-width: 1120px) 512px, (min-width: 768px) calc(50vw - 3rem), calc(100vw - 3rem)'
@@ -13,7 +13,7 @@ const halfWidth = '(min-width: 1120px) 512px, (min-width: 768px) calc(50vw - 3re
                 <Screenshot name="windows" alt="Files and Firefox side by side" />
                 <DesktopVideo />
             </div>
-            <figcaption class="leading-[1.6] text-muted">
+            <figcaption class="text-muted">
                 <span class="font-medium text-text">Windows side by side.</span> A new one opens next to the others, on
                 a strip that scrolls.
             </figcaption>
@@ -21,14 +21,14 @@ const halfWidth = '(min-width: 1120px) 512px, (min-width: 768px) calc(50vw - 3re
 
         <figure class="flex flex-col gap-4">
             <Screenshot name="launcher" alt="The launcher with the installed apps" sizes={halfWidth} />
-            <figcaption class="leading-[1.6] text-muted">
+            <figcaption class="text-muted">
                 <span class="font-medium text-text">One launcher.</span> Apps and files from the same search.
             </figcaption>
         </figure>
 
         <figure class="flex flex-col gap-4">
             <Screenshot name="overview" alt="The overview with two workspaces, one above the other" sizes={halfWidth} />
-            <figcaption class="leading-[1.6] text-muted">
+            <figcaption class="text-muted">
                 <span class="font-medium text-text">The overview.</span> All windows and workspaces at once.
             </figcaption>
         </figure>

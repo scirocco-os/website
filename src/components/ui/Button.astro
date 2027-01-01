@@ -9,6 +9,7 @@ interface Look {
 type Props = Look & ((HTMLAttributes<'a'> & { href: string }) | (HTMLAttributes<'button'> & { href?: undefined }))
 
 const { variant = 'primary', size = 'md', class: className, ...attributes } = Astro.props
+const Element: string = attributes.href === undefined ? 'button' : 'a'
 
 const variants = {
     primary: 'bg-gold text-on-gold hover:brightness-110',
@@ -23,19 +24,13 @@ const sizes = {
 }
 
 const classes = [
-    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium no-underline transition focus-visible:rounded-full',
+    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition',
     variants[variant],
     sizes[size],
     className,
 ]
 ---
 
-{attributes.href !== undefined ? (
-    <a class:list={classes} {...attributes}>
-        <slot />
-    </a>
-) : (
-    <button class:list={classes} type="button" {...attributes}>
-        <slot />
-    </button>
-)}
+<Element class:list={classes} {...attributes}>
+    <slot />
+</Element>

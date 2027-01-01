@@ -13,7 +13,11 @@ const titleId = `${id}-title`
         <h2 id={titleId} class="text-section font-semibold tracking-[-0.01em]">
             {title}
         </h2>
-        <slot name="intro" />
+        {Astro.slots.has('intro') && (
+            <div class="flex max-w-reading flex-col gap-3 text-muted">
+                <slot name="intro" />
+            </div>
+        )}
     </div>
     <slot />
 </section>

@@ -1,0 +1,35 @@
+---
+import type { MarkdownHeading } from 'astro'
+import X from '@lucide/astro/icons/x'
+import TopicList from '#components/guide/TopicList.astro'
+import TopicSearch from '#components/guide/TopicSearch.astro'
+import IconButton from '#components/ui/IconButton.astro'
+
+interface Props {
+    id: string
+    headings: MarkdownHeading[]
+}
+
+const { id, headings } = Astro.props
+---
+
+{/* A popover on phones, opened by a button of the page, and a fixed column on wider screens. */}
+<nav
+    id={id}
+    class="topic-nav phone-panel md:sticky md:top-20 md:-m-1 md:block md:max-h-[calc(100dvh-6rem)] md:self-start md:p-1"
+    aria-label="Topics"
+    popover
+>
+    <TopicSearch>
+        <IconButton class="shrink-0 md:hidden" popovertarget={id} popovertargetaction="hide" aria-label="Close">
+            <X size={20} aria-hidden="true" />
+        </IconButton>
+    </TopicSearch>
+    <TopicList headings={headings} />
+</nav>
+
+<script>
+    import { closePanelAfterUse } from '#lib/panels'
+
+    closePanelAfterUse(document.querySelector<HTMLElement>('.topic-nav')!)
+</script>

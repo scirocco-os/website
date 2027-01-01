@@ -7,20 +7,20 @@ import dawnMp4 from '#assets/videos/scirocco-desktop-dawn.mp4'
 import dawnWebm from '#assets/videos/scirocco-desktop-dawn.webm'
 
 const videos = [
-    { theme: 'light:hidden', webm: darkWebm, mp4: darkMp4 },
-    { theme: 'hidden light:block', webm: dawnWebm, mp4: dawnMp4 },
+    { visibility: 'light:hidden', webm: darkWebm, mp4: darkMp4 },
+    { visibility: 'hidden light:block', webm: dawnWebm, mp4: dawnMp4 },
 ]
 
 // Lies over a screenshot of its first scene, which stays visible until the video starts.
 ---
 
-<div class="desktop-video group absolute inset-0 unscripted:hidden">
-    {videos.map((video) => {
+<div class="desktop-video group absolute inset-0 noscript:hidden">
+    {videos.map(({ visibility, webm, mp4 }) => {
         return (
             <video
                 class:list={[
-                    'size-full rounded-[20px] object-cover opacity-0 transition-opacity duration-300 data-started:opacity-100',
-                    video.theme,
+                    'size-full rounded-frame object-cover opacity-0 transition-opacity duration-300 data-started:opacity-100',
+                    visibility,
                 ]}
                 width="1920"
                 height="1080"
@@ -31,29 +31,25 @@ const videos = [
                 aria-hidden="true"
                 tabindex="-1"
             >
-                <source src={video.webm} type='video/webm; codecs="av01.0.09M.08"' />
-                <source src={video.mp4} type="video/mp4" />
+                <source src={webm} type='video/webm; codecs="av01.0.09M.08"' />
+                <source src={mp4} type="video/mp4" />
             </video>
         )
     })}
 
-    <button
-        class="absolute right-3 bottom-3 inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-base text-muted ring-1 ring-line transition hover:text-text focus-visible:rounded-full"
-        type="button"
-    >
+    <button class="absolute right-3 bottom-3 inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-base text-muted ring-1 ring-line transition hover:text-text">
         <Pause class="hidden group-data-playing:block" size={18} aria-hidden="true" />
         <Play class="group-data-playing:hidden" size={18} aria-hidden="true" />
     </button>
 </div>
 
 <script>
-    const root = document.documentElement
     const player = document.querySelector<HTMLElement>('.desktop-video')!
     const videos = player.querySelectorAll('video')
     const toggle = player.querySelector('button')!
 
     let wantsToPlay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let isOnScreen = false
+    let videoInView: Element | undefined
 
     function setPlaying(isPlaying: boolean) {
         const label = isPlaying ? 'Pause the video' : 'Play the video'
@@ -64,29 +60,44 @@ const videos = [
         toggle.title = label
     }
 
+    async function play(video: HTMLVideoElement) {
+        try {
+            await video.play()
+            video.dataset.started = ''
+        } catch (error) {
+            // Browsers can refuse autoplay, for example to save battery.
+            if (error instanceof DOMException && error.name === 'NotAllowedError') {
+                setPlaying(false)
+            }
+        }
+    }
+
     function update() {
         for (const video of videos) {
-            const belongsToTheme = getComputedStyle(video).display !== 'none'
-
-            // The other theme's video never plays, so it is never downloaded.
-            if (wantsToPlay && isOnScreen && belongsToTheme) {
-                video.play().catch((error: DOMException) => {
-                    // Browsers can refuse autoplay, for example to save battery.
-                    if (error.name === 'NotAllowedError') {
-                        setPlaying(false)
-                    }
-                })
+            if (wantsToPlay && video === videoInView) {
+                play(video)
             } else {
                 video.pause()
             }
         }
     }
 
-    for (const video of videos) {
-        video.addEventListener('playing', () => {
-            video.dataset.started = ''
-        })
-    }
+    // Half in view, so the first scene is not missed while scrolling. The other theme's video
+    // is hidden, so it is never in view and never downloaded.
+    const observer = new IntersectionObserver(
+        (entries) => {
+            for (const { target, isIntersecting } of entries) {
+                if (isIntersecting) {
+                    videoInView = target
+                } else if (target === videoInView) {
+                    videoInView = undefined
+                }
+            }
+
+            update()
+        },
+        { threshold: 0.5 },
+    )
 
     toggle.addEventListener('click', () => {
         setPlaying(!wantsToPlay)
@@ -95,18 +106,10 @@ const videos = [
 
     setPlaying(wantsToPlay)
 
-    // Half in view, so the first scene is not missed while scrolling.
-    const onScreen = new IntersectionObserver(
-        (entries) => {
-            isOnScreen = entries.at(-1)?.isIntersecting ?? false
-            update()
-        },
-        { threshold: 0.5 },
-    )
-
     // After the page, so the images come first.
     window.addEventListener('load', () => {
-        onScreen.observe(player)
-        new MutationObserver(update).observe(root, { attributeFilter: ['class'] })
+        for (const video of videos) {
+            observer.observe(video)
+        }
     })
 </script>

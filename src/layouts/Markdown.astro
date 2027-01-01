@@ -1,53 +1,51 @@
 ---
-import NextSteps from '#components/NextSteps.astro'
+import type { MarkdownLayoutProps } from 'astro'
+import Button from '#components/ui/Button.astro'
 import Base from '#layouts/Base.astro'
-import { fillPackageVersion } from '#lib/release'
 import { splitSections } from '#lib/sections'
 
-interface Props {
-    frontmatter: {
-        title: string
-        description: string
-        // Links at the end of the page, the main one first.
-        next?: { label: string; href: string }[]
-    }
-}
+type Props = MarkdownLayoutProps<{
+    title: string
+    description: string
+    // Links at the end of the page, the main one first.
+    next?: { label: string; href: string }[]
+}>
 
-const { title, description, next } = Astro.props.frontmatter
-
-const content = fillPackageVersion(await Astro.slots.render('default'))
-const { intro, sections, outro } = splitSections(content)
+const { frontmatter, url } = Astro.props
+const { title, description, next = [] } = frontmatter
+const { intro, sections } = splitSections(await Astro.slots.render('default'))
 ---
 
-<Base title={`${title} | Scirocco`} description={description}>
+<Base title={`${title} | Scirocco`} description={description} markdown={`${url}.md`}>
     <main class="page-body">
         <article class="flex flex-col gap-12">
-            <header class="flex flex-col items-start gap-5">
+            <header class="flex flex-col gap-5">
                 <h1 class="page-title">{title}</h1>
-                {intro && (
-                    <div class="max-w-[46em]">
-                        <div class="jaamd-content prose prose-body" set:html={intro} />
-                    </div>
-                )}
+                <div class="jaamd-content max-w-reading" set:html={intro} />
             </header>
 
-            {sections.length > 0 && (
-                <div>
-                    {sections.map((section) => {
+            <div>
+                {sections.map(({ heading, body }) => {
+                    return (
+                        <section class="grid grid-cols-1 gap-x-12 gap-y-4 border-b border-line py-10 first:border-t last:border-b-0 last:pb-0 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                            <div class="jaamd-content md:sticky md:top-24 md:self-start" set:html={heading} />
+                            <div class="jaamd-content" set:html={body} />
+                        </section>
+                    )
+                })}
+            </div>
+
+            {next.length > 0 && (
+                <nav class="flex flex-wrap gap-3" aria-label="Next steps">
+                    {next.map(({ label, href }, index) => {
                         return (
-                            <section class="grid grid-cols-1 gap-x-12 gap-y-4 border-b border-line py-10 first:border-t last:border-b-0 last:pb-0 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-                                <div class="md:sticky md:top-24 md:self-start">
-                                    <div class="jaamd-content prose prose-heading" set:html={section.heading} />
-                                </div>
-                                <div class="jaamd-content prose prose-body" set:html={section.body} />
-                            </section>
+                            <Button href={href} variant={index === 0 ? 'primary' : 'outline'}>
+                                {label}
+                            </Button>
                         )
                     })}
-                </div>
+                </nav>
             )}
-
-            {outro && <div class="jaamd-content prose prose-body" set:html={outro} />}
-            {next && <NextSteps links={next} />}
         </article>
     </main>
 </Base>

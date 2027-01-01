@@ -3,9 +3,6 @@ import sharp from 'sharp'
 
 export type ScreenshotTheme = 'dark' | 'dawn'
 
-export const screenshotWidths = [640, 1120, 1680, 2240]
-export const fullWidthSizes = '(min-width: 1120px) 1072px, calc(100vw - 3rem)'
-
 const screenshots = import.meta.glob<ImageMetadata>('/src/assets/screenshots/*.png', {
     import: 'default',
     eager: true,

@@ -1,0 +1,63 @@
+---
+import Button from '#components/ui/Button.astro'
+import Disclosure from '#components/ui/Disclosure.astro'
+import { release } from '#lib/release'
+
+const { images, checksumsUrl } = release
+---
+
+<div class="download-options flex flex-col items-start gap-4 rounded-frame p-6 ring-1 ring-line">
+    <fieldset class="flex rounded-full p-0.5 ring-1 ring-line">
+        <legend class="sr-only">Architecture</legend>
+        {images.map(({ architecture, label }, index) => {
+            return (
+                <label class="inline-flex min-h-10 cursor-pointer items-center rounded-full px-4 text-sm font-medium text-muted transition hover:text-text has-checked:bg-overlay has-checked:text-text has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-text">
+                    <input
+                        class="sr-only"
+                        type="radio"
+                        name="architecture"
+                        value={architecture}
+                        checked={index === 0}
+                    />
+                    {label}
+                </label>
+            )
+        })}
+    </fieldset>
+
+    {images.map(({ architecture, platform, url, size, sha256 }) => {
+        return (
+            <div class="download-image flex w-full flex-col items-start gap-3" data-architecture={architecture}>
+                <Button href={url} size="lg">
+                    Download the ISO
+                </Button>
+                <p class="text-sm text-muted">
+                    {platform} · {size}
+                </p>
+
+                <Disclosure
+                    class="w-full text-sm text-muted"
+                    title="Verify the download"
+                    titleClass="w-fit gap-1.5 hover:text-text"
+                >
+                    <div class="flex flex-col gap-3 rounded-2xl px-4 py-3 ring-1 ring-line">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs">SHA-256</span>
+                            <span class="font-mono text-xs break-all text-text select-all">{sha256}</span>
+                        </div>
+                        <a class="w-fit text-xs text-link" href={checksumsUrl}>
+                            SHA256SUMS
+                        </a>
+                    </div>
+                </Disclosure>
+            </div>
+        )
+    })}
+</div>
+
+<style>
+    .download-options:has(input[value='amd64']:checked) .download-image:not([data-architecture='amd64']),
+    .download-options:has(input[value='arm64']:checked) .download-image:not([data-architecture='arm64']) {
+        display: none;
+    }
+</style>

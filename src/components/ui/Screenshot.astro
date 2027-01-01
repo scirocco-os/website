@@ -1,0 +1,72 @@
+---
+import { getImage, Image } from 'astro:assets'
+import { findScreenshot, tinyPreview, type ScreenshotTheme } from '#lib/screenshots'
+
+interface Props {
+    name: string
+    alt: string
+    sizes?: string
+    // For the picture a page opens with.
+    priority?: boolean
+}
+
+const { name, alt, sizes = '(min-width: 1120px) 1072px, calc(100vw - 3rem)', priority = false } = Astro.props
+
+const format = 'avif'
+const widths = [640, 1120, 1680, 2240]
+
+// Starts the download ahead of the page's other files, over a tiny preview of the picture.
+async function prepare(theme: ScreenshotTheme) {
+    const image = await getImage({ src: findScreenshot(name, theme), format, widths, sizes })
+    const preview = await tinyPreview(name, theme)
+
+    return { srcset: image.srcSet.attribute, previewStyle: `background: center / cover url(${preview})` }
+}
+
+const versions = [
+    {
+        theme: 'dark' as const,
+        alt: `${alt}, in the dark theme`,
+        visibility: 'light:hidden',
+        media: '(prefers-color-scheme: dark)',
+    },
+    {
+        theme: 'dawn' as const,
+        alt: `${alt}, in the light theme`,
+        visibility: 'hidden light:block',
+        media: '(prefers-color-scheme: light)',
+    },
+]
+
+// Lazy loading keeps the hidden theme's screenshot from downloading.
+---
+
+{versions.map(async ({ theme, alt, visibility, media }) => {
+    const prepared = priority ? await prepare(theme) : undefined
+
+    return (
+        <>
+            {prepared && (
+                <link
+                    rel="preload"
+                    as="image"
+                    type="image/avif"
+                    imagesrcset={prepared.srcset}
+                    imagesizes={sizes}
+                    media={media}
+                    fetchpriority="high"
+                />
+            )}
+            <Image
+                class:list={['media-frame', visibility]}
+                style={prepared?.previewStyle}
+                src={findScreenshot(name, theme)}
+                alt={alt}
+                format={format}
+                widths={widths}
+                sizes={sizes}
+                loading="lazy"
+            />
+        </>
+    )
+})}

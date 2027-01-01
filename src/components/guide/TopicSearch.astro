@@ -1,0 +1,137 @@
+---
+import Search from '@lucide/astro/icons/search'
+import { discordUrl, discussionsUrl } from '#lib/links'
+
+// The slot is beside the field. While searching, the nav around it has data-searching.
+---
+
+<div class="mb-4 flex items-center justify-end gap-2 noscript:md:hidden">
+    <form class="topic-search relative grow noscript:hidden" role="search">
+        <Search
+            class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
+            size={18}
+            aria-hidden="true"
+        />
+        <input
+            class="min-h-11 w-full rounded-full border border-line bg-surface pr-4 pl-11 placeholder:text-muted"
+            type="search"
+            aria-label="Search the guide"
+            placeholder="Search the guide"
+            autocomplete="off"
+            enterkeyhint="go"
+        />
+    </form>
+    <slot />
+</div>
+
+<p class="topic-count sr-only" role="status"></p>
+<ul class="topic-results flex flex-col gap-1" hidden></ul>
+<p class="topic-empty text-muted" hidden>
+    Nothing found. Ask in the{' '}
+    <a class="text-link" href={discussionsUrl}>
+        discussions
+    </a>{' '}
+    or on{' '}
+    <a class="text-link" href={discordUrl}>
+        Discord
+    </a>
+    .
+</p>
+
+<template class="topic-result">
+    <li>
+        <a class="group flex min-h-11 flex-col justify-center gap-1 py-1.5">
+            <span class="result-title font-medium transition group-hover:text-muted"></span>
+            <span class="line-clamp-2 text-sm leading-normal text-muted">
+                <mark class="bg-transparent font-medium text-text"></mark>
+            </span>
+        </a>
+    </li>
+</template>
+
+<script>
+    import { findExcerpt, findTopics, readQuery, type Query, type Topic } from '#lib/topic-search'
+
+    interface PageTopic extends Topic {
+        href: string
+    }
+
+    const form = document.querySelector<HTMLFormElement>('.topic-search')!
+    const input = form.querySelector('input')!
+    const nav = form.closest('nav')!
+    const count = nav.querySelector<HTMLElement>('.topic-count')!
+    const resultList = nav.querySelector<HTMLElement>('.topic-results')!
+    const resultTemplate = nav.querySelector<HTMLTemplateElement>('.topic-result')!
+    const emptyMessage = nav.querySelector<HTMLElement>('.topic-empty')!
+
+    const headings = [...document.querySelectorAll('main h3')]
+
+    const topics = headings.map((heading): PageTopic => {
+        return { href: `#${heading.id}`, title: heading.textContent.trim(), sentences: readSentences(heading) }
+    })
+
+    // The text below a heading, up to the next one.
+    function readSentences(heading: Element) {
+        const blocks: string[] = []
+        let element = heading.nextElementSibling
+
+        while (element instanceof HTMLElement && !element.matches('h3')) {
+            blocks.push(element.innerText)
+            element = element.nextElementSibling
+        }
+
+        const text = blocks.join('\n').replaceAll('\t', ' ')
+
+        return text.split(/\n+|(?<=[.!?])\s+/)
+    }
+
+    function createResult(topic: PageTopic, query: Query) {
+        const result = resultTemplate.content.cloneNode(true) as DocumentFragment
+        const match = result.querySelector('mark')!
+        const excerpt = findExcerpt(topic, query)
+
+        result.querySelector('a')!.href = topic.href
+        result.querySelector('.result-title')!.textContent = topic.title
+
+        if (excerpt) {
+            match.textContent = excerpt.match
+            match.before(excerpt.before)
+            match.after(excerpt.after)
+        } else {
+            match.parentElement!.remove()
+        }
+
+        return result
+    }
+
+    function search() {
+        const query = readQuery(input.value)
+        const isSearching = query.length > 0
+        const found = isSearching ? findTopics(topics, query) : []
+
+        const results = found.map((topic) => {
+            return createResult(topic, query)
+        })
+
+        nav.toggleAttribute('data-searching', isSearching)
+        resultList.replaceChildren(...results)
+        resultList.hidden = found.length === 0
+        emptyMessage.hidden = !isSearching || found.length > 0
+        count.textContent = isSearching ? `Topics found: ${found.length}` : ''
+    }
+
+    input.addEventListener('input', search)
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault()
+        resultList.querySelector('a')?.click()
+    })
+
+    // Opened again, it starts from the topics.
+    nav.addEventListener('toggle', () => {
+        if (!nav.matches(':popover-open')) {
+            form.reset()
+            search()
+        }
+    })
+</script>

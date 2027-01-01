@@ -1,134 +1,108 @@
-export interface SearchableTopic {
+export interface Topic {
     title: string
     sentences: string[]
 }
 
-export interface Excerpt {
+interface Excerpt {
     before: string
     match: string
     after: string
 }
 
-type WordTest = (word: string, queryWord: string) => boolean
+// The patterns that find each word, as a whole word and at the start of one.
+export type Query = {
+    whole: RegExp
+    start: RegExp
+}[]
 
-const wordPattern = /[\p{L}\p{N}-]+/gu
+const letter = '[\\p{L}\\p{N}]'
 // How much of a sentence to keep before the word found.
 const excerptLead = 30
 
-function joinHyphens(word: string) {
-    return word.replaceAll('-', '')
-}
+export function readQuery(text: string): Query {
+    const words = text.replaceAll('-', '').match(new RegExp(`${letter}+`, 'gu')) ?? []
 
-// "Wi-Fi" gives wi, fi and wifi.
-function wordForms(word: string) {
-    const lowercase = word.toLowerCase()
+    return words.map((word) => {
+        // "wifi" finds "Wi-Fi" too.
+        const pattern = `(?<!${letter})${[...word].join('-?')}`
 
-    return [...lowercase.split('-'), joinHyphens(lowercase)]
-}
-
-function isSame(word: string, queryWord: string) {
-    return wordForms(word).includes(queryWord)
-}
-
-function isStart(word: string, queryWord: string) {
-    return wordForms(word).some((form) => {
-        return form.startsWith(queryWord)
+        return {
+            whole: new RegExp(`${pattern}(?!${letter})`, 'iu'),
+            start: new RegExp(`${pattern}(${letter}|-)*`, 'iu'),
+        }
     })
 }
 
-function countFound(text: string, queryWords: string[], test: WordTest) {
-    const words = text.match(wordPattern) ?? []
+// How well the text answers each word of the query. A whole word counts a little more than the start of one.
+function scoreText(text: string, query: Query): number[] {
+    return query.map(({ whole, start }) => {
+        if (whole.test(text)) {
+            return 1.1
+        }
 
-    const found = queryWords.filter((queryWord) => {
-        return words.some((word) => {
-            return test(word, queryWord)
-        })
+        return start.test(text) ? 1 : 0
     })
-
-    return found.length
 }
 
-function hasAll(text: string, queryWords: string[], test: WordTest) {
-    return countFound(text, queryWords, test) === queryWords.length
+function hasAll(text: string, query: Query) {
+    return !scoreText(text, query).includes(0)
 }
 
-// Lower is better, undefined is not found.
-function rankTopic(topic: SearchableTopic, queryWords: string[]) {
-    if (hasAll(topic.title, queryWords, isStart)) {
-        return 0
+// 0 is not found: a topic needs every word of the query.
+function scoreTopic({ title, sentences }: Topic, query: Query) {
+    if (hasAll(title, query)) {
+        return 2
     }
 
-    const text = [topic.title, ...topic.sentences].join('\n')
-
-    if (hasAll(text, queryWords, isSame)) {
-        return 1
-    }
-
-    return hasAll(text, queryWords, isStart) ? 2 : undefined
+    return Math.min(...scoreText([title, ...sentences].join('\n'), query))
 }
 
-export function splitQuery(query: string) {
-    const words = query.toLowerCase().match(wordPattern) ?? []
-
-    return words.map(joinHyphens).filter(Boolean)
+function scoreSentence(sentence: string, query: Query) {
+    return scoreText(sentence, query).reduce((total, score) => {
+        return total + score
+    }, 0)
 }
 
-// The topics with every word of the query, best first.
-export function findTopics<Topic extends SearchableTopic>(topics: Topic[], queryWords: string[]) {
-    const ranked = topics.flatMap((topic) => {
-        const rank = rankTopic(topic, queryWords)
-
-        return rank === undefined ? [] : [{ topic, rank }]
+// Best first.
+export function findTopics<FoundTopic extends Topic>(topics: FoundTopic[], query: Query) {
+    const found = topics.filter((topic) => {
+        return scoreTopic(topic, query) > 0
     })
 
-    ranked.sort((first, second) => {
-        return first.rank - second.rank
-    })
-
-    return ranked.map(({ topic }) => {
-        return topic
+    return found.toSorted((first, second) => {
+        return scoreTopic(second, query) - scoreTopic(first, query)
     })
 }
 
 // The sentence that explains why a topic was found, unless its title does.
-export function findExcerpt(topic: SearchableTopic, queryWords: string[]): Excerpt | undefined {
-    if (hasAll(topic.title, queryWords, isStart)) {
+export function findExcerpt({ title, sentences }: Topic, query: Query): Excerpt | undefined {
+    if (hasAll(title, query)) {
         return undefined
     }
 
-    let bestSentence = ''
-    let bestScore = 0
+    const [sentence = ''] = sentences.toSorted((first, second) => {
+        return scoreSentence(second, query) - scoreSentence(first, query)
+    })
 
-    for (const sentence of topic.sentences) {
-        const score =
-            countFound(sentence, queryWords, isStart) +
-            countFound(sentence, queryWords, isSame) / (queryWords.length + 1)
-
-        if (score > bestScore) {
-            bestSentence = sentence
-            bestScore = score
-        }
-    }
-
-    const words = [...bestSentence.matchAll(wordPattern)]
-
-    const found = [isSame, isStart].flatMap((test) => {
-        return words.filter(([word]) => {
-            return queryWords.some((queryWord) => {
-                return test(word, queryWord)
-            })
-        })
-    })[0]
+    const wholeWords = query.map(({ whole }) => {
+        return whole.exec(sentence)
+    })
+    const starts = query.map(({ start }) => {
+        return start.exec(sentence)
+    })
+    const found = [...wholeWords, ...starts].find(Boolean)
 
     if (!found) {
         return undefined
     }
 
     const [match] = found
-    const before = bestSentence.slice(0, found.index)
-    const after = bestSentence.slice(found.index + match.length)
 
-    return { before: shortenLead(before), match, after }
+    return {
+        before: shortenLead(sentence.slice(0, found.index)),
+        match,
+        after: sentence.slice(found.index + match.length),
+    }
 }
 
 function shortenLead(text: string) {

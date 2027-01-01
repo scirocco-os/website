@@ -1,18 +1,17 @@
 ---
-import Desktop from '#components/Desktop.astro'
-import DesktopPreload from '#components/DesktopPreload.astro'
-import Download from '#components/Download.astro'
-import Hero from '#components/Hero.astro'
-import Inside from '#components/Inside.astro'
-import InUse from '#components/InUse.astro'
+import Download from '#components/home/Download.astro'
+import Hero from '#components/home/Hero.astro'
+import Inside from '#components/home/Inside.astro'
+import InUse from '#components/home/InUse.astro'
 import Base from '#layouts/Base.astro'
 ---
 
-<Base>
-    <DesktopPreload slot="preload" />
+<Base
+    title="Scirocco: a modern Linux desktop on solid ground"
+    description="Scirocco brings the Niri compositor and Dux Shell to Debian 13 stable, ready from the first boot."
+>
     <main class="pb-16">
         <Hero />
-        <Desktop />
         <Inside />
         <InUse />
         <Download />

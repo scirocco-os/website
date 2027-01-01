@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 import { repositoryUrl } from '#lib/links'
+import { markdownPages } from '#lib/markdown-pages'
 import { release } from '#lib/release'
 
 // Replaces JAAMD's root llms.txt, which lists only the news.
@@ -20,6 +21,18 @@ function downloadSection() {
     return lines
 }
 
+function pagesSection() {
+    const markdownLinks = markdownPages.map(({ title, path, description }) => {
+        return `- [${title}](${absolute(path)}): ${description}`
+    })
+
+    return [
+        `- [Home](${absolute('/')}): What Scirocco is and the download.`,
+        ...markdownLinks,
+        `- [Design](${absolute('/design/')}): The logo and the wallpapers to download, as SVG and PNG.`,
+    ]
+}
+
 export const GET: APIRoute = () => {
     const blocks = [
         '# Scirocco',
@@ -28,18 +41,11 @@ export const GET: APIRoute = () => {
         '## Download',
         ...downloadSection(),
         '## Pages',
-        [
-            `- [Home](${absolute('/')}): what Scirocco is and the download.`,
-            `- [User guide](${absolute('/guide.md')}): what to know before installing, installing, adding it to an existing Debian, first steps, apps, updates, newer hardware, snapshots, removing Scirocco.`,
-            `- [About](${absolute('/about.md')}): what Scirocco is made of, what it adds and credits.`,
-            `- [Manifesto](${absolute('/manifesto.md')}): why Scirocco exists and the ideas behind it.`,
-            `- [Design](${absolute('/design/')}): the logo and the wallpapers to download, as SVG and PNG.`,
-            `- [Design guidelines](${absolute('/design/guidelines.md')}): how Scirocco looks: logo, colours, type, wallpapers.`,
-        ].join('\n'),
+        pagesSection().join('\n'),
         '## News',
-        `- [News](${absolute('/news/llms.txt')}): releases, changes and plans, one post at a time.`,
+        `- [News](${absolute('/news/llms.txt')}): Releases, changes and plans, one post at a time.`,
         '## Optional',
-        `- [Every news post](${absolute('/news/llms-full.txt')}): the full text of all the news.`,
+        `- [Every news post](${absolute('/news/llms-full.txt')}): The full text of all the news.`,
     ]
 
     return new Response(`${blocks.join('\n\n')}\n`, {

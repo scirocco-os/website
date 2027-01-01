@@ -15,5 +15,5 @@ export default defineConfig({
         sortSideEffects: false,
     },
     astro: {},
-    ignorePatterns: ['src/assets/design/**/*.svg', 'src/assets/design/*.html', 'pnpm-lock.yaml'],
+    ignorePatterns: ['src/assets/design/**/*.svg', 'pnpm-lock.yaml'],
 })

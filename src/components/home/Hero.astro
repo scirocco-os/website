@@ -1,0 +1,47 @@
+---
+import GithubLogo from '#assets/brands/github.svg'
+import Button from '#components/ui/Button.astro'
+import Screenshot from '#components/ui/Screenshot.astro'
+import { downloadHref, repositoryUrl } from '#lib/links'
+---
+
+<section class="pb-16" aria-labelledby="hero-title">
+    <div class="flex flex-col items-center gap-[clamp(1.75rem,3.5vw,2.5rem)] pt-[clamp(2.5rem,6vw,4.5rem)] pb-[clamp(2.5rem,5vw,3.5rem)] text-center">
+        <h1 id="hero-title" class="flex flex-col items-center font-semibold tracking-[-0.02em]">
+            <span class="text-[clamp(40px,6.5vw,72px)] leading-[1.02]">Modern Desktop</span>{' '}
+            <span class="my-[0.15em] text-[clamp(20px,2.5vw,28px)] leading-none font-medium text-muted">on</span>{' '}
+            <span class="ground text-[clamp(40px,6.5vw,72px)] leading-[1.02]">Solid Ground</span>
+        </h1>
+
+        <div class="flex flex-wrap justify-center gap-3">
+            <Button href={downloadHref} size="lg">Download</Button>
+            <Button href={repositoryUrl} size="lg" variant="outline">
+                <GithubLogo width={20} height={20} aria-hidden="true" />
+                GitHub
+            </Button>
+        </div>
+    </div>
+
+    <Screenshot
+        name="desktop"
+        alt="The Scirocco desktop with the Dux Shell bar, the Torre Pali wallpaper and the dock"
+        priority
+    />
+</section>
+
+<style>
+    .ground {
+        position: relative;
+    }
+
+    /* A text underline cannot have rounded ends. */
+    .ground::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        top: 1.04em;
+        height: 0.09em;
+        border-radius: 1em;
+        background-color: var(--color-gold);
+    }
+</style>

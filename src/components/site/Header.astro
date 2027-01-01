@@ -2,8 +2,8 @@
 import Menu from '@lucide/astro/icons/menu'
 import X from '@lucide/astro/icons/x'
 import GithubLogo from '#assets/brands/github.svg'
-import Logo from '#components/Logo.astro'
-import ThemeToggle from '#components/ThemeToggle.astro'
+import Logo from '#components/site/Logo.astro'
+import ThemeToggle from '#components/site/ThemeToggle.astro'
 import Button from '#components/ui/Button.astro'
 import IconButton from '#components/ui/IconButton.astro'
 import { downloadHref, repositoryUrl } from '#lib/links'
@@ -16,7 +16,7 @@ const links = [
 
 const menuId = 'menu'
 const linkClass =
-    'flex min-h-11 items-center rounded-full font-medium text-muted transition hover:text-text focus-visible:rounded-full aria-[current=page]:text-text md:px-3 md:text-[15px]'
+    'flex min-h-11 items-center rounded-full font-medium text-muted transition hover:text-text aria-[current=page]:text-text md:px-3 md:text-[15px]'
 ---
 
 <header class="site-header sticky top-0 z-10 border-b border-line bg-base">

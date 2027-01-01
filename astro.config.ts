@@ -1,4 +1,3 @@
-import sitemap from '@astrojs/sitemap'
 import site from '@jaamd/site'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, fontProviders } from 'astro/config'
@@ -12,13 +11,11 @@ export default defineConfig({
         '/faq': '/guide/#before-you-start',
     },
     integrations: [
-        sitemap(),
         site({
             title: 'Scirocco',
             description: 'News about Scirocco: releases, changes and plans.',
             theme: { light: 'rose-pine-dawn', dark: 'rose-pine' },
-            ogImage: '/og-image.png',
-            ogImageRenderer: './src/og-image.ts',
+            ogImageRenderer: './src/lib/social-card.ts',
             authors: {
                 kasui92: { name: 'Kasui92', url: 'https://lucapattocchio.dev' },
             },
@@ -26,7 +23,7 @@ export default defineConfig({
                 author: 'kasui92',
                 dir: './news',
                 routeBase: '/news',
-                // The pages are in src/pages/news/, in the site's own layout.
+                // The pages are in src/pages/news/.
                 pages: false,
                 editLink: false,
             },
@@ -43,6 +40,8 @@ export default defineConfig({
             fallbacks: ['system-ui', 'sans-serif'],
         },
     ],
+    // Most of the build goes into drawing the wallpapers, each on one core.
+    build: { concurrency: 4 },
     vite: {
         plugins: [tailwindcss()],
     },

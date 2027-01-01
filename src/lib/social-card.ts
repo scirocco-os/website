@@ -1,4 +1,4 @@
-import type { OgImagePage, OgImageRenderer } from '@jaamd/site'
+import type { OgImageRenderer } from '@jaamd/site'
 import outfitMedium from '@fontsource/outfit/files/outfit-latin-500-normal.woff?inline'
 import outfitSemibold from '@fontsource/outfit/files/outfit-latin-600-normal.woff?inline'
 import satori from 'satori'
@@ -6,8 +6,7 @@ import sharp from 'sharp'
 import logoSvg from '#assets/design/logo/scirocco-icon-dark.svg?raw'
 import wallpaperSvg from '#assets/design/wallpapers/scirocco-torre-pali-dark.svg?raw'
 
-// The social card of each news page: public/og-image.png with the page's title in place of the tagline.
-// Its layout is the one of src/assets/design/og-image.html.
+// The picture a page shows when it is shared: the wallpaper, with a title.
 
 const width = 1200
 const height = 630
@@ -106,7 +105,7 @@ function drawText(title: string) {
     return satori(card, { width, height, fonts })
 }
 
-const render: OgImageRenderer = async ({ title }: OgImagePage) => {
+export async function drawSocialCard(title: string) {
     background ??= drawBackground()
 
     const text = await drawText(title)
@@ -118,4 +117,9 @@ const render: OgImageRenderer = async ({ title }: OgImagePage) => {
         .toBuffer()
 }
 
-export default render
+// JAAMD draws one for each news page.
+const renderNewsCard: OgImageRenderer = ({ title }) => {
+    return drawSocialCard(title)
+}
+
+export default renderNewsCard

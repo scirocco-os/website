@@ -1,22 +1,18 @@
 ---
-import type { MarkdownHeading } from 'astro'
+import type { MarkdownLayoutProps } from 'astro'
 import List from '@lucide/astro/icons/list'
-import TopicNav from '#components/TopicNav.astro'
+import TopicNav from '#components/guide/TopicNav.astro'
 import Button from '#components/ui/Button.astro'
 import Base from '#layouts/Base.astro'
 import { fillPackageVersion } from '#lib/release'
 import { splitSections } from '#lib/sections'
-import { groupTopics } from '#lib/topics'
 
-interface Props {
-    frontmatter: {
-        title: string
-        description: string
-    }
-    headings: MarkdownHeading[]
-}
+type Props = MarkdownLayoutProps<{
+    title: string
+    description: string
+}>
 
-const { frontmatter, headings } = Astro.props
+const { frontmatter, headings, url } = Astro.props
 const { title, description } = frontmatter
 
 const content = fillPackageVersion(await Astro.slots.render('default'))
@@ -24,7 +20,7 @@ const { intro, sections } = splitSections(content)
 const topicsId = 'topics'
 ---
 
-<Base title={`${title} | Scirocco`} description={description}>
+<Base title={`${title} | Scirocco`} description={description} markdown={`${url}.md`}>
     <main class="page-body">
         {/* Without height, it stays at the bottom of the screen up to the end of the guide. */}
         <div class="sticky top-[calc(100dvh-4rem)] z-10 flex h-0 items-start justify-end md:hidden">
@@ -34,20 +30,20 @@ const topicsId = 'topics'
             </Button>
         </div>
 
-        <header class="flex flex-col items-start gap-5">
+        <header class="flex flex-col gap-5">
             <h1 class="page-title">{title}</h1>
-            <div class="jaamd-content prose prose-body" set:html={intro} />
+            <div class="jaamd-content" set:html={intro} />
         </header>
 
         <div class="mt-12 grid grid-cols-1 gap-x-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-            <TopicNav id={topicsId} groups={groupTopics(headings)} />
+            <TopicNav id={topicsId} headings={headings} />
 
             <article class="border-t border-line">
-                {sections.map((section) => {
+                {sections.map(({ heading, body }) => {
                     return (
                         <section class="flex flex-col gap-4 border-b border-line py-10 last:border-b-0 last:pb-0">
-                            <div class="jaamd-content prose prose-heading" set:html={section.heading} />
-                            <div class="jaamd-content prose prose-body" set:html={section.body} />
+                            <div class="jaamd-content" set:html={heading} />
+                            <div class="jaamd-content" set:html={body} />
                         </section>
                     )
                 })}

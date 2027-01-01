@@ -1,58 +1,39 @@
 import { releasesUrl } from '#lib/links'
 
-type Stage = 'alpha' | 'rc' | 'final'
+// As in the tag and in the names of the files: 13.1, 13.1-rc2 or 13.1-alpha1.
+const fileVersion = '13.0.1'
 
-interface StageDetails {
-    version: string
-    // As in the names of the tag and of the files.
-    fileVersion: string
-    // As in the names of the Debian packages.
-    packageVersion: string
-    notice?: {
-        name: string
-        advice: string
-    }
+interface Stage {
+    label: string
+    name: string
+    advice: string
 }
 
-const baseVersion = '13.0.1'
-const currentStage: Stage = 'final'
-// Ignored by the final release.
-const iteration = 3
-
-const stages: Record<Stage, StageDetails> = {
+const stages: Record<string, Stage> = {
     alpha: {
-        version: `${baseVersion} Alpha ${iteration}`,
-        fileVersion: `${baseVersion}-alpha${iteration}`,
-        packageVersion: `${baseVersion}~alpha${iteration}`,
-        notice: {
-            name: 'an alpha release',
-            advice: 'for testing, not yet for everyday use',
-        },
+        label: 'Alpha',
+        name: 'an alpha release',
+        advice: 'for testing, not yet for everyday use',
     },
     rc: {
-        version: `${baseVersion} RC ${iteration}`,
-        fileVersion: `${baseVersion}-rc${iteration}`,
-        packageVersion: `${baseVersion}~rc${iteration}`,
-        notice: {
-            name: 'a release candidate',
-            advice: 'in its last tests before the final release',
-        },
-    },
-    final: {
-        version: baseVersion,
-        fileVersion: baseVersion,
-        packageVersion: baseVersion,
+        label: 'RC',
+        name: 'a release candidate',
+        advice: 'in its last tests before the final release',
     },
 }
 
-const { version, fileVersion, packageVersion, notice } = stages[currentStage]
+const [finalVersion, stageName = '', iteration] = fileVersion.split(/-([a-z]+)/)
+const stage = stages[stageName]
+
+// Debian sorts 13.1~rc2 before 13.1.
+const packageVersion = fileVersion.replace('-', '~')
 const downloadUrl = `${releasesUrl}/download/v${fileVersion}`
 
 export const release = {
     series: '13',
     codename: 'Torre Pali',
-    version,
-    stage: notice,
+    version: stage ? `${finalVersion} ${stage.label} ${iteration}` : fileVersion,
+    stage,
     // The first image is the default choice.
     images: [
         {

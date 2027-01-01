@@ -1,25 +1,22 @@
 ---
+import type { PageMeta } from '@jaamd/site/blog'
+import Meta from '@jaamd/site/Meta.astro'
 import { Font } from 'astro:assets'
-import Footer from '#components/Footer.astro'
-import Header from '#components/Header.astro'
-import StageNotice from '#components/StageNotice.astro'
+import Footer from '#components/site/Footer.astro'
+import Header from '#components/site/Header.astro'
+import StageNotice from '#components/site/StageNotice.astro'
 import '#assets/styles/global.css'
 
-interface Props {
-    title?: string
-    description?: string
-    noindex?: boolean
+type Props = PageMeta
+
+// For the pages without a card of their own.
+const siteCard = {
+    image: '/og-image.png',
+    imageAlt: "Scirocco: Torre Pali at sunset, with the title 'A modern desktop on solid ground.'",
+    imageSize: { width: 1200, height: 630 },
 }
 
-const {
-    title = 'Scirocco: a modern Linux desktop on solid ground',
-    description = 'Scirocco brings the Niri compositor and Dux Shell to Debian 13 stable, ready from the first boot.',
-    noindex = false,
-} = Astro.props
-
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
-const ogImageUrl = new URL('/og-image.png', Astro.site)
-const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern desktop on solid ground.'"
+const meta = Astro.props.image ? Astro.props : { ...Astro.props, ...siteCard }
 ---
 
 <html lang="en">
@@ -33,51 +30,28 @@ const ogImageAlt = "Scirocco: Torre Pali at sunset, with the title 'A modern des
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <Font cssVariable="--font-outfit" preload />
-        <slot name="preload" />
-
-        <slot name="head">
-            <title>{title}</title>
-            <meta name="description" content={description} />
-            {noindex && <meta name="robots" content="noindex" />}
-            <link rel="canonical" href={canonicalUrl} />
-            <meta property="og:type" content="website" />
-            <meta property="og:site_name" content="Scirocco" />
-            <meta property="og:locale" content="en_US" />
-            <meta property="og:url" content={canonicalUrl} />
-            <meta property="og:title" content={title} />
-            <meta property="og:description" content={description} />
-            <meta property="og:image" content={ogImageUrl} />
-            <meta property="og:image:type" content="image/png" />
-            <meta property="og:image:width" content="1200" />
-            <meta property="og:image:height" content="630" />
-            <meta property="og:image:alt" content={ogImageAlt} />
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:image:alt" content={ogImageAlt} />
-        </slot>
+        <title>{meta.title}</title>
+        <Meta {...meta} />
 
         <script is:inline>
             // Before the first paint, so the theme never flashes.
-            ;(function () {
+            {
                 const root = document.documentElement
-                let storedTheme = null
+                const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
+                let choice = null
 
                 try {
-                    storedTheme = localStorage.getItem('theme')
+                    choice = localStorage.getItem('theme')
                 } catch {
                     // Storage can be blocked.
                 }
 
-                if (storedTheme === 'light' || storedTheme === 'dark') {
-                    root.classList.add(storedTheme)
-                    root.dataset.themeChoice = storedTheme
-
-                    return
+                if (choice) {
+                    root.dataset.themeChoice = choice
                 }
 
-                const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
-
-                root.classList.add(prefersLight ? 'light' : 'dark')
-            })()
+                root.classList.add(choice || (prefersLight ? 'light' : 'dark'))
+            }
         </script>
     </head>
     <body>

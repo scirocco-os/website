@@ -30,8 +30,9 @@ The design section of the site is in `src/pages/design/`: the page with the down
 files themselves are in `src/assets/design/`. Read the guidelines before changing how the site looks, and update them
 when a design decision changes.
 
-The wallpapers are drawn by `src/assets/design/wallpapers/generate.ts`. The system ships copies of them, in
-`packages/scirocco/branding/wallpapers/` of the scirocco repository: update both.
+The wallpapers are drawn by `scripts/wallpapers/`, one module each: `pnpm wallpapers` writes them in
+`src/assets/design/wallpapers/`. The system ships copies of them, in `packages/scirocco/branding/wallpapers/` of the
+scirocco repository: update both.
 
 ## Structure
 
@@ -48,14 +49,20 @@ There are four kinds of page, and a new one takes one of them:
 - Showcase, sections with the title on top: home and design, with `ui/Section.astro`.
 - Reading, the title beside the text: `layouts/Markdown.astro`. `next` in the frontmatter adds the closing links.
 - Consultation, with topics and search at the side: `layouts/Guide.astro`.
-- Article: `layouts/News.astro`.
+- Article: `pages/news/[...slug].astro`.
+
+Every page is inside `layouts/Base.astro`. The components of one page are in the folder with its name: `home/`, `guide/`
+and `design/`. The header, the footer and what they contain are in `site/`, the elements several pages share in `ui/`.
 
 Shared rules:
 
 - Buttons are `ui/Button.astro` (`lg` in the hero and for the ISO, `md` everywhere else, `sm` for groups of downloads) and
   `ui/IconButton.astro`. One `primary` per group.
-- What opens over the page on phones uses `phone-panel` and `lib/panels.ts`.
-- `page-body` sets the space above and below the content. The line before the footer is the footer's own.
+- What opens over the page on phones uses `phone-panel` and `lib/panels.ts`, what opens inside it `ui/Disclosure.astro`.
+- Pictures of the desktop that follow the theme are `ui/Screenshot.astro`.
+- `page-body` sets the space above and below the content, `max-w-reading` the width of running text. The line before the
+  footer is the footer's own.
+- The version, as in the tag, is written only in `lib/release.ts`, next to the size and the checksum of each ISO.
 - One name for each thing: "User guide", "Report a problem", "GitHub" for the repository.
 - Links to Debian, Niri and Dux Labs go to their websites, not to their repositories.
 - The headings of the guide are addresses: the ISO opens `/guide/#in-a-virtual-machine`. Do not rename them lightly.

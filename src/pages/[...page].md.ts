@@ -1,25 +1,18 @@
-import type { APIRoute, GetStaticPaths, MarkdownInstance } from 'astro'
+import type { APIRoute, GetStaticPaths } from 'astro'
+import { markdownPages } from '#lib/markdown-pages'
 import { fillPackageVersion } from '#lib/release'
 
-interface Frontmatter {
-    title: string
-    description: string
-}
-
-const pages = import.meta.glob<MarkdownInstance<Frontmatter>>('./**/*.md', { eager: true })
+type Props = (typeof markdownPages)[number]
 
 export const getStaticPaths = (() => {
-    return Object.entries(pages).map(([path, page]) => {
-        const name = path.slice('./'.length, -'.md'.length)
-
-        return { params: { page: name }, props: { page } }
+    return markdownPages.map((page) => {
+        return { params: { page: page.path.slice(1, -'.md'.length) }, props: page }
     })
 }) satisfies GetStaticPaths
 
-export const GET: APIRoute<{ page: MarkdownInstance<Frontmatter> }> = ({ props }) => {
-    const { frontmatter, rawContent } = props.page
-    const content = fillPackageVersion(rawContent()).trim()
-    const blocks = [`# ${frontmatter.title}`, `> ${frontmatter.description}`, content]
+export const GET: APIRoute<Props> = ({ props }) => {
+    const { title, description, content } = props
+    const blocks = [`# ${title}`, `> ${description}`, fillPackageVersion(content).trim()]
 
     return new Response(`${blocks.join('\n\n')}\n`, {
         headers: { 'Content-Type': 'text/markdown; charset=utf-8' },

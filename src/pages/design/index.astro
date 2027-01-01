@@ -2,6 +2,7 @@
 import DesktopCard from '#components/design/DesktopCard.astro'
 import LogoCard from '#components/design/LogoCard.astro'
 import WallpaperCard from '#components/design/WallpaperCard.astro'
+import WallpaperSet from '#components/design/WallpaperSet.astro'
 import Button from '#components/ui/Button.astro'
 import Section from '#components/ui/Section.astro'
 import Base from '#layouts/Base.astro'
@@ -16,7 +17,7 @@ import { discussionsUrl } from '#lib/links'
         </div>
 
         <Section id="logo" title="Logo">
-            <p slot="intro" class="max-w-[46em] leading-[1.6] text-muted">
+            <p slot="intro">
                 A sail boat seen from the side, in a rounded tile. Every file comes as SVG and as PNG from 16 to 1024
                 pixels.
             </p>
@@ -41,48 +42,34 @@ import { discussionsUrl } from '#lib/links'
         </Section>
 
         <Section id="wallpapers" title="Wallpapers">
-            <p slot="intro" class="max-w-[46em] leading-[1.6] text-muted">
+            <p slot="intro">
                 Two with the boat of the logo in the wind, and one set for each codename, all in a dark and a light
                 version. Every wallpaper comes as SVG and as PNG in three sizes.
             </p>
 
-            <div class="flex flex-col gap-5">
-                <div class="flex flex-col gap-2">
-                    <h3 class="text-xl font-medium">Wind and Gust</h3>
-                    <p class="max-w-[46em] leading-[1.6] text-muted">
-                        The scirocco is a wind, and here it carries the boat of the logo: quiet in Wind, in full colour
-                        in Gust.
-                    </p>
-                </div>
+            <WallpaperSet title="Wind and Gust">
+                <p slot="intro">
+                    The scirocco is a wind, and here it carries the boat of the logo: quiet in Wind, in full colour in
+                    Gust.
+                </p>
+                <WallpaperCard name="Wind, dark" file="scirocco-wind-dark" />
+                <WallpaperCard name="Wind, light" file="scirocco-wind-dawn" />
+                <WallpaperCard name="Gust, dark" file="scirocco-gust-dark" />
+                <WallpaperCard name="Gust, light" file="scirocco-gust-dawn" />
+            </WallpaperSet>
 
-                <ul class="grid gap-x-12 gap-y-8 sm:grid-cols-2">
-                    <WallpaperCard name="Wind, dark" file="scirocco-wind-dark" />
-                    <WallpaperCard name="Wind, light" file="scirocco-wind-dawn" />
-                    <WallpaperCard name="Gust, dark" file="scirocco-gust-dark" />
-                    <WallpaperCard name="Gust, light" file="scirocco-gust-dawn" />
-                </ul>
-            </div>
-
-            <div class="flex flex-col gap-5">
-                <div class="flex flex-col gap-2">
-                    <h3 class="text-xl font-medium">
-                        Torre Pali <span class="text-muted">· Scirocco 13</span>
-                    </h3>
-                    <p class="max-w-[46em] leading-[1.6] text-muted">
-                        The coastal watchtower that stands in the sea on the Ionian coast of Salento, with the boat of
-                        the logo far out: at sunset for the dark theme, at sunrise for the light one.
-                    </p>
-                </div>
-
-                <ul class="grid grid-cols-[repeat(auto-fit,minmax(270px,1fr))] gap-x-12 gap-y-8">
-                    <WallpaperCard name="Torre Pali, sunset" file="scirocco-torre-pali-dark" />
-                    <WallpaperCard name="Torre Pali, sunrise" file="scirocco-torre-pali-dawn" />
-                </ul>
-            </div>
+            <WallpaperSet title="Torre Pali" release="Scirocco 13">
+                <p slot="intro">
+                    The coastal watchtower that stands in the sea on the Ionian coast of Salento, with the boat of the
+                    logo far out: at sunset for the dark theme, at sunrise for the light one.
+                </p>
+                <WallpaperCard name="Torre Pali, sunset" file="scirocco-torre-pali-dark" />
+                <WallpaperCard name="Torre Pali, sunrise" file="scirocco-torre-pali-dawn" />
+            </WallpaperSet>
         </Section>
 
         <Section id="desktop" title="On the desktop">
-            <p slot="intro" class="max-w-[46em] leading-[1.6] text-muted">
+            <p slot="intro">
                 The same palette in the bar, Scirocco Help and the terminal,{' '}
                 <a class="text-link" href="https://rosepinetheme.com">
                     Rosé Pine
@@ -119,7 +106,7 @@ import { discussionsUrl } from '#lib/links'
         </Section>
 
         <Section id="contribute" title="Made with AI, open to everyone">
-            <p slot="intro" class="max-w-[46em] leading-[1.6] text-muted">
+            <p slot="intro">
                 The logo and the wallpapers were generated with AI (Claude, by Anthropic). Like the rest of Scirocco,
                 the design is open to contributions: ideas and feedback go to{' '}
                 <a class="text-link" href={discussionsUrl}>
@@ -131,7 +118,7 @@ import { discussionsUrl } from '#lib/links'
                 </a>
                 .
             </p>
-            <p slot="intro" class="max-w-[46em] leading-[1.6] text-muted">
+            <p slot="intro">
                 They are released under{' '}
                 <a class="text-link" href="https://creativecommons.org/licenses/by-sa/4.0/">
                     CC BY-SA 4.0

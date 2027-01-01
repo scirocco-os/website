@@ -185,9 +185,6 @@ importers:
 
   .:
     dependencies:
-      '@astrojs/sitemap':
-        specifier: ^3.7.8
-        version: 3.7.8
       '@fontsource/outfit':
         specifier: ^5.3.1
         version: 5.3.1
@@ -207,7 +204,7 @@ importers:
         specifier: ^0.67.2
         version: 0.67.2
       sharp:
-        specifier: 0.35.6
+        specifier: ^0.35.6
         version: 0.35.6(@types/node@26.6.12)
       tailwindcss:
         specifier: ^4.3.5

@@ -1,0 +1,111 @@
+---
+import type { MarkdownHeading } from 'astro'
+import Disclosure from '#components/ui/Disclosure.astro'
+
+interface Props {
+    headings: MarkdownHeading[]
+}
+
+interface TopicGroup {
+    title: string
+    topics: MarkdownHeading[]
+}
+
+const { headings } = Astro.props
+const groups: TopicGroup[] = []
+
+// The topics are the h3 headings, each in the group of its h2.
+for (const heading of headings) {
+    if (heading.depth === 2) {
+        groups.push({ title: heading.text, topics: [] })
+    } else if (heading.depth === 3) {
+        groups.at(-1)?.topics.push(heading)
+    }
+}
+---
+
+<div class="in-data-searching:hidden">
+    {groups.map(({ title, topics }, index) => {
+        return (
+            <Disclosure
+                name="topic-group"
+                title={title}
+                titleClass="justify-between gap-2 font-medium hover:text-muted"
+                open={index === 0}
+            >
+                <ul class="mb-3 border-l border-line">
+                    {topics.map(({ slug, text }) => {
+                        return (
+                            <li>
+                                <a
+                                    class="topic-link -ml-px flex min-h-11 items-center border-l border-transparent pl-4 leading-tight text-muted transition hover:text-text aria-[current]:border-text aria-[current]:font-medium aria-[current]:text-text md:min-h-9"
+                                    href={`#${slug}`}
+                                >
+                                    {text}
+                                </a>
+                            </li>
+                        )
+                    })}
+                </ul>
+            </Disclosure>
+        )
+    })}
+</div>
+
+<script>
+    // A heading reached by a link stops above this line, its next one below.
+    const readingLine = 160
+
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.topic-link')]
+
+    const topics = links.map((link) => {
+        return {
+            link,
+            group: link.closest('details')!,
+            heading: document.getElementById(link.hash.slice(1))!,
+        }
+    })
+
+    let currentTopic: (typeof topics)[number] | undefined
+
+    function findCurrentTopic() {
+        const isAtEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+
+        if (!isAtEnd) {
+            const reached = topics.findLast(({ heading }) => {
+                return heading.getBoundingClientRect().top <= readingLine
+            })
+
+            return reached ?? topics[0]
+        }
+
+        // The last topics cannot reach the line: the one just opened wins.
+        const opened = topics.find(({ link, heading }) => {
+            return link.hash === location.hash && heading.getBoundingClientRect().top > 0
+        })
+
+        return opened ?? topics.at(-1)
+    }
+
+    function showCurrentTopic() {
+        const topic = findCurrentTopic()
+
+        if (topic === currentTopic) {
+            return
+        }
+
+        currentTopic?.link.removeAttribute('aria-current')
+        topic?.link.setAttribute('aria-current', 'true')
+
+        // Leaves alone a section opened by hand.
+        if (topic && topic.group !== currentTopic?.group) {
+            topic.group.open = true
+        }
+
+        currentTopic = topic
+    }
+
+    showCurrentTopic()
+    // At the end, or the sections would open and close along the way. Safari has it from 26.2.
+    document.addEventListener('onscrollend' in document ? 'scrollend' : 'scroll', showCurrentTopic)
+</script>

@@ -2,7 +2,7 @@
 import { getBlogIndex, indexPagePaths } from '@jaamd/site/blog'
 import Rss from '@lucide/astro/icons/rss'
 import Button from '#components/ui/Button.astro'
-import News from '#layouts/News.astro'
+import Base from '#layouts/Base.astro'
 import { formatDay } from '#lib/dates'
 
 export const getStaticPaths = indexPagePaths
@@ -10,11 +10,9 @@ export const getStaticPaths = indexPagePaths
 const { posts, heading, newerHref, olderHref, feedHref, meta } = await getBlogIndex(Astro.props)
 ---
 
-<News meta={meta}>
-    <section class="flex flex-col gap-10" aria-labelledby="news-title">
-        <h1 id="news-title" class="page-title">
-            {heading}
-        </h1>
+<Base {...meta}>
+    <main class="flex flex-col gap-10 page-body">
+        <h1 class="page-title">{heading}</h1>
 
         {posts.length === 0 ? (
             <p class="border-t border-line py-6 text-muted">No news yet. Check back soon.</p>
@@ -31,9 +29,7 @@ const { posts, heading, newerHref, olderHref, feedHref, meta } = await getBlogIn
                                     {post.title}
                                 </a>
                             </h2>
-                            {post.description && (
-                                <p class="max-w-[46em] leading-[1.6] text-muted">{post.description}</p>
-                            )}
+                            {post.description && <p class="max-w-reading text-muted">{post.description}</p>}
                         </li>
                     )
                 })}
@@ -60,5 +56,5 @@ const { posts, heading, newerHref, olderHref, feedHref, meta } = await getBlogIn
                 </a>
             )}
         </nav>
-    </section>
-</News>
+    </main>
+</Base>

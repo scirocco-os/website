@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 
+/* By the class a script sets on the root or, without scripts, by the system's theme. */
 @custom-variant light {
     &:where(:root.light, :root.light *) {
         @slot;
@@ -12,17 +13,12 @@
     }
 }
 
-@custom-variant unscripted (&:where(:root:not(.dark, .light) *));
-
-@custom-variant choice-system (&:where(:root:not([data-theme-choice]) *));
-@custom-variant choice-light (&:where(:root[data-theme-choice='light'] *));
-@custom-variant choice-dark (&:where(:root[data-theme-choice='dark'] *));
-
 @theme {
-    --font-*: initial;
     --font-sans: var(--font-outfit);
-
     --text-section: clamp(24px, 3vw, 28px);
+    --text-section--line-height: 1.5;
+    --container-reading: 46rem;
+    --radius-frame: 20px;
 
     --color-*: initial;
     --color-base: light-dark(#faf4ed, #191724);
@@ -54,7 +50,7 @@
 }
 
 @utility media-frame {
-    @apply aspect-video w-full rounded-[20px] bg-overlay object-cover ring-1 ring-line;
+    @apply aspect-video w-full rounded-frame bg-overlay object-cover ring-1 ring-line;
 }
 
 /* For an element with the popover attribute: a panel on phones, in place on wider screens. */
@@ -63,7 +59,7 @@
 
     @variant max-md {
         &:popover-open {
-            @apply inset-x-3 top-3 bottom-auto max-h-[calc(100dvh-1.5rem)] rounded-[20px] border border-line p-4;
+            @apply inset-x-3 top-3 bottom-auto max-h-[calc(100dvh-1.5rem)] rounded-frame border border-line p-4;
         }
     }
 }
@@ -81,10 +77,6 @@
         color-scheme: light;
     }
 
-    html {
-        text-size-adjust: 100%;
-    }
-
     @media (prefers-reduced-motion: no-preference) {
         html {
             scroll-behavior: smooth;
@@ -92,7 +84,7 @@
     }
 
     body {
-        @apply min-h-screen bg-base font-sans text-text antialiased;
+        @apply bg-base leading-[1.6] text-text antialiased;
     }
 
     :focus-visible {
@@ -100,9 +92,8 @@
     }
 }
 
-/* Unlayered, to win over JAAMD's own styles. */
-:root,
-:root.dark {
+/* The look of the rendered Markdown. Unlayered, to win over JAAMD's own values. */
+:root {
     --jaamd-font-sans: var(--font-sans);
     --jaamd-font-size: 17px;
     --jaamd-font-size-h2: var(--text-section);
@@ -114,16 +105,12 @@
     --jaamd-color-primary-light: var(--color-muted);
     --jaamd-em-fg: inherit;
     --jaamd-heading-border-color: transparent;
-    --jaamd-hr-color: var(--color-line);
+    --jaamd-surface-1: var(--color-surface);
     --jaamd-border: var(--color-line);
     --jaamd-border-strong: var(--color-line);
-    --jaamd-surface-1: var(--color-surface);
+    --jaamd-hr-color: var(--color-line);
     --jaamd-table-border: var(--color-line);
-    --jaamd-table-header-bg: var(--color-surface);
-    --jaamd-pre-bg: var(--color-surface);
-    --jaamd-pre-border: var(--color-line);
     --jaamd-blockquote-bg: transparent;
-    --jaamd-blockquote-border: var(--color-line);
     --jaamd-alert-note-color: var(--color-muted);
     --jaamd-alert-tip-color: var(--color-rose);
     --jaamd-alert-important-color: var(--color-rose);
@@ -131,57 +118,52 @@
     --jaamd-alert-caution-color: var(--color-love);
 }
 
-.prose a:not(.jaamd-heading-link) {
-    @apply font-normal text-link;
-}
+.jaamd-content {
+    & > :first-child {
+        @apply mt-0;
+    }
 
-.prose .jaamd-heading-link {
-    @apply text-muted opacity-0 transition hover:text-text focus-visible:opacity-100;
-}
+    & > :last-child {
+        @apply mb-0;
+    }
 
-.prose :is(h2, h3):hover .jaamd-heading-link {
-    @apply opacity-100;
-}
+    & a:not(.jaamd-heading-link) {
+        @apply font-normal text-link;
+    }
 
-.prose blockquote {
-    @apply text-muted;
-}
+    & h2 {
+        @apply mb-3 tracking-[-0.01em];
+    }
 
-.prose figure {
-    @apply my-8;
-}
+    & h2:not(:first-child) {
+        @apply mt-12;
+    }
 
-.prose figure img {
-    @apply w-full rounded-[20px] ring-1 ring-line;
-}
+    & h3 {
+        @apply mb-2 font-medium;
+    }
 
-.prose figcaption {
-    @apply mt-3 text-sm text-muted;
-}
+    & figure {
+        @apply my-8;
+    }
 
-/* The gold and rose of the light palette are too pale for code. */
-.prose .astro-code span {
-    --shiki-light: var(--color-text) !important;
-}
+    & figure img {
+        @apply w-full rounded-frame ring-1 ring-line;
+    }
 
-.prose-body > :first-child,
-.prose.prose-heading > h2 {
-    @apply mt-0;
-}
+    & figcaption {
+        @apply mt-3 text-sm text-muted;
+    }
 
-.prose-body > :last-child,
-.prose.prose-heading > h2 {
-    @apply mb-0;
-}
+    /* The gold and rose of the light palette are too pale for code. */
+    & .astro-code span {
+        --shiki-light: var(--color-text) !important;
+    }
 
-.prose h2 {
-    @apply mb-3 tracking-[-0.01em];
-}
-
-.prose h2:not(:first-child) {
-    @apply mt-12;
-}
-
-.prose h3 {
-    @apply mb-2 font-medium;
+    /* JAAMD shows the links of the headings all the time where nothing can hover. */
+    @media (hover: none) {
+        & .jaamd-heading-link {
+            @apply opacity-0;
+        }
+    }
 }

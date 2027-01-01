@@ -5,8 +5,12 @@ import { defineConfig, fontProviders } from 'astro/config'
 
 export default defineConfig({
     site: 'https://sciroccoos.org',
-    // Scirocco Help opened it up to 13.0 RC 1.
-    redirects: { '/help': '/guide/' },
+    redirects: {
+        // Scirocco Help opened it up to 13.0 RC 1.
+        '/help': '/guide/',
+        // Search engines and shared links may still open it.
+        '/faq': '/guide/#before-you-start',
+    },
     integrations: [
         sitemap(),
         site({

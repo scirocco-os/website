@@ -1,10 +1,28 @@
 ---
 layout: '#layouts/Markdown.astro'
 title: User guide
-description: How to install Scirocco, use it every day and fix or undo things.
+description: What to know before installing Scirocco, how to install it, use it every day and fix or undo things.
 ---
 
-How to [install](#install) Scirocco, [use](#use) it every day and [fix or undo](#fix-and-undo) things.
+Everything about Scirocco, from the USB stick to everyday use.
+
+## Before you start
+
+You can keep [Windows](#next-to-windows), try Scirocco in a [virtual machine](#in-a-virtual-machine) and [go back to plain Debian](#removing-scirocco) without reinstalling. How it differs from Debian is in [About](/about/#compared-to-debian).
+
+### Experience with Linux
+
+It helps, but it is not required. The bar, the launcher and the settings work with the mouse, while windows are quicker to move with the keyboard. A few things, such as [adding apps](#apps), start from a command to copy from this guide.
+
+### Your hardware
+
+What works with Debian 13 works here too, and the [live session](#trying-it) is the quickest way to find out. The minimum requirements are next to the [download](/#download). A recent computer may need a [newer kernel](#newer-hardware), and [NVIDIA cards](#nvidia-cards) need their own driver.
+
+Secure Boot can stay on, but the NVIDIA driver may need an [extra step](https://wiki.debian.org/SecureBoot).
+
+### When Debian 14 comes out
+
+Scirocco 13 stays on Debian 13 and keeps getting its updates. There is no date yet for a version based on Debian 14.
 
 ## Install
 
@@ -20,7 +38,7 @@ Open Install Scirocco from the dock. It asks for the language, the keyboard, the
 
 ### Next to Windows
 
-In the installer choose Install alongside, which shrinks the Windows partition to make room, and pick the system each time the computer starts.
+For a dual boot, choose Install alongside in the installer: it shrinks the Windows partition to make room, and you pick the system each time the computer starts.
 
 Before that, back up your files, turn off BitLocker (Device encryption on Windows Home) and leave Windows with Restart instead of Shut down.
 
@@ -43,7 +61,7 @@ Niri needs working 3D acceleration: without it the screen stays black after the 
 - **virt-manager:** in Video choose Virtio with 3D acceleration, in Display Spice turn on OpenGL and set Listen type to None. It uses QEMU, where Scirocco is tested.
 - **VMware and VirtualBox:** turn on 3D acceleration in the display settings. Some people still get a black screen.
 
-If it stays black, see the [known problems](#known-problems).
+If it stays black, start Scirocco from a USB stick, which leaves the disk alone until you install it.
 
 ### On an existing Debian
 
@@ -66,6 +84,7 @@ sudo apt install scirocco-desktop
 
 - **With GNOME:** choose Niri from the gear button of the login screen. Keep that login screen, without turning on the Dux Shell one.
 - **If the bar shows no network:** Debian is still managing it through `/etc/network/interfaces`. [Move it to NetworkManager](https://lucapattocchio.dev/blog/networkmanager-on-debian-trixie/), saving the Wi-Fi password before you restart.
+- **If you already use Niri or Dux Shell:** your configuration stays as it is, without the Scirocco look.
 
 ## Use
 
@@ -118,6 +137,8 @@ Some apps are not in Debian but on [Flathub](https://flathub.org), which is a se
 
 ### Language
 
+The live session starts in English. The installed system uses the language you choose in the installer, as far as each program is translated.
+
 If Firefox is in English, add your language by its code, such as `it` for Italian or `pt-br` for Brazilian Portuguese:
 
 ```sh
@@ -146,7 +167,7 @@ sudo apt update && sudo apt full-upgrade
 
 ### Known problems
 
-- **Black screen after the logo:** Niri does not work without 3D acceleration, which a virtual machine often lacks. [Turn it on](#in-a-virtual-machine) or start Scirocco from a USB stick, which leaves the disk alone until you install it. We follow it in [issue 10](https://github.com/scirocco-os/scirocco/issues/10), and Niri has an [open proposal](https://github.com/niri-wm/niri/pull/3959) to do without it.
+- **Black screen after the logo:** Niri does not work without 3D acceleration, which is often off [in a virtual machine](#in-a-virtual-machine). We follow it in [issue 10](https://github.com/scirocco-os/scirocco/issues/10), and Niri has an [open proposal](https://github.com/niri-wm/niri/pull/3959) to do without it.
 
 ### Newer hardware
 
@@ -165,9 +186,9 @@ Restart to use them. The previous kernel stays in the boot menu, under Advanced 
 
 Install the driver with [Debian's guide](https://wiki.debian.org/NvidiaGraphicsDrivers) and read [Niri's notes](https://github.com/niri-wm/niri/wiki/Nvidia) on known quirks.
 
-### Going back in time
+### Restoring the system
 
-Timeshift takes snapshots of the system and brings it back to one of them, for example after an update that went wrong. Your personal files are not touched.
+Timeshift takes snapshots of the system for a rollback, for example after an update that went wrong. Your personal files are not touched.
 
 ```sh
 sudo apt install timeshift
@@ -177,7 +198,7 @@ Open it from the launcher, choose RSYNC, which includes the kernel, and create a
 
 ### Removing Scirocco
 
-Remove its packages and restart:
+To uninstall Scirocco and go back to plain Debian there is no need to reinstall. Remove its packages and restart:
 
 ```sh
 sudo apt remove 'scirocco-*'

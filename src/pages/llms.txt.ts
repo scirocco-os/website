@@ -30,8 +30,7 @@ export const GET: APIRoute = () => {
         '## Pages',
         [
             `- [Home](${absolute('/')}): what Scirocco is and the download.`,
-            `- [User guide](${absolute('/guide.md')}): installing, adding it to an existing Debian, first steps, apps, updates, newer hardware, snapshots, removing Scirocco.`,
-            `- [FAQ](${absolute('/faq.md')}): short answers for those who are choosing Scirocco.`,
+            `- [User guide](${absolute('/guide.md')}): what to know before installing, installing, adding it to an existing Debian, first steps, apps, updates, newer hardware, snapshots, removing Scirocco.`,
             `- [About](${absolute('/about.md')}): what Scirocco is made of, what it adds and credits.`,
             `- [Manifesto](${absolute('/manifesto.md')}): why Scirocco exists and the ideas behind it.`,
             `- [Design](${absolute('/design/')}): the logo and the wallpapers to download, as SVG and PNG.`,

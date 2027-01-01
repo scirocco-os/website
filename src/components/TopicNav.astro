@@ -1,0 +1,257 @@
+---
+import type { TopicGroup } from '#lib/topics'
+import ChevronDown from '@lucide/astro/icons/chevron-down'
+import Search from '@lucide/astro/icons/search'
+import X from '@lucide/astro/icons/x'
+import IconButton from '#components/ui/IconButton.astro'
+import { discordUrl, discussionsUrl } from '#lib/links'
+
+interface Props {
+    id: string
+    groups: TopicGroup[]
+}
+
+const { id, groups } = Astro.props
+---
+
+{/* A popover on phones, opened by a button of the page, and a fixed column on wider screens. */}
+<nav
+    id={id}
+    class="topic-nav phone-panel md:sticky md:top-20 md:-m-1 md:block md:max-h-[calc(100dvh-6rem)] md:self-start md:p-1"
+    aria-label="Topics"
+    popover
+>
+    <div class="mb-4 flex items-center justify-end gap-2 unscripted:md:hidden">
+        <form class="topic-filter relative grow unscripted:hidden" role="search">
+            <Search
+                class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
+                size={18}
+                aria-hidden="true"
+            />
+            <input
+                class="min-h-11 w-full rounded-full border border-line bg-surface pr-4 pl-11 placeholder:text-muted focus-visible:rounded-full"
+                type="search"
+                aria-label="Search the guide"
+                placeholder="Search the guide"
+                autocomplete="off"
+                enterkeyhint="go"
+            />
+        </form>
+        <IconButton class="shrink-0 md:hidden" popovertarget={id} popovertargetaction="hide" aria-label="Close">
+            <X size={20} aria-hidden="true" />
+        </IconButton>
+    </div>
+
+    <div class="topic-groups">
+        {groups.map(({ title, topics }, index) => {
+            return (
+                <details class="group" name={id} open={index === 0}>
+                    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-sm font-medium transition hover:text-muted [&::-webkit-details-marker]:hidden">
+                        {title.text}
+                        <ChevronDown
+                            class="shrink-0 text-muted transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                            size={16}
+                            aria-hidden="true"
+                        />
+                    </summary>
+                    <ul class="mb-3 border-l border-line">
+                        {topics.map((topic) => {
+                            return (
+                                <li>
+                                    <a
+                                        class="topic-link -ml-px flex min-h-11 items-center border-l border-transparent pl-4 leading-tight text-muted transition hover:text-text aria-[current]:border-text aria-[current]:font-medium aria-[current]:text-text md:min-h-9"
+                                        href={`#${topic.slug}`}
+                                    >
+                                        {topic.text}
+                                    </a>
+                                </li>
+                            )
+                        })}
+                    </ul>
+                </details>
+            )
+        })}
+    </div>
+
+    <p class="topic-count sr-only" role="status"></p>
+    <ul class="topic-results flex flex-col gap-1" hidden></ul>
+    <p class="topic-empty leading-[1.6] text-muted" hidden>
+        Nothing found. Ask in the{' '}
+        <a class="text-link" href={discussionsUrl}>
+            discussions
+        </a>{' '}
+        or on{' '}
+        <a class="text-link" href={discordUrl}>
+            Discord
+        </a>
+        .
+    </p>
+
+    <template class="topic-result">
+        <li>
+            <a class="group flex min-h-11 flex-col justify-center gap-1 py-1.5">
+                <span class="result-title font-medium transition group-hover:text-muted"></span>
+                <span class="result-excerpt line-clamp-2 text-sm leading-normal text-muted">
+                    <span class="result-before"></span>
+                    <mark class="result-match bg-transparent font-medium text-text"></mark>
+                    <span class="result-after"></span>
+                </span>
+            </a>
+        </li>
+    </template>
+</nav>
+
+<script>
+    import { closePanelAfterUse } from '#lib/panels'
+    import { findExcerpt, findTopics, splitQuery, type SearchableTopic } from '#lib/topic-search'
+
+    interface Topic extends SearchableTopic {
+        link: HTMLAnchorElement
+        heading: HTMLElement
+        group: HTMLDetailsElement
+    }
+
+    // A heading reached by a link stops above this line, its next one below.
+    const readingLine = 160
+    const scrollPause = 100
+
+    const nav = document.querySelector<HTMLElement>('.topic-nav')!
+    const groupList = nav.querySelector<HTMLElement>('.topic-groups')!
+    const form = nav.querySelector<HTMLFormElement>('.topic-filter')!
+    const input = form.querySelector('input')!
+    const count = nav.querySelector<HTMLElement>('.topic-count')!
+    const resultList = nav.querySelector<HTMLElement>('.topic-results')!
+    const resultTemplate = nav.querySelector<HTMLTemplateElement>('.topic-result')!
+    const emptyMessage = nav.querySelector<HTMLElement>('.topic-empty')!
+
+    const topics = [...nav.querySelectorAll('details')].flatMap(readGroup)
+
+    // The text below a heading, up to the next one.
+    function readSentences(heading: HTMLElement) {
+        const blocks: string[] = []
+        let element = heading.nextElementSibling
+
+        while (element instanceof HTMLElement && !element.matches('h3')) {
+            blocks.push(element.innerText)
+            element = element.nextElementSibling
+        }
+
+        const text = blocks.join('\n').replaceAll('\t', ' ')
+
+        return text.split(/\n+|(?<=[.!?])\s+/)
+    }
+
+    function readGroup(group: HTMLDetailsElement): Topic[] {
+        const links = [...group.querySelectorAll<HTMLAnchorElement>('.topic-link')]
+
+        return links.map((link) => {
+            const heading = document.getElementById(link.hash.slice(1))!
+
+            return { link, heading, group, title: link.textContent.trim(), sentences: readSentences(heading) }
+        })
+    }
+
+    function createResult(topic: Topic, queryWords: string[]) {
+        const result = resultTemplate.content.cloneNode(true) as DocumentFragment
+        const excerpt = findExcerpt(topic, queryWords)
+
+        result.querySelector('a')!.href = topic.link.hash
+        result.querySelector('.result-title')!.textContent = topic.title
+
+        if (excerpt) {
+            result.querySelector('.result-before')!.textContent = excerpt.before
+            result.querySelector('.result-match')!.textContent = excerpt.match
+            result.querySelector('.result-after')!.textContent = excerpt.after
+        } else {
+            result.querySelector('.result-excerpt')!.remove()
+        }
+
+        return result
+    }
+
+    function search() {
+        const queryWords = splitQuery(input.value)
+        const isSearching = queryWords.length > 0
+        const found = isSearching ? findTopics(topics, queryWords) : []
+
+        const results = found.map((topic) => {
+            return createResult(topic, queryWords)
+        })
+
+        resultList.replaceChildren(...results)
+        resultList.hidden = found.length === 0
+        groupList.hidden = isSearching
+        emptyMessage.hidden = !isSearching || found.length > 0
+        count.textContent = isSearching ? `Topics found: ${found.length}` : ''
+    }
+
+    function findCurrentTopic() {
+        const isAtEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+
+        if (!isAtEnd) {
+            const reached = topics.findLast((topic) => {
+                return topic.heading.getBoundingClientRect().top <= readingLine
+            })
+
+            return reached ?? topics[0]
+        }
+
+        // The last topics cannot reach the line: the one just opened wins.
+        const opened = topics.find((topic) => {
+            return topic.link.hash === location.hash && topic.heading.getBoundingClientRect().top > 0
+        })
+
+        return opened ?? topics.at(-1)
+    }
+
+    let currentTopic: Topic | undefined
+
+    function showCurrentTopic() {
+        const topic = findCurrentTopic()
+
+        if (topic === currentTopic) {
+            return
+        }
+
+        currentTopic?.link.removeAttribute('aria-current')
+        topic?.link.setAttribute('aria-current', 'true')
+
+        // Leaves alone a section opened by hand.
+        if (topic && topic.group !== currentTopic?.group) {
+            topic.group.open = true
+        }
+
+        currentTopic = topic
+    }
+
+    let scrollTimer: number | undefined
+
+    // After a pause, or the sections would open and close along the way.
+    window.addEventListener(
+        'scroll',
+        () => {
+            window.clearTimeout(scrollTimer)
+            scrollTimer = window.setTimeout(showCurrentTopic, scrollPause)
+        },
+        { passive: true },
+    )
+
+    input.addEventListener('input', search)
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault()
+        resultList.querySelector('a')?.click()
+    })
+
+    // Opened again, it starts from the topics.
+    nav.addEventListener('toggle', () => {
+        if (!nav.matches(':popover-open')) {
+            input.value = ''
+            search()
+        }
+    })
+
+    closePanelAfterUse(nav)
+
+    showCurrentTopic()
+</script>

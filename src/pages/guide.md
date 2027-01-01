@@ -1,5 +1,5 @@
 ---
-layout: '#layouts/Markdown.astro'
+layout: '#layouts/Guide.astro'
 title: User guide
 description: What to know before installing Scirocco, how to install it, use it every day and fix or undo things.
 ---

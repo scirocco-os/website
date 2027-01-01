@@ -1,0 +1,57 @@
+---
+import type { MarkdownHeading } from 'astro'
+import List from '@lucide/astro/icons/list'
+import TopicNav from '#components/TopicNav.astro'
+import Button from '#components/ui/Button.astro'
+import Base from '#layouts/Base.astro'
+import { fillPackageVersion } from '#lib/release'
+import { splitSections } from '#lib/sections'
+import { groupTopics } from '#lib/topics'
+
+interface Props {
+    frontmatter: {
+        title: string
+        description: string
+    }
+    headings: MarkdownHeading[]
+}
+
+const { frontmatter, headings } = Astro.props
+const { title, description } = frontmatter
+
+const content = fillPackageVersion(await Astro.slots.render('default'))
+const { intro, sections } = splitSections(content)
+const topicsId = 'topics'
+---
+
+<Base title={`${title} | Scirocco`} description={description}>
+    <main class="page-body">
+        {/* Without height, it stays at the bottom of the screen up to the end of the guide. */}
+        <div class="sticky top-[calc(100dvh-4rem)] z-10 flex h-0 items-start justify-end md:hidden">
+            <Button class="shrink-0 bg-surface" variant="outline" popovertarget={topicsId}>
+                <List size={18} aria-hidden="true" />
+                Topics
+            </Button>
+        </div>
+
+        <header class="flex flex-col items-start gap-5">
+            <h1 class="page-title">{title}</h1>
+            <div class="jaamd-content prose prose-body" set:html={intro} />
+        </header>
+
+        <div class="mt-12 grid grid-cols-1 gap-x-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+            <TopicNav id={topicsId} groups={groupTopics(headings)} />
+
+            <article class="border-t border-line">
+                {sections.map((section) => {
+                    return (
+                        <section class="flex flex-col gap-4 border-b border-line py-10 last:border-b-0 last:pb-0">
+                            <div class="jaamd-content prose prose-heading" set:html={section.heading} />
+                            <div class="jaamd-content prose prose-body" set:html={section.body} />
+                        </section>
+                    )
+                })}
+            </article>
+        </div>
+    </main>
+</Base>

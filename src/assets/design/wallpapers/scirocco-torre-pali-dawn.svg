@@ -19,6 +19,7 @@
 <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#575279" flood-opacity="0.14"/>
 </filter>
 </defs>
+<rect width="3840" height="2160" fill="#e9e3e1"/>
 <rect width="3840" height="1240" fill="url(#sky)"/>
 <rect y="820" width="3840" height="420" fill="url(#horizon-glow)"/>
 <rect width="3840" height="1240" fill="url(#glow)"/>
@@ -29,7 +30,6 @@
 </g>
 <path d="M 1374 600 q 23 -24 46 0 q 23 -24 46 0" fill="none" stroke="#9893a5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 1528 530 q 16 -17 32 0 q 16 -17 32 0" fill="none" stroke="#9893a5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect y="1240" width="3840" height="920" fill="#e9e3e1"/>
 <rect x="2286" y="1256" width="96" height="9" rx="4.5" fill="#ea9d34" fill-opacity="0.80"/>
 <rect x="2433" y="1303" width="48" height="9" rx="4.5" fill="#ea9d34" fill-opacity="0.80"/>
 <rect x="2307" y="1349" width="136" height="9" rx="4.5" fill="#ea9d34" fill-opacity="0.80"/>

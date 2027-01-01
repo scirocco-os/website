@@ -1,5 +1,5 @@
 import { drawBoat } from './boat.ts'
-import { areaBelow, height, shadowFilter, svg, width } from './canvas.ts'
+import { areaBelow, drawBackground, height, shadowFilter, svg, width } from './canvas.ts'
 import { mix, type Theme, type ThemeName } from './themes.ts'
 import { drawReflection, drawTower } from './tower.ts'
 
@@ -181,10 +181,10 @@ export function drawTorrePali(theme: Theme) {
 
     return svg([
         definitions(theme, scene),
+        drawBackground(scene.sea),
         ...drawSky(),
         ...drawSun(scene),
         ...drawGulls(scene),
-        `<rect y="${horizon}" width="${width}" height="${height - horizon}" fill="${scene.sea}"/>`,
         ...drawGlitter(scene, horizon, 140, 0),
         drawReflection(theme.name),
         drawBoat(theme, boat),

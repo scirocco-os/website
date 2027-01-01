@@ -110,10 +110,9 @@ export async function drawSocialCard(title: string) {
 
     const text = await drawText(title)
 
-    // Dithering would speckle the sea.
     return sharp(await background)
         .composite([{ input: Buffer.from(text) }])
-        .png({ palette: true, dither: 0 })
+        .png()
         .toBuffer()
 }
 

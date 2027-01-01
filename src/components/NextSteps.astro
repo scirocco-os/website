@@ -1,0 +1,19 @@
+---
+import Button from '#components/ui/Button.astro'
+
+interface Props {
+    links: { label: string; href: string }[]
+}
+
+const { links } = Astro.props
+---
+
+<nav class="flex flex-wrap gap-3" aria-label="Next steps">
+    {links.map(({ label, href }, index) => {
+        return (
+            <Button href={href} variant={index === 0 ? 'primary' : 'outline'}>
+                {label}
+            </Button>
+        )
+    })}
+</nav>

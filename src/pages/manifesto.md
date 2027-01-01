@@ -2,6 +2,9 @@
 layout: '#layouts/Markdown.astro'
 title: Manifesto
 description: Why Scirocco exists, what it is for and the ideas behind it.
+next:
+    - { label: Download, href: '/#download' }
+    - { label: What Scirocco is made of, href: /about/ }
 ---
 
 ## What is Scirocco

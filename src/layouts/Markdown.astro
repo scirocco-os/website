@@ -1,4 +1,5 @@
 ---
+import NextSteps from '#components/NextSteps.astro'
 import Base from '#layouts/Base.astro'
 import { fillPackageVersion } from '#lib/release'
 import { splitSections } from '#lib/sections'
@@ -7,10 +8,12 @@ interface Props {
     frontmatter: {
         title: string
         description: string
+        // Links at the end of the page, the main one first.
+        next?: { label: string; href: string }[]
     }
 }
 
-const { title, description } = Astro.props.frontmatter
+const { title, description, next } = Astro.props.frontmatter
 
 const content = fillPackageVersion(await Astro.slots.render('default'))
 const { intro, sections, outro } = splitSections(content)
@@ -44,6 +47,7 @@ const { intro, sections, outro } = splitSections(content)
             )}
 
             {outro && <div class="jaamd-content prose prose-body" set:html={outro} />}
+            {next && <NextSteps links={next} />}
         </article>
     </main>
 </Base>

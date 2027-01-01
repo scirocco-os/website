@@ -2,6 +2,9 @@
 layout: '#layouts/Markdown.astro'
 title: About
 description: What Scirocco is made of, what it adds and who to thank.
+next:
+    - { label: Download, href: '/#download' }
+    - { label: Read the user guide, href: /guide/ }
 ---
 
 Scirocco brings Niri and Dux Shell to Debian 13 stable, ready from the first boot. Why it exists is in the [manifesto](/manifesto/).

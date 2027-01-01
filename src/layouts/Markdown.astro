@@ -21,7 +21,7 @@ const { intro, sections, outro } = splitSections(content, headings)
 ---
 
 <Base title={`${title} | Scirocco`} description={description}>
-    <main class="pt-[clamp(2rem,6vw,4rem)] pb-16">
+    <main class="page-body">
         <article class="flex flex-col gap-12">
             <header class="flex flex-col items-start gap-5">
                 <h1 class="page-title">{title}</h1>
@@ -36,7 +36,7 @@ const { intro, sections, outro } = splitSections(content, headings)
                 <div>
                     {sections.map((section) => {
                         return (
-                            <section class="grid grid-cols-1 gap-x-12 gap-y-4 border-b border-line py-10 first:border-t md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                            <section class="grid grid-cols-1 gap-x-12 gap-y-4 border-b border-line py-10 first:border-t last:border-b-0 last:pb-0 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
                                 <div class="md:sticky md:top-24 md:self-start">
                                     <div class="jaamd-content prose prose-heading" set:html={section.heading} />
                                     <SectionTopics topics={section.topics} />

@@ -1,4 +1,6 @@
 ---
+import Button from '#components/ui/Button.astro'
+
 interface Props {
     name: string
     path: string
@@ -6,16 +8,13 @@ interface Props {
 }
 
 const { name, path, sizes } = Astro.props
-
-const pill =
-    'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-3.5 text-sm font-medium text-text no-underline transition hover:bg-overlay focus-visible:rounded-full sm:min-h-8 sm:min-w-8 sm:px-3'
 ---
 
 <ul class="flex flex-wrap items-center gap-2" aria-label={`${name}: downloads`}>
     <li>
-        <a class={pill} href={`${path}.svg`} download aria-label={`${name}, SVG`}>
+        <Button href={`${path}.svg`} variant="outline" size="sm" download aria-label={`${name}, SVG`}>
             SVG
-        </a>
+        </Button>
     </li>
     <li class="ml-2 text-sm text-muted" aria-hidden="true">
         PNG
@@ -23,9 +22,15 @@ const pill =
     {sizes.map((size) => {
         return (
             <li>
-                <a class={pill} href={`${path}-${size}.png`} download aria-label={`${name}, PNG ${size}`}>
+                <Button
+                    href={`${path}-${size}.png`}
+                    variant="outline"
+                    size="sm"
+                    download
+                    aria-label={`${name}, PNG ${size}`}
+                >
                     {size.replace('x', '×')}
-                </a>
+                </Button>
             </li>
         )
     })}

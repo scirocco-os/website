@@ -1,10 +1,12 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
 
-interface Props extends HTMLAttributes<'a'> {
+interface Look {
     variant?: 'primary' | 'outline'
-    size?: 'md' | 'lg'
+    size?: 'sm' | 'md' | 'lg'
 }
+
+type Props = Look & ((HTMLAttributes<'a'> & { href: string }) | (HTMLAttributes<'button'> & { href?: undefined }))
 
 const { variant = 'primary', size = 'md', class: className, ...attributes } = Astro.props
 
@@ -14,18 +16,26 @@ const variants = {
 }
 
 const sizes = {
+    // As tall as the others on phones, to be easy to tap.
+    sm: 'min-h-11 min-w-11 px-3.5 text-sm sm:min-h-8 sm:min-w-8 sm:px-3',
     md: 'min-h-11 px-4 text-[15px]',
     lg: 'min-h-13 px-7 text-lg',
 }
 
 const classes = [
-    'inline-flex items-center justify-center gap-2 rounded-full font-medium no-underline transition focus-visible:rounded-full',
+    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium no-underline transition focus-visible:rounded-full',
     variants[variant],
     sizes[size],
     className,
 ]
 ---
 
-<a class:list={classes} {...attributes}>
-    <slot />
-</a>
+{attributes.href !== undefined ? (
+    <a class:list={classes} {...attributes}>
+        <slot />
+    </a>
+) : (
+    <button class:list={classes} type="button" {...attributes}>
+        <slot />
+    </button>
+)}

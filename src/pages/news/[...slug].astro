@@ -10,7 +10,7 @@ const { post, Content, ownHeading, indexHref, meta } = await getPost(Astro.props
 ---
 
 <News meta={meta}>
-    <article class="mx-auto flex max-w-[46em] flex-col gap-6">
+    <article class="flex max-w-[46em] flex-col gap-6">
         <a class="inline-flex items-center gap-2 self-start text-muted hover:text-text" href={indexHref}>
             <ArrowLeft size={18} aria-hidden="true" />
             All news

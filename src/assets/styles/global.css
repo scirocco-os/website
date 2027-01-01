@@ -22,6 +22,8 @@
     --font-*: initial;
     --font-sans: var(--font-outfit);
 
+    --text-section: clamp(24px, 3vw, 28px);
+
     --color-*: initial;
     --color-base: light-dark(#faf4ed, #191724);
     --color-surface: light-dark(#fffaf3, #1f1d2e);
@@ -41,6 +43,10 @@
 
 @utility page-title {
     @apply text-[clamp(32px,4vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em] text-balance;
+}
+
+@utility page-body {
+    @apply pt-[clamp(2rem,6vw,4rem)] pb-16;
 }
 
 @utility page-width {
@@ -88,7 +94,7 @@
 :root.dark {
     --jaamd-font-sans: var(--font-sans);
     --jaamd-font-size: 17px;
-    --jaamd-font-size-h2: 28px;
+    --jaamd-font-size-h2: var(--text-section);
     --jaamd-font-size-h3: 20px;
     --jaamd-bg: var(--color-base);
     --jaamd-color-fg: var(--color-text);
@@ -119,7 +125,11 @@
 }
 
 .prose .jaamd-heading-link {
-    @apply text-muted hover:text-text;
+    @apply text-muted opacity-0 transition hover:text-text focus-visible:opacity-100;
+}
+
+.prose :is(h2, h3):hover .jaamd-heading-link {
+    @apply opacity-100;
 }
 
 .prose blockquote {

@@ -53,6 +53,13 @@ const meta = Astro.props.image ? Astro.props : { ...Astro.props, ...siteCard }
                 root.classList.add(choice || (prefersLight ? 'light' : 'dark'))
             }
         </script>
+
+        {/* Fetches a page of the site when the pointer stops on its link, so it opens at once. */}
+        <script is:inline type="speculationrules">
+            {
+                "prefetch": [{ "where": { "href_matches": ["/", "/*/"] }, "eagerness": "moderate" }]
+            }
+        </script>
     </head>
     <body>
         <StageNotice />

@@ -17,8 +17,7 @@
         "lint": "oxlint",
         "lint:fix": "oxlint --fix",
         "fmt": "oxfmt",
-        "fmt:check": "oxfmt --check",
-        "wallpapers": "node scripts/wallpapers/generate.ts"
+        "fmt:check": "oxfmt --check"
     },
     "dependencies": {
         "@fontsource/outfit": "^5.3.1",

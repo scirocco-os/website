@@ -11,15 +11,14 @@ pnpm install
 pnpm dev
 ```
 
-| Command           | Action                                   |
-| :---------------- | :--------------------------------------- |
-| `pnpm dev`        | Start the dev server on `localhost:4321` |
-| `pnpm build`      | Build the site into `dist/`              |
-| `pnpm preview`    | Serve the built site                     |
-| `pnpm check`      | Type-check with `astro check`            |
-| `pnpm lint`       | Lint with oxlint                         |
-| `pnpm fmt`        | Format with oxfmt                        |
-| `pnpm wallpapers` | Regenerate the wallpaper SVGs            |
+| Command        | Action                                   |
+| :------------- | :--------------------------------------- |
+| `pnpm dev`     | Start the dev server on `localhost:4321` |
+| `pnpm build`   | Build the site into `dist/`              |
+| `pnpm preview` | Serve the built site                     |
+| `pnpm check`   | Type-check with `astro check`            |
+| `pnpm lint`    | Lint with oxlint                         |
+| `pnpm fmt`     | Format with oxfmt                        |
 
 ## Licence
 

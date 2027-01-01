@@ -30,9 +30,8 @@ The design section of the site is in `src/pages/design/`: the page with the down
 files themselves are in `src/assets/design/`. Read the guidelines before changing how the site looks, and update them
 when a design decision changes.
 
-The wallpapers are drawn by `scripts/wallpapers/`, one module each: `pnpm wallpapers` writes them in
-`src/assets/design/wallpapers/`. The system ships copies of them, in `packages/scirocco/branding/wallpapers/` of the
-scirocco repository: update both.
+The system ships copies of the wallpapers, in `packages/scirocco/branding/wallpapers/` of the scirocco repository: keep
+them the same.
 
 ## Structure
 

@@ -4,7 +4,7 @@ title: User guide
 description: What to know before installing Scirocco, how to install it, use it every day and fix or undo things.
 ---
 
-Everything about Scirocco, from the USB stick to everyday use.
+How to try and install Scirocco, use it every day and fix what does not work.
 
 ## Before you start
 
@@ -12,7 +12,7 @@ You can keep [Windows](#next-to-windows), try Scirocco in a [virtual machine](#i
 
 ### Experience with Linux
 
-It helps, but it is not required. The bar, the launcher and the settings work with the mouse, while windows are quicker to move with the keyboard. A few things, such as [adding apps](#apps), start from a command to copy from this guide.
+It helps, but you can manage without, since the bar, the launcher and the settings work with the mouse, while windows are quicker to move with the keyboard. A few things, such as [adding apps](#apps), start from a command to copy from this guide.
 
 ### Your hardware
 
@@ -113,7 +113,7 @@ timedatectl set-timezone Europe/Rome
 
 ### Apps
 
-Firefox, Files, the Alacritty terminal, Papers for PDFs, Loupe for images, Celluloid for videos, Dux Edit, Dux Calendar, Calculator and Disks are already there. The rest is up to you.
+Firefox, Files, the Alacritty terminal, Papers for PDFs, Loupe for images, Celluloid for videos, Dux Edit, Dux Calendar, Calculator and Disks are already there, and you can add the others you need.
 
 The whole Debian archive is one command away, for example:
 
@@ -167,7 +167,7 @@ sudo apt update && sudo apt full-upgrade
 
 ### Known problems
 
-- **Black screen after the logo:** Niri does not work without 3D acceleration, which is often off [in a virtual machine](#in-a-virtual-machine). We follow it in [issue 10](https://github.com/scirocco-os/scirocco/issues/10), and Niri has an [open proposal](https://github.com/niri-wm/niri/pull/3959) to do without it.
+- **Black screen after the logo:** Niri does not work without 3D acceleration, which is often off [in a virtual machine](#in-a-virtual-machine). It is followed in [issue 10](https://github.com/scirocco-os/scirocco/issues/10), and Niri has an [open proposal](https://github.com/niri-wm/niri/pull/3959) to do without it.
 
 ### Newer hardware
 
@@ -210,4 +210,4 @@ If you had added Scirocco to an existing Debian, do not run `apt autoremove` aft
 
 ### Reporting a problem
 
-Tell us [what does not work](https://github.com/scirocco-os/scirocco/issues) with the steps to reproduce it and the Scirocco version, shown in Scirocco Help. For questions there are the [discussions](https://github.com/scirocco-os/scirocco/discussions) and [Discord](https://discord.sciroccoos.org).
+Report [what does not work](https://github.com/scirocco-os/scirocco/issues) on GitHub, with the steps to reproduce it and the Scirocco version, shown in Scirocco Help. For questions there are the [discussions](https://github.com/scirocco-os/scirocco/discussions) and [Discord](https://discord.sciroccoos.org).

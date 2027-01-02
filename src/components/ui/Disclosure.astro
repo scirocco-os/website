@@ -10,7 +10,7 @@ interface Props extends HTMLAttributes<'details'> {
 const { title, titleClass, class: className, ...attributes } = Astro.props
 ---
 
-<details class:list={['group', className]} {...attributes}>
+<details class:list={['disclosure group', className]} {...attributes}>
     <summary
         class:list={[
             'flex min-h-11 cursor-pointer list-none items-center transition [&::-webkit-details-marker]:hidden',
@@ -24,5 +24,30 @@ const { title, titleClass, class: className, ...attributes } = Astro.props
             aria-hidden="true"
         />
     </summary>
-    <slot />
+    <div class="min-h-0">
+        <slot />
+    </div>
 </details>
+
+<style>
+    /* A grid row, unlike a height, can grow up to the size of its content. */
+    .disclosure::details-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        overflow-y: clip;
+        overflow-clip-margin: 8px;
+        transition:
+            grid-template-rows 200ms ease-out,
+            content-visibility 200ms allow-discrete;
+    }
+
+    .disclosure[open]::details-content {
+        grid-template-rows: 1fr;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .disclosure::details-content {
+            transition: none;
+        }
+    }
+</style>

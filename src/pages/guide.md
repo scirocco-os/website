@@ -20,6 +20,8 @@ What works with Debian 13 works here too, and the [live session](#trying-it) is 
 
 Secure Boot can stay on, but the NVIDIA driver may need an [extra step](https://wiki.debian.org/SecureBoot).
 
+Reports from real computers are collected in [this discussion](https://github.com/scirocco-os/scirocco/discussions/11), where you can add yours.
+
 ### When Debian 14 comes out
 
 Scirocco 13 stays on Debian 13 and keeps getting its updates. There is no date yet for a version based on Debian 14.

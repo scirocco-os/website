@@ -3,7 +3,7 @@ import { repositoryUrl } from '#lib/links'
 import { markdownPages } from '#lib/markdown-pages'
 import { release } from '#lib/release'
 
-// Replaces JAAMD's root llms.txt, which lists only the news.
+// Replaces JAAMD's own, which lists only the news.
 
 function absolute(path: string) {
     return new URL(path, import.meta.env.SITE).href

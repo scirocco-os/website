@@ -5,9 +5,7 @@ import { defineConfig, fontProviders } from 'astro/config'
 export default defineConfig({
     site: 'https://sciroccoos.org',
     redirects: {
-        // Scirocco Help opened it up to 13.0 RC 1.
         '/help': '/guide/',
-        // Search engines and shared links may still open it.
         '/faq': '/guide/#before-you-start',
     },
     integrations: [
@@ -40,7 +38,7 @@ export default defineConfig({
             fallbacks: ['system-ui', 'sans-serif'],
         },
     ],
-    // Most of the build goes into drawing the wallpapers, each on one core.
+    // For the wallpapers, drawn one per core.
     build: { concurrency: 4 },
     vite: {
         plugins: [tailwindcss()],

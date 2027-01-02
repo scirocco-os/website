@@ -4,7 +4,7 @@ import { logoSizes, wallpaperSizes } from '#lib/design'
 
 interface Props {
     svg: string
-    // Of the PNG: without it, the drawing is served as it is.
+    // Only for a PNG.
     size?: { width: number; height: number }
 }
 
@@ -15,7 +15,6 @@ const drawings = import.meta.glob<string>('/src/assets/design/{logo,wallpapers}/
     eager: true,
 })
 
-// Each drawing as it is, and as a PNG in every size.
 export const getStaticPaths = (() => {
     return Object.entries(drawings).flatMap(([path, svg]) => {
         const name = path.slice(assets.length, -'.svg'.length)

@@ -1,6 +1,6 @@
 import { releasesUrl } from '#lib/links'
 
-// As in the tag and in the names of the files: 13.1, 13.1-rc2 or 13.1-alpha1.
+// Also 13.1-rc2 or 13.1-alpha1.
 const fileVersion = '13.0.1'
 
 interface Stage {
@@ -57,7 +57,6 @@ export const release = {
     notesUrl: `${releasesUrl}/tag/v${fileVersion}`,
 }
 
-// Markdown pages write PACKAGE_VERSION where a command names a package file.
 export function fillPackageVersion(text: string) {
     return text.replaceAll('PACKAGE_VERSION', packageVersion)
 }

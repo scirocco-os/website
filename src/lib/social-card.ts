@@ -6,13 +6,11 @@ import sharp from 'sharp'
 import logoSvg from '#assets/design/logo/scirocco-icon-dark.svg?raw'
 import wallpaperSvg from '#assets/design/wallpapers/scirocco-torre-pali-dark.svg?raw'
 
-// The picture a page shows when it is shared: the wallpaper, with a title.
-
 const width = 1200
 const height = 630
 const textColor = '#e0def4'
 
-// The title stays to the right of the sun and above the boat.
+// To the right of the sun and above the boat.
 const titleSizes = {
     regular: { fontSize: 60, maxWidth: 540, lineClamp: 3 },
     long: { fontSize: 46, maxWidth: 510, lineClamp: 4 },
@@ -53,7 +51,7 @@ async function drawBackground() {
         .toBuffer()
 }
 
-// The object form of JSX, which satori takes too.
+// JSX as an object, for satori.
 function element(type: string, props: Record<string, unknown>) {
     return { type, props, key: null }
 }
@@ -116,7 +114,6 @@ export async function drawSocialCard(title: string) {
         .toBuffer()
 }
 
-// JAAMD draws one for each news page.
 const renderNewsCard: OgImageRenderer = ({ title }) => {
     return drawSocialCard(title)
 }

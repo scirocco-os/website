@@ -27,7 +27,7 @@ import IconButton from '#components/ui/IconButton.astro'
         try {
             return (localStorage.getItem('theme') ?? undefined) as Theme | undefined
         } catch {
-            // Storage can be blocked: the choice lasts as long as the page.
+            // Storage can be blocked.
             return root.dataset.themeChoice as Theme | undefined
         }
     }
@@ -72,7 +72,6 @@ import IconButton from '#components/ui/IconButton.astro'
         applyChoice(readChoice())
     }
 
-    // Landing on the system's theme follows the system again.
     toggle.addEventListener('click', () => {
         const theme: Theme = root.classList.contains('dark') ? 'light' : 'dark'
         const choice = theme === systemTheme() ? undefined : theme
@@ -83,6 +82,6 @@ import IconButton from '#components/ui/IconButton.astro'
 
     refresh()
     systemLight.addEventListener('change', refresh)
-    // Back brings a page as it was left, before a choice made since.
+    // A page restored by Back may have the previous theme.
     window.addEventListener('pageshow', refresh)
 </script>

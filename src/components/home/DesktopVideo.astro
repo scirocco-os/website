@@ -11,7 +11,7 @@ const videos = [
     { visibility: 'hidden light:block', webm: dawnWebm, mp4: dawnMp4 },
 ]
 
-// Lies over a screenshot of its first scene, which stays visible until the video starts.
+// Lies over a screenshot of its first scene.
 ---
 
 <div class="desktop-video group absolute inset-0 noscript:hidden">
@@ -65,7 +65,7 @@ const videos = [
             await video.play()
             video.dataset.started = ''
         } catch (error) {
-            // Browsers can refuse autoplay, for example to save battery.
+            // Autoplay refused.
             if (error instanceof DOMException && error.name === 'NotAllowedError') {
                 setPlaying(false)
             }
@@ -82,8 +82,7 @@ const videos = [
         }
     }
 
-    // Half in view, so the first scene is not missed while scrolling. The other theme's video
-    // is hidden, so it is never in view and never downloaded.
+    // The other theme's video is hidden: never in view, never downloaded.
     const observer = new IntersectionObserver(
         (entries) => {
             for (const { target, isIntersecting } of entries) {
@@ -106,7 +105,7 @@ const videos = [
 
     setPlaying(wantsToPlay)
 
-    // After the page, so the images come first.
+    // The images come first.
     window.addEventListener('load', () => {
         for (const video of videos) {
             observer.observe(video)

@@ -6,9 +6,8 @@ interface Section {
 const sectionStart = /(?=<h2[\s>])/
 const headingEnd = /(?<=<\/h2>)/
 
-// Splits the HTML of a Markdown page at its h2 headings.
 export function splitSections(html: string) {
-    // The line break keeps the intro first, also when the page opens with a section.
+    // The line break keeps the intro first, even when it is empty.
     const [intro = '', ...parts] = `\n${html}`.split(sectionStart)
 
     const sections: Section[] = parts.map((part) => {

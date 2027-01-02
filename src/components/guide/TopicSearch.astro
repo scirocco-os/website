@@ -2,7 +2,7 @@
 import Search from '@lucide/astro/icons/search'
 import { discordUrl, discussionsUrl } from '#lib/links'
 
-// The slot is beside the field. While searching, the nav around it has data-searching.
+// Sets data-searching on the nav around it.
 ---
 
 <div class="mb-4 flex items-center justify-end gap-2 noscript:md:hidden">
@@ -70,7 +70,6 @@ import { discordUrl, discussionsUrl } from '#lib/links'
         return { href: `#${heading.id}`, title: heading.textContent.trim(), sentences: readSentences(heading) }
     })
 
-    // The text below a heading, up to the next one.
     function readSentences(heading: Element) {
         const blocks: string[] = []
         let element = heading.nextElementSibling
@@ -127,7 +126,6 @@ import { discordUrl, discussionsUrl } from '#lib/links'
         resultList.querySelector('a')?.click()
     })
 
-    // Opened again, it starts from the topics.
     nav.addEventListener('toggle', () => {
         if (!nav.matches(':popover-open')) {
             form.reset()

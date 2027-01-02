@@ -15,7 +15,6 @@ interface TopicGroup {
 const { headings } = Astro.props
 const groups: TopicGroup[] = []
 
-// The topics are the h3 headings, each in the group of its h2.
 for (const heading of headings) {
     if (heading.depth === 2) {
         groups.push({ slug: heading.slug, title: heading.text, topics: [] })
@@ -55,7 +54,7 @@ for (const heading of headings) {
 </div>
 
 <style>
-    /* The line beside the current topic, which slides along its group: the script places it. */
+    /* The line beside the current topic, placed by the script. */
     .topic-group:has([aria-current])::before {
         content: '';
         position: absolute;
@@ -77,7 +76,7 @@ for (const heading of headings) {
 </style>
 
 <script>
-    // A heading reached by a link stops above this line, its next one below.
+    // A heading reached by a link stops above this line, the next one below.
     const readingLine = 160
 
     const topics = [...document.querySelectorAll<HTMLAnchorElement>('.topic-link')].map((link) => {
@@ -86,7 +85,6 @@ for (const heading of headings) {
             group: link.closest('details')!,
             list: link.closest('ul')!,
             heading: document.getElementById(link.hash.slice(1))!,
-            // For the first topic of a section, the title of the section.
             start: document.getElementById(link.dataset.startsAt!)!,
         }
     })
@@ -94,10 +92,9 @@ for (const heading of headings) {
     type Topic = (typeof topics)[number]
 
     let currentTopic: Topic | undefined
-    // Where a link is taking the page.
+    // Set while a link scrolls the page.
     let destination: Topic | undefined
 
-    // How far the page has to scroll for each topic to become the current one.
     function findScrollPositions(end: number) {
         const positions = topics.map(({ start }) => {
             return start.getBoundingClientRect().top + window.scrollY - readingLine
@@ -107,7 +104,7 @@ for (const heading of headings) {
             return position < end
         })
 
-        // The last topics never get to the line: they share the scroll that is left.
+        // The last topics never reach the line: they share the scroll that is left.
         const lastReachable = Math.max(reachable.at(-1) ?? 0, 0)
         const share = (end - lastReachable) / (positions.length - reachable.length)
 
@@ -120,7 +117,7 @@ for (const heading of headings) {
         const end = document.documentElement.scrollHeight - window.innerHeight
         const isAtEnd = window.scrollY >= end - 2
 
-        // More topics are in view at the end: the one just opened wins.
+        // Several topics are in view at the end: the one just opened wins.
         const opened = topics.find(({ link, heading }) => {
             return link.hash === location.hash && heading.getBoundingClientRect().top > 0
         })
@@ -153,7 +150,7 @@ for (const heading of headings) {
             topic.group.open = true
         }
 
-        // Before the change: the line slides along its section, and enters another one already in its place.
+        // Before aria-current, so the line enters a new section already in place.
         placeLine(topic)
         currentTopic?.link.removeAttribute('aria-current')
         topic.link.setAttribute('aria-current', 'true')
@@ -164,7 +161,7 @@ for (const heading of headings) {
     function followReading() {
         const topic = findTopicInView()
 
-        // The topics along the way to a link are not being read.
+        // On the way to a link.
         if (destination && topic !== destination) {
             return
         }
@@ -184,7 +181,7 @@ for (const heading of headings) {
             return
         }
 
-        // Without scrollend, in Safari before 26.2, nothing would tell that the page has stopped.
+        // Safari before 26.2 has no scrollend.
         destination = 'onscrollend' in document ? topic : undefined
         showTopic(topic)
     }
@@ -196,7 +193,7 @@ for (const heading of headings) {
 
     followReading()
 
-    // The topics have no size in the closed panel of the phones, and wrap when the column narrows.
+    // The links change size when the panel opens or the column narrows.
     const sizeObserver = new ResizeObserver(() => {
         if (currentTopic) {
             placeLine(currentTopic)

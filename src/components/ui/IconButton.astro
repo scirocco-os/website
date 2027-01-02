@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
 
-// Icon only: always pass an aria-label.
+// Always pass an aria-label.
 type Props = (HTMLAttributes<'a'> & { href: string }) | (HTMLAttributes<'button'> & { href?: undefined })
 
 const { class: className, ...attributes } = Astro.props

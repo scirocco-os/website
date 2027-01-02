@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* By the class a script sets on the root or, without scripts, by the system's theme. */
+/* The class set by the script or, without scripts, the system's theme. */
 @custom-variant light {
     &:where(:root.light, :root.light *) {
         @slot;
@@ -53,7 +53,7 @@
     @apply aspect-video w-full rounded-frame bg-overlay object-cover ring-1 ring-line;
 }
 
-/* For an element with the popover attribute: a panel on phones, in place on wider screens. */
+/* For a popover: a panel on phones, in place on wider screens. */
 @utility phone-panel {
     @apply w-auto overflow-y-auto overscroll-contain bg-base text-text backdrop:bg-base/80;
 
@@ -92,7 +92,7 @@
     }
 }
 
-/* The look of the rendered Markdown. Unlayered, to win over JAAMD's own values. */
+/* Unlayered, to win over JAAMD's own values. */
 :root {
     --jaamd-font-sans: var(--font-sans);
     --jaamd-font-size: 17px;
@@ -160,7 +160,7 @@
         --shiki-light: var(--color-text) !important;
     }
 
-    /* JAAMD shows the links of the headings all the time where nothing can hover. */
+    /* JAAMD always shows them on touch screens. */
     @media (hover: none) {
         & .jaamd-heading-link {
             @apply opacity-0;

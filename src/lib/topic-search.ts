@@ -9,14 +9,13 @@ interface Excerpt {
     after: string
 }
 
-// The patterns that find each word, as a whole word and at the start of one.
 export type Query = {
     whole: RegExp
     start: RegExp
 }[]
 
 const letter = '[\\p{L}\\p{N}]'
-// How much of a sentence to keep before the word found.
+// In characters.
 const excerptLead = 30
 
 export function readQuery(text: string): Query {
@@ -33,7 +32,7 @@ export function readQuery(text: string): Query {
     })
 }
 
-// How well the text answers each word of the query. A whole word counts a little more than the start of one.
+// A whole word counts a little more than the start of one.
 function scoreText(text: string, query: Query): number[] {
     return query.map(({ whole, start }) => {
         if (whole.test(text)) {
@@ -48,7 +47,7 @@ function hasAll(text: string, query: Query) {
     return !scoreText(text, query).includes(0)
 }
 
-// 0 is not found: a topic needs every word of the query.
+// 0 when a word is missing.
 function scoreTopic({ title, sentences }: Topic, query: Query) {
     if (hasAll(title, query)) {
         return 2
@@ -63,7 +62,6 @@ function scoreSentence(sentence: string, query: Query) {
     }, 0)
 }
 
-// Best first.
 export function findTopics<FoundTopic extends Topic>(topics: FoundTopic[], query: Query) {
     const found = topics.filter((topic) => {
         return scoreTopic(topic, query) > 0
@@ -74,7 +72,6 @@ export function findTopics<FoundTopic extends Topic>(topics: FoundTopic[], query
     })
 }
 
-// The sentence that explains why a topic was found, unless its title does.
 export function findExcerpt({ title, sentences }: Topic, query: Query): Excerpt | undefined {
     if (hasAll(title, query)) {
         return undefined

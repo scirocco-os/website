@@ -1,16 +1,10 @@
-# build output
 dist/
-# generated types
 .astro/
 
-# dependencies
 node_modules/
 
-# logs
 pnpm-debug.log*
 
-# macOS-specific files
 .DS_Store
 
-# jetbrains setting folder
 .idea/

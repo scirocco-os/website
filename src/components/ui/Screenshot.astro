@@ -15,7 +15,7 @@ const { name, alt, sizes = '(min-width: 1120px) 1072px, calc(100vw - 3rem)', pri
 const format = 'avif'
 const widths = [640, 1120, 1680, 2240]
 
-// Starts the download ahead of the page's other files, over a tiny preview of the picture.
+// Preloads the picture and draws a tiny preview.
 async function prepare(theme: ScreenshotTheme) {
     const image = await getImage({ src: findScreenshot(name, theme), format, widths, sizes })
     const preview = await tinyPreview(name, theme)

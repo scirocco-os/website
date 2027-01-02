@@ -9,7 +9,6 @@ import '#assets/styles/global.css'
 
 type Props = PageMeta
 
-// For the pages without a card of their own.
 const siteCard = {
     image: '/og-image.png',
     imageAlt: "Scirocco: Torre Pali at sunset, with the title 'A modern desktop on solid ground.'",
@@ -34,7 +33,7 @@ const meta = Astro.props.image ? Astro.props : { ...Astro.props, ...siteCard }
         <Meta {...meta} />
 
         <script is:inline>
-            // Before the first paint, so the theme never flashes.
+            // Before the first paint.
             {
                 const root = document.documentElement
                 const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
@@ -54,7 +53,6 @@ const meta = Astro.props.image ? Astro.props : { ...Astro.props, ...siteCard }
             }
         </script>
 
-        {/* Fetches a page of the site when the pointer stops on its link, so it opens at once. */}
         <script is:inline type="speculationrules">
             {
                 "prefetch": [{ "where": { "href_matches": ["/", "/*/"] }, "eagerness": "moderate" }]

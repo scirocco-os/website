@@ -22,7 +22,7 @@ const topicsId = 'topics'
 
 <Base title={`${title} | Scirocco`} description={description} markdown={`${url}.md`}>
     <main class="page-body">
-        {/* Without height, it stays at the bottom of the screen up to the end of the guide. */}
+        {/* Stays at the bottom of the screen without taking height. */}
         <div class="sticky top-[calc(100dvh-4rem)] z-10 flex h-0 items-start justify-end md:hidden">
             <Button class="shrink-0 bg-surface" variant="outline" popovertarget={topicsId}>
                 <List size={18} aria-hidden="true" />
